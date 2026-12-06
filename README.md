@@ -12,7 +12,7 @@
 
 Assetrizz is a native [Hermes](https://github.com/NousResearch/hermes-agent) plugin. Ask the agent for a meadow, a ranger, a roadside inn — it searches the catalog, places tiles and props, and renders a PNG. On Hermes Desktop 0.23 or newer, the **Assetrizz** pane live-previews the scene in dark mode while you watch.
 
-This repository is just the plugin (about **30 MB** installed, including a **15 MB** scannable JSONL catalog and about **14 MB** of vendored audio skills). The art itself — **14,641** PNGs across **23** style packs, about **1.65 GB** — stays in [mojomast/assetrizz](https://github.com/mojomast/assetrizz) and is pinned at tag **v0.1.0** (commit `05339c228f55ac95ad21b5c947db0c6e36207cd4`). Hashes in the catalog match that tag, so a fetch is verified before it is kept.
+This repository is just the plugin (about **32 MB** installed, including a **15 MB** scannable JSONL catalog and about **14 MB** of vendored audio skills). The art itself — **14,641** PNGs across **23** style packs, about **1.65 GB** — stays in [mojomast/assetrizz](https://github.com/mojomast/assetrizz) and is pinned at tag **v0.1.0** (commit `05339c228f55ac95ad21b5c947db0c6e36207cd4`). Hashes in the catalog match that tag, so a fetch is verified before it is kept.
 
 - Skill ids: `assetrizz:assetrizz-composer` (pass that exact string to `skill_view`), plus the vendored `assetrizz:sound-effects` and `assetrizz:music-production`
 - Tools: `assetrizz_search`, `assetrizz_scene`, `assetrizz_audio`

@@ -6,7 +6,7 @@ description: >-
   (FTS over slugs, tags, descriptions, styles, and categories), compose
   scenes from those assets, and make original game audio. Tools:
   assetrizz_search, assetrizz_scene and assetrizz_audio. This repository is
-  the installable plugin (about 30 MB: a 15 MB SHA-256-pinned, scannable
+  the installable plugin (about 32 MB: a 15 MB SHA-256-pinned, scannable
   JSONL catalog plus two vendored MIT agent skills, owoevan-dev sfx-skill
   and music-skill, pinned to exact commits, with their GPL Surge hosts left
   out). The plugin builds a lean SQLite + FTS5 index in the plugin data
