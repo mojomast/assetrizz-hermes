@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - Unreleased
+
+Minor feature release: game audio.
+
+### Added
+
+- `assetrizz_audio` tool with these ops: `doctor`, `sfx_recipes`, `sfx_render`, `sfx_export`, `music_validate`, `music_midi` and `music_render`. It runs in-process with NumPy, and its outputs stay under the plugin data directory and the Export directory.
+- Vendored MIT skills [owoevan-dev/sfx-skill](https://github.com/owoevan-dev/sfx-skill) (`skills/sound-effects`, 0.4.0 at `03c0d295`) and [owoevan-dev/music-skill](https://github.com/owoevan-dev/music-skill) (`skills/music-production`, 0.13.0 at `31d6949a`), registered as Hermes skills. music-skill's GPL Surge XT hosts are not vendored.
+- Optional `audio` extra (NumPy) and the settings `music_config` and `sfx_library`.
+- `THIRD_PARTY_NOTICES.md` and `skills/VENDORED.md`.
+
+### Changed
+
+- Plugin, package, and dashboard manifest versions are `0.3.0`.
+
 ## [0.2.0] - 2026-11-11
 
 Minor feature release: compose-v2.

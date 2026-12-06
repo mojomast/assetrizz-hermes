@@ -15,12 +15,14 @@ from assetrizz_plugin import PLUGIN_ID, SKILL_ID  # noqa: E402
 # tools when Hermes Tool Search defers them. Keep this short.
 ASSETRIZZ_SYSTEM_PROMPT_SECTION = (
     "Assetrizz is a local 2D game-asset library. Drive it ONLY with "
-    "assetrizz_search and assetrizz_scene (toolset assetrizz). If those tools "
+    "assetrizz_search, assetrizz_scene and assetrizz_audio (toolset assetrizz). If those tools "
     "are not in your visible list, call "
     f'tool_search(["assetrizz"]) or skill_view("{SKILL_ID}"), then use them. '
     "Search first, then create a scene and place/tile assets by slug or id. "
     "render writes a PNG under the export dir — do not embed full images. "
-    "The compose pane live-previews the current scene."
+    "The compose pane live-previews the current scene. For game audio use "
+    "assetrizz_audio (sound effects and music as MIDI; skills sound-effects and "
+    "music-production); it never downloads recordings or sound banks."
 )
 
 

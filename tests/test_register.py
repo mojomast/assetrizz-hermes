@@ -28,7 +28,7 @@ def test_manifest_matches_registered_tools_and_skill():
     ctx = FakeCtx()
     load_plugin().register(ctx)
     assert manifest["name"] == PLUGIN_ID == "assetrizz"
-    assert manifest["version"] == __version__ == "0.2.0"
+    assert manifest["version"] == __version__ == "0.3.0"
     assert manifest["requires_hermes"] == ">=0.23.0"
     assert manifest["requires_env"] == []
     assert manifest["provides_hooks"] == []
@@ -41,6 +41,8 @@ def test_manifest_matches_registered_tools_and_skill():
     assert "tool_search" in section
     assert "assetrizz_search" in section
     assert "assetrizz_scene" in section
+    assert "assetrizz_audio" in section
+    assert "sound-effects" in ctx.skills and "music-production" in ctx.skills
     py = (PLUGIN / "pyproject.toml").read_text()
     assert f'version = "{manifest["version"]}"' in py
     for dep in manifest.get("python_dependencies") or []:
@@ -50,7 +52,7 @@ def test_manifest_matches_registered_tools_and_skill():
 def test_dashboard_manifest_points_at_plugin_api():
     data = json.loads((PLUGIN / "dashboard" / "manifest.json").read_text())
     assert data["name"] == "assetrizz"
-    assert data["version"] == "0.2.0"
+    assert data["version"] == "0.3.0"
     api = PLUGIN / "dashboard" / data["api"]
     assert api.is_file()
 

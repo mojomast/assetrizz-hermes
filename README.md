@@ -12,13 +12,13 @@
 
 Assetrizz is a native [Hermes](https://github.com/NousResearch/hermes-agent) plugin. Ask the agent for a meadow, a ranger, a roadside inn — it searches the catalog, places tiles and props, and renders a PNG. On Hermes Desktop 0.23 or newer, the **Assetrizz** pane live-previews the scene in dark mode while you watch.
 
-This repository is just the plugin (about **16 MB** installed, including a **15 MB** scannable JSONL catalog). The art itself — **14,641** PNGs across **23** style packs, about **1.65 GB** — stays in [mojomast/assetrizz](https://github.com/mojomast/assetrizz) and is pinned at tag **v0.1.0** (commit `05339c228f55ac95ad21b5c947db0c6e36207cd4`). Hashes in the catalog match that tag, so a fetch is verified before it is kept.
+This repository is just the plugin (about **30 MB** installed, including a **15 MB** scannable JSONL catalog and about **14 MB** of vendored audio skills). The art itself — **14,641** PNGs across **23** style packs, about **1.65 GB** — stays in [mojomast/assetrizz](https://github.com/mojomast/assetrizz) and is pinned at tag **v0.1.0** (commit `05339c228f55ac95ad21b5c947db0c6e36207cd4`). Hashes in the catalog match that tag, so a fetch is verified before it is kept.
 
-- Skill id: `assetrizz:assetrizz-composer` (pass that exact string to `skill_view`)
-- Tools: `assetrizz_search`, `assetrizz_scene`
+- Skill ids: `assetrizz:assetrizz-composer` (pass that exact string to `skill_view`), plus the vendored `assetrizz:sound-effects` and `assetrizz:music-production`
+- Tools: `assetrizz_search`, `assetrizz_scene`, `assetrizz_audio`
 - Requires Hermes `>=0.23.0` (the Desktop pane uses `ctx.rest`)
-- Version: `0.2.0` — compose-v2 (`op=compose`, four gameplay templates, layer lint, canvas HUD). See [CHANGELOG.md](CHANGELOG.md).
-- License: MIT for the plugin code. The assets remain “original, generated for Kyle Durepos” — see the [library license](https://github.com/mojomast/assetrizz/blob/v0.1.0/pipeline/LICENSE.txt).
+- Version: `0.3.0` — game audio (`assetrizz_audio`: synthesized sound effects with engine exports, and music written as notes and exported as MIDI). See [CHANGELOG.md](CHANGELOG.md).
+- License: MIT for the plugin code, including the two vendored MIT skills (see [Audio](#audio) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). The assets remain “original, generated for Kyle Durepos” — see the [library license](https://github.com/mojomast/assetrizz/blob/v0.1.0/pipeline/LICENSE.txt).
 
 <p align="center">
   <img src="docs/example-scene.png" alt="Example scene: a pixel_32 meadow path with an inn, trees, a ranger, and a hare" width="640">
@@ -49,6 +49,34 @@ python -m assetrizz_plugin.cli remove --yes
 Downloads use the same pinned tag (`mojomast/assetrizz` `v0.1.0`), SHA-256 verification, at most four concurrent requests, and resume-on-retry (files already on disk whose hash matches are skipped). The pane shows disk usage for the local library and the on-demand cache. **Remove local library** (or `cli remove --yes`) needs confirmation and will not delete a source checkout.
 
 Set **Local library directory** (`local_library_dir` / `ASSETRIZZ_LOCAL_LIBRARY`) if you want the download somewhere other than the plugin data `library/` folder. It must not be a filesystem root.
+
+## Audio
+
+`assetrizz_audio` makes original sound effects and music for the game you are composing, with no audio-generation model. It drives two MIT-licensed agent skills by owoevan-dev that ship inside this plugin at pinned commits (see [skills/VENDORED.md](skills/VENDORED.md)):
+
+- [sfx-skill](https://github.com/owoevan-dev/sfx-skill) `skills/sound-effects` (0.4.0, `03c0d29`): sounds designed as layers of oscillators, FM, chip voices, noise, struck modes and more. It renders variants, levels the set, and exports for Godot, Unity, Unreal, Roblox, the web or generic WAV.
+- [music-skill](https://github.com/owoevan-dev/music-skill) `skills/music-production` (0.13.0, `31d6949`): instrumental music written note by note into a project file, then validated and exported as a standard MIDI file.
+
+Install NumPy to use it: `pip install "hermes-assetrizz[audio]"` (or `pip install numpy` in the Hermes environment). Without NumPy, the tool reports `audio_tool_missing` and the other tools work as before.
+
+| op | What it does |
+|---|---|
+| `doctor` | Reports NumPy, FFmpeg, FluidSynth, the music configuration and the vendored skills. Installs nothing. |
+| `sfx_recipes` | Lists the sound-effect recipes (`category`) or prints one (`recipe`, for example `ui.confirm`). |
+| `sfx_render` | Saves `project` (a sound-effects/1 JSON string) under `name` and renders 48 kHz 24-bit WAV masters into `<plugin data>/audio/sfx/<name>/render_N`. |
+| `sfx_export` | Writes the latest render for an engine (`target`) into `<export dir>/audio/sfx/<name>/<target>_N`. `formats` other than `wav` need your own FFmpeg. |
+| `music_validate` | Saves `project` (a music-production/v1 JSON string) under `name` and checks it. |
+| `music_midi` | Writes the score as a type-1 MIDI file into `<export dir>/audio/music/<name>/midi_N/song.mid`. |
+| `music_render` | Renders stems and a master. This needs music-skill's own renderer setup, so it only runs when you set `music_config`. |
+
+What it never does:
+
+- It never downloads anything. The FSD50K field recordings (2.9 GB download, about 7.2 GB on disk) and music-skill's sound banks are optional, and only you can fetch them, with the upstream skills' own commands. Point `sfx_library` at a sample folder you already have, and `music_config` at the configuration music-skill's `bootstrap.py` wrote.
+- It never takes file paths from the model. A project is named with a short `name` and passed as a JSON string, and every output stays under the plugin data directory or the Export directory.
+- It never runs GPL code from this plugin. music-skill's two Surge XT hosts (GPL-3.0-or-later) are left out, so `surge` parts and Surge XT effects are unavailable here. Install music-skill itself if you want them.
+- The only external programs it starts are optional ones you installed. FFmpeg is used for Ogg, MP3 or FLAC export. FluidSynth and FFmpeg are used for a music render, and only the ones named in your own `music_config`.
+
+The FSD50K recordings are CC0, so sounds made with them need no credit. If you redistribute the dataset selection itself, cite Fonseca et al. (2022). Full credits are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Install
 

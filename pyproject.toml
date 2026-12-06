@@ -4,19 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hermes-assetrizz"
-version = "0.2.0"
-description = "Assetrizz Hermes plugin: search a 2D game-asset catalog and compose scenes."
+version = "0.3.0"
+description = "Assetrizz Hermes plugin: search a 2D game-asset catalog, compose scenes, and make game audio."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Kyle Durepos" }]
-keywords = ["hermes", "assetrizz", "assets", "sprites", "plugin"]
+keywords = ["hermes", "assetrizz", "assets", "sprites", "plugin", "audio", "music"]
 dependencies = [
   "pillow>=10,<14",
 ]
 
 [project.optional-dependencies]
+audio = [
+  "numpy>=2.1,<3",
+]
 dev = [
+  "numpy>=2.1,<3",
   "pytest>=8,<10",
   "pyyaml>=6,<7",
   "ruamel.yaml>=0.18,<0.19",
