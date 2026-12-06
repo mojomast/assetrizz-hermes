@@ -102,9 +102,10 @@ CODE_FIX = {
 SCHEMA_SEARCH = {
     "name": "assetrizz_search",
     "description": (
-        "Search the assetrizz 2D game-asset catalog. op=search filters; op=get "
-        "returns one asset by id or slug; op=stats returns counts. Does not "
-        "compose scenes. If deferred, "
+        "Search the assetrizz 2D game-asset catalog (FTS over slugs, tags, "
+        "descriptions, subjects, styles, categories). op=search filters; op=get "
+        "returns one asset by id or slug; op=stats returns library counts. "
+        "Does not compose scenes — use assetrizz_scene for that. If deferred, "
         f'tool_search(["assetrizz"]) or skill_view("{SKILL_ID}").'
     ),
     "parameters": {
@@ -143,10 +144,13 @@ SCHEMA_SCENE = {
     "name": "assetrizz_scene",
     "description": (
         "Compose a 2D scene from library assets only. Ops: create, place, move, "
-        "scale, flip, layer, remove, tile, list, clear, render, save, load, "
-        "compose (declarative JSON spec string). Assets come from "
-        "assetrizz_search; no arbitrary paths. Missing PNGs fetch on demand "
-        "unless offline. render returns a path, not a PNG. If deferred, "
+        "scale, flip, layer (z-order), remove, tile (fill a rect), list, clear, "
+        "render (PNG under the export dir), save, load, compose (declarative "
+        "spec string). Assets must come from "
+        "assetrizz_search — no arbitrary file paths. Missing PNGs are fetched "
+        "on demand (pinned tag, SHA-256 verified) unless asset_mode is offline. "
+        "render returns a filesystem path, not a full PNG. The Desktop pane "
+        "live-previews the current scene and is where you download a local library. If deferred, "
         f'tool_search(["assetrizz"]) or skill_view("{SKILL_ID}").'
     ),
     "parameters": {
@@ -157,26 +161,30 @@ SCHEMA_SCENE = {
                 "enum": list(SCENE_OPS),
                 "description": "Scene action to perform.",
             },
-            "scene": {"type": "string"},
-            "name": {"type": "string"},
-            "width": {"type": "integer"},
-            "height": {"type": "integer"},
-            "background": {"type": "string"},
-            "slug": {"type": "string", "description": "Library asset slug."},
-            "asset_id": {"type": "integer", "description": "Library asset id."},
-            "layer": {"type": "string", "description": "Layer id (L1, L2, …)."},
-            "x": {"type": "integer", "description": "X position in pixels."},
-            "y": {"type": "integer", "description": "Y position in pixels."},
-            "scale": {"type": "number"},
-            "flip_x": {"type": "boolean"},
-            "flip_y": {"type": "boolean"},
-            "z": {"type": "integer"},
+            "scene": {"type": "string", "description": "Scene id. Default: the current scene."},
+            "name": {"type": "string", "description": "Scene id for create, save, or load."},
+            "width": {"type": "integer", "description": "Scene or tile-fill width in pixels."},
+            "height": {"type": "integer", "description": "Scene or tile-fill height in pixels."},
+            "background": {
+                "type": "string",
+                "description": "For create: #RRGGBB, transparent, or a library slug to fill.",
+            },
+            "slug": {"type": "string", "description": "Library asset slug for place or tile."},
+            "asset_id": {"type": "integer", "description": "Library asset id for place or tile."},
+            "layer": {"type": "string", "description": "Layer id (L1, L2, …) for move/scale/flip/layer/remove."},
+            "x": {"type": "integer", "description": "X position in pixels (top-left)."},
+            "y": {"type": "integer", "description": "Y position in pixels (top-left)."},
+            "scale": {"type": "number", "description": "Scale factor for place or scale (default 1)."},
+            "flip_x": {"type": "boolean", "description": "Horizontal flip."},
+            "flip_y": {"type": "boolean", "description": "Vertical flip."},
+            "z": {"type": "integer", "description": "Z-order for place or layer. Higher is in front."},
             "where": {
                 "type": "string",
                 "enum": ["front", "back"],
+                "description": "For op=layer, move the layer to front or back.",
             },
-            "tile_w": {"type": "integer"},
-            "tile_h": {"type": "integer"},
+            "tile_w": {"type": "integer", "description": "For op=tile, width of the filled rectangle."},
+            "tile_h": {"type": "integer", "description": "For op=tile, height of the filled rectangle."},
             "spec": {
                 "type": "string",
                 "description": "For op=compose: JSON spec string (template, style, terrain, place, optional hud).",
@@ -194,7 +202,7 @@ SCHEMA_AUDIO = {
         "write music as notes/MIDI with music-production. project is a JSON "
         "string; outputs stay under the plugin data/export dirs; never "
         "downloads. music_render needs the user's music_config. If deferred, "
-        f'tool_search(["assetrizz"]).'
+        'tool_search(["assetrizz"]).'
     ),
     "parameters": {
         "type": "object",
@@ -345,8 +353,6 @@ def handle_audio(args: dict[str, Any] | None = None) -> str:
     try:
         from assetrizz_plugin import audio_core, audio_music, audio_sfx
 
-        if op == "list":
-            return _ok({"ops": list(AUDIO_OPS)})
         if op == "doctor":
             def _sub(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
                 try:
@@ -540,12 +546,15 @@ def register_tools(ctx) -> None:
         )
 
 
-def measure_schemas() -> dict[str, int]:
-    """Token counts for the registered tool schemas (o200k_base and cl100k_base)."""
+def measure_schemas(schemas: list[dict[str, Any]] | None = None) -> dict[str, int]:
+    """Token counts for tool schemas (o200k_base and cl100k_base).
+
+    Defaults to every registered schema; pass a subset to budget one tool.
+    """
     import tiktoken
 
     text = json.dumps(
-        [SCHEMA_SEARCH, SCHEMA_SCENE, SCHEMA_AUDIO],
+        schemas if schemas is not None else [SCHEMA_SEARCH, SCHEMA_SCENE, SCHEMA_AUDIO],
         separators=(",", ":"),
         ensure_ascii=False,
     )

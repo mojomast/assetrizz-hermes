@@ -64,6 +64,8 @@ def test_all_specs_return_strings_on_success_and_error(plugin_env):
     for spec in tool_specs():
         if spec["name"] == "assetrizz_search":
             raw = spec["handler"]({"op": "stats"})
+        elif spec["name"] == "assetrizz_audio":
+            raw = spec["handler"]({"op": "doctor"})
         else:
             raw = spec["handler"]({"op": "list"})
         body = _load(raw)
