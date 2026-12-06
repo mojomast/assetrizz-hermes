@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadow Ranger</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #0b0d1a; color: #cbd5e1; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  main { display: grid; justify-items: center; gap: 10px; padding: 20px 0; }
+  h1 { margin: 0; font-size: 18px; letter-spacing: .14em; color: #a78bfa; }
+  canvas { width: 1280px; max-width: 96vw; aspect-ratio: 16 / 9; image-rendering: pixelated; border: 2px solid #2a2f55; border-radius: 6px; background: #0b0d1a; }
+  #status { color: #22d3ee; }
+  #state { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MEADOW RANGER</h1>
+  <canvas id="game" width="640" height="360"></canvas>
+  <div id="status">loading…</div>
+  <pre id="state"></pre>
+</main>
+<script src="midi.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

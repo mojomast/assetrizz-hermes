@@ -1,0 +1,907 @@
+{
+ "schema": "music-production/v1",
+ "title": "Meadow Loop",
+ "version": "1.0",
+ "clock": {
+  "bars": 8,
+  "meter": [
+   4,
+   4
+  ],
+  "tail_seconds": 1,
+  "tempo": [
+   [
+    0,
+    112.0
+   ]
+  ]
+ },
+ "sections": [
+  {
+   "id": "loop",
+   "start_bar": 0,
+   "bars": 8,
+   "intent": "a warm, steady walking loop that can repeat under exploration"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "lead",
+   "role": "melody",
+   "engine": "synth",
+   "synth": {
+    "preset": "pluck"
+   },
+   "range": [
+    24,
+    96
+   ],
+   "notes": [
+    {
+     "id": "lead_000",
+     "on": 0,
+     "duration": 1,
+     "pitch": 69
+    },
+    {
+     "id": "lead_001",
+     "on": 1,
+     "duration": 0.5,
+     "pitch": 72
+    },
+    {
+     "id": "lead_002",
+     "on": 1.5,
+     "duration": 0.5,
+     "pitch": 76
+    },
+    {
+     "id": "lead_003",
+     "on": 2,
+     "duration": 1,
+     "pitch": 74
+    },
+    {
+     "id": "lead_004",
+     "on": 3,
+     "duration": 1,
+     "pitch": 72
+    },
+    {
+     "id": "lead_005",
+     "on": 4,
+     "duration": 1,
+     "pitch": 72
+    },
+    {
+     "id": "lead_006",
+     "on": 5,
+     "duration": 0.5,
+     "pitch": 69
+    },
+    {
+     "id": "lead_007",
+     "on": 5.5,
+     "duration": 0.5,
+     "pitch": 72
+    },
+    {
+     "id": "lead_008",
+     "on": 6,
+     "duration": 2,
+     "pitch": 77
+    },
+    {
+     "id": "lead_009",
+     "on": 8,
+     "duration": 1,
+     "pitch": 76
+    },
+    {
+     "id": "lead_010",
+     "on": 9,
+     "duration": 0.5,
+     "pitch": 74
+    },
+    {
+     "id": "lead_011",
+     "on": 9.5,
+     "duration": 0.5,
+     "pitch": 72
+    },
+    {
+     "id": "lead_012",
+     "on": 10,
+     "duration": 1,
+     "pitch": 74
+    },
+    {
+     "id": "lead_013",
+     "on": 11,
+     "duration": 1,
+     "pitch": 67
+    },
+    {
+     "id": "lead_014",
+     "on": 12,
+     "duration": 1.5,
+     "pitch": 71
+    },
+    {
+     "id": "lead_015",
+     "on": 13.5,
+     "duration": 0.5,
+     "pitch": 74
+    },
+    {
+     "id": "lead_016",
+     "on": 14,
+     "duration": 2,
+     "pitch": 79
+    },
+    {
+     "id": "lead_017",
+     "on": 16,
+     "duration": 1,
+     "pitch": 69
+    },
+    {
+     "id": "lead_018",
+     "on": 17,
+     "duration": 0.5,
+     "pitch": 72
+    },
+    {
+     "id": "lead_019",
+     "on": 17.5,
+     "duration": 0.5,
+     "pitch": 76
+    },
+    {
+     "id": "lead_020",
+     "on": 18,
+     "duration": 1,
+     "pitch": 81
+    },
+    {
+     "id": "lead_021",
+     "on": 19,
+     "duration": 1,
+     "pitch": 79
+    },
+    {
+     "id": "lead_022",
+     "on": 20,
+     "duration": 1,
+     "pitch": 77
+    },
+    {
+     "id": "lead_023",
+     "on": 21,
+     "duration": 0.5,
+     "pitch": 76
+    },
+    {
+     "id": "lead_024",
+     "on": 21.5,
+     "duration": 0.5,
+     "pitch": 72
+    },
+    {
+     "id": "lead_025",
+     "on": 22,
+     "duration": 2,
+     "pitch": 69
+    },
+    {
+     "id": "lead_026",
+     "on": 24,
+     "duration": 1,
+     "pitch": 74
+    },
+    {
+     "id": "lead_027",
+     "on": 25,
+     "duration": 1,
+     "pitch": 71
+    },
+    {
+     "id": "lead_028",
+     "on": 26,
+     "duration": 1,
+     "pitch": 67
+    },
+    {
+     "id": "lead_029",
+     "on": 27,
+     "duration": 1,
+     "pitch": 71
+    },
+    {
+     "id": "lead_030",
+     "on": 28,
+     "duration": 1,
+     "pitch": 68
+    },
+    {
+     "id": "lead_031",
+     "on": 29,
+     "duration": 1,
+     "pitch": 71
+    },
+    {
+     "id": "lead_032",
+     "on": 30,
+     "duration": 2,
+     "pitch": 76
+    }
+   ],
+   "performance": {
+    "notes": {
+     "lead_000": {
+      "velocity": 88
+     },
+     "lead_001": {
+      "velocity": 88
+     },
+     "lead_002": {
+      "velocity": 76
+     },
+     "lead_003": {
+      "velocity": 88
+     },
+     "lead_004": {
+      "velocity": 88
+     },
+     "lead_005": {
+      "velocity": 88
+     },
+     "lead_006": {
+      "velocity": 88
+     },
+     "lead_007": {
+      "velocity": 76
+     },
+     "lead_008": {
+      "velocity": 88
+     },
+     "lead_009": {
+      "velocity": 88
+     },
+     "lead_010": {
+      "velocity": 88
+     },
+     "lead_011": {
+      "velocity": 76
+     },
+     "lead_012": {
+      "velocity": 88
+     },
+     "lead_013": {
+      "velocity": 88
+     },
+     "lead_014": {
+      "velocity": 88
+     },
+     "lead_015": {
+      "velocity": 76
+     },
+     "lead_016": {
+      "velocity": 88
+     },
+     "lead_017": {
+      "velocity": 88
+     },
+     "lead_018": {
+      "velocity": 88
+     },
+     "lead_019": {
+      "velocity": 76
+     },
+     "lead_020": {
+      "velocity": 88
+     },
+     "lead_021": {
+      "velocity": 88
+     },
+     "lead_022": {
+      "velocity": 88
+     },
+     "lead_023": {
+      "velocity": 88
+     },
+     "lead_024": {
+      "velocity": 76
+     },
+     "lead_025": {
+      "velocity": 88
+     },
+     "lead_026": {
+      "velocity": 88
+     },
+     "lead_027": {
+      "velocity": 88
+     },
+     "lead_028": {
+      "velocity": 88
+     },
+     "lead_029": {
+      "velocity": 88
+     },
+     "lead_030": {
+      "velocity": 88
+     },
+     "lead_031": {
+      "velocity": 88
+     },
+     "lead_032": {
+      "velocity": 88
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -20,
+    "reverb_db": -18
+   }
+  },
+  {
+   "id": "bass",
+   "role": "bass",
+   "engine": "synth",
+   "synth": {
+    "preset": "synthwave_bass"
+   },
+   "range": [
+    24,
+    96
+   ],
+   "notes": [
+    {
+     "id": "bass_000",
+     "on": 0,
+     "duration": 1.5,
+     "pitch": 45
+    },
+    {
+     "id": "bass_001",
+     "on": 1.5,
+     "duration": 0.5,
+     "pitch": 52
+    },
+    {
+     "id": "bass_002",
+     "on": 2,
+     "duration": 1.5,
+     "pitch": 45
+    },
+    {
+     "id": "bass_003",
+     "on": 3.5,
+     "duration": 0.5,
+     "pitch": 52
+    },
+    {
+     "id": "bass_004",
+     "on": 4,
+     "duration": 1.5,
+     "pitch": 41
+    },
+    {
+     "id": "bass_005",
+     "on": 5.5,
+     "duration": 0.5,
+     "pitch": 48
+    },
+    {
+     "id": "bass_006",
+     "on": 6,
+     "duration": 1.5,
+     "pitch": 41
+    },
+    {
+     "id": "bass_007",
+     "on": 7.5,
+     "duration": 0.5,
+     "pitch": 48
+    },
+    {
+     "id": "bass_008",
+     "on": 8,
+     "duration": 1.5,
+     "pitch": 36
+    },
+    {
+     "id": "bass_009",
+     "on": 9.5,
+     "duration": 0.5,
+     "pitch": 43
+    },
+    {
+     "id": "bass_010",
+     "on": 10,
+     "duration": 1.5,
+     "pitch": 36
+    },
+    {
+     "id": "bass_011",
+     "on": 11.5,
+     "duration": 0.5,
+     "pitch": 43
+    },
+    {
+     "id": "bass_012",
+     "on": 12,
+     "duration": 1.5,
+     "pitch": 43
+    },
+    {
+     "id": "bass_013",
+     "on": 13.5,
+     "duration": 0.5,
+     "pitch": 50
+    },
+    {
+     "id": "bass_014",
+     "on": 14,
+     "duration": 1.5,
+     "pitch": 43
+    },
+    {
+     "id": "bass_015",
+     "on": 15.5,
+     "duration": 0.5,
+     "pitch": 50
+    },
+    {
+     "id": "bass_016",
+     "on": 16,
+     "duration": 1.5,
+     "pitch": 45
+    },
+    {
+     "id": "bass_017",
+     "on": 17.5,
+     "duration": 0.5,
+     "pitch": 52
+    },
+    {
+     "id": "bass_018",
+     "on": 18,
+     "duration": 1.5,
+     "pitch": 45
+    },
+    {
+     "id": "bass_019",
+     "on": 19.5,
+     "duration": 0.5,
+     "pitch": 52
+    },
+    {
+     "id": "bass_020",
+     "on": 20,
+     "duration": 1.5,
+     "pitch": 41
+    },
+    {
+     "id": "bass_021",
+     "on": 21.5,
+     "duration": 0.5,
+     "pitch": 48
+    },
+    {
+     "id": "bass_022",
+     "on": 22,
+     "duration": 1.5,
+     "pitch": 41
+    },
+    {
+     "id": "bass_023",
+     "on": 23.5,
+     "duration": 0.5,
+     "pitch": 48
+    },
+    {
+     "id": "bass_024",
+     "on": 24,
+     "duration": 1.5,
+     "pitch": 43
+    },
+    {
+     "id": "bass_025",
+     "on": 25.5,
+     "duration": 0.5,
+     "pitch": 50
+    },
+    {
+     "id": "bass_026",
+     "on": 26,
+     "duration": 1.5,
+     "pitch": 43
+    },
+    {
+     "id": "bass_027",
+     "on": 27.5,
+     "duration": 0.5,
+     "pitch": 50
+    },
+    {
+     "id": "bass_028",
+     "on": 28,
+     "duration": 1.5,
+     "pitch": 40
+    },
+    {
+     "id": "bass_029",
+     "on": 29.5,
+     "duration": 0.5,
+     "pitch": 47
+    },
+    {
+     "id": "bass_030",
+     "on": 30,
+     "duration": 1.5,
+     "pitch": 40
+    },
+    {
+     "id": "bass_031",
+     "on": 31.5,
+     "duration": 0.5,
+     "pitch": 47
+    }
+   ],
+   "performance": {
+    "notes": {
+     "bass_000": {
+      "velocity": 84
+     },
+     "bass_001": {
+      "velocity": 84
+     },
+     "bass_002": {
+      "velocity": 84
+     },
+     "bass_003": {
+      "velocity": 84
+     },
+     "bass_004": {
+      "velocity": 84
+     },
+     "bass_005": {
+      "velocity": 84
+     },
+     "bass_006": {
+      "velocity": 84
+     },
+     "bass_007": {
+      "velocity": 84
+     },
+     "bass_008": {
+      "velocity": 84
+     },
+     "bass_009": {
+      "velocity": 84
+     },
+     "bass_010": {
+      "velocity": 84
+     },
+     "bass_011": {
+      "velocity": 84
+     },
+     "bass_012": {
+      "velocity": 84
+     },
+     "bass_013": {
+      "velocity": 84
+     },
+     "bass_014": {
+      "velocity": 84
+     },
+     "bass_015": {
+      "velocity": 84
+     },
+     "bass_016": {
+      "velocity": 84
+     },
+     "bass_017": {
+      "velocity": 84
+     },
+     "bass_018": {
+      "velocity": 84
+     },
+     "bass_019": {
+      "velocity": 84
+     },
+     "bass_020": {
+      "velocity": 84
+     },
+     "bass_021": {
+      "velocity": 84
+     },
+     "bass_022": {
+      "velocity": 84
+     },
+     "bass_023": {
+      "velocity": 84
+     },
+     "bass_024": {
+      "velocity": 84
+     },
+     "bass_025": {
+      "velocity": 84
+     },
+     "bass_026": {
+      "velocity": 84
+     },
+     "bass_027": {
+      "velocity": 84
+     },
+     "bass_028": {
+      "velocity": 84
+     },
+     "bass_029": {
+      "velocity": 84
+     },
+     "bass_030": {
+      "velocity": 84
+     },
+     "bass_031": {
+      "velocity": 84
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -23,
+    "reverb_db": -30
+   }
+  },
+  {
+   "id": "pad",
+   "role": "harmony",
+   "engine": "synth",
+   "synth": {
+    "preset": "warm_pad"
+   },
+   "range": [
+    24,
+    96
+   ],
+   "notes": [
+    {
+     "id": "pad_000",
+     "on": 0,
+     "duration": 3.9,
+     "pitch": 69
+    },
+    {
+     "id": "pad_001",
+     "on": 0,
+     "duration": 3.9,
+     "pitch": 72
+    },
+    {
+     "id": "pad_002",
+     "on": 0,
+     "duration": 3.9,
+     "pitch": 76
+    },
+    {
+     "id": "pad_003",
+     "on": 4,
+     "duration": 3.9,
+     "pitch": 65
+    },
+    {
+     "id": "pad_004",
+     "on": 4,
+     "duration": 3.9,
+     "pitch": 69
+    },
+    {
+     "id": "pad_005",
+     "on": 4,
+     "duration": 3.9,
+     "pitch": 72
+    },
+    {
+     "id": "pad_006",
+     "on": 8,
+     "duration": 3.9,
+     "pitch": 60
+    },
+    {
+     "id": "pad_007",
+     "on": 8,
+     "duration": 3.9,
+     "pitch": 64
+    },
+    {
+     "id": "pad_008",
+     "on": 8,
+     "duration": 3.9,
+     "pitch": 67
+    },
+    {
+     "id": "pad_009",
+     "on": 12,
+     "duration": 3.9,
+     "pitch": 67
+    },
+    {
+     "id": "pad_010",
+     "on": 12,
+     "duration": 3.9,
+     "pitch": 71
+    },
+    {
+     "id": "pad_011",
+     "on": 12,
+     "duration": 3.9,
+     "pitch": 74
+    },
+    {
+     "id": "pad_012",
+     "on": 16,
+     "duration": 3.9,
+     "pitch": 69
+    },
+    {
+     "id": "pad_013",
+     "on": 16,
+     "duration": 3.9,
+     "pitch": 72
+    },
+    {
+     "id": "pad_014",
+     "on": 16,
+     "duration": 3.9,
+     "pitch": 76
+    },
+    {
+     "id": "pad_015",
+     "on": 20,
+     "duration": 3.9,
+     "pitch": 65
+    },
+    {
+     "id": "pad_016",
+     "on": 20,
+     "duration": 3.9,
+     "pitch": 69
+    },
+    {
+     "id": "pad_017",
+     "on": 20,
+     "duration": 3.9,
+     "pitch": 72
+    },
+    {
+     "id": "pad_018",
+     "on": 24,
+     "duration": 3.9,
+     "pitch": 67
+    },
+    {
+     "id": "pad_019",
+     "on": 24,
+     "duration": 3.9,
+     "pitch": 71
+    },
+    {
+     "id": "pad_020",
+     "on": 24,
+     "duration": 3.9,
+     "pitch": 74
+    },
+    {
+     "id": "pad_021",
+     "on": 28,
+     "duration": 3.9,
+     "pitch": 64
+    },
+    {
+     "id": "pad_022",
+     "on": 28,
+     "duration": 3.9,
+     "pitch": 68
+    },
+    {
+     "id": "pad_023",
+     "on": 28,
+     "duration": 3.9,
+     "pitch": 71
+    }
+   ],
+   "performance": {
+    "notes": {
+     "pad_000": {
+      "velocity": 60
+     },
+     "pad_001": {
+      "velocity": 60
+     },
+     "pad_002": {
+      "velocity": 60
+     },
+     "pad_003": {
+      "velocity": 60
+     },
+     "pad_004": {
+      "velocity": 60
+     },
+     "pad_005": {
+      "velocity": 60
+     },
+     "pad_006": {
+      "velocity": 60
+     },
+     "pad_007": {
+      "velocity": 60
+     },
+     "pad_008": {
+      "velocity": 60
+     },
+     "pad_009": {
+      "velocity": 60
+     },
+     "pad_010": {
+      "velocity": 60
+     },
+     "pad_011": {
+      "velocity": 60
+     },
+     "pad_012": {
+      "velocity": 60
+     },
+     "pad_013": {
+      "velocity": 60
+     },
+     "pad_014": {
+      "velocity": 60
+     },
+     "pad_015": {
+      "velocity": 60
+     },
+     "pad_016": {
+      "velocity": 60
+     },
+     "pad_017": {
+      "velocity": 60
+     },
+     "pad_018": {
+      "velocity": 60
+     },
+     "pad_019": {
+      "velocity": 60
+     },
+     "pad_020": {
+      "velocity": 60
+     },
+     "pad_021": {
+      "velocity": 60
+     },
+     "pad_022": {
+      "velocity": 60
+     },
+     "pad_023": {
+      "velocity": 60
+     }
+    },
+    "cc": []
+   },
+   "mix": {
+    "level_dbfs": -30,
+    "reverb_db": -14
+   }
+  }
+ ],
+ "mix": {
+  "chain": "bus",
+  "rules": 2,
+  "target_lufs": -16
+ },
+ "performance": {
+  "version": 2
+ }
+}

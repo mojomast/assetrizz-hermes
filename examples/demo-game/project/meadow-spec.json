@@ -1,0 +1,62 @@
+{
+ "template": "topdown_farming",
+ "style": "pixel_32",
+ "name": "meadow",
+ "terrain": [
+  {
+   "tile": "tiles/floor/grass_base",
+   "rect": [
+    0,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "tile": "tiles/floor/dirt_path_variant_a",
+   "rect": [
+    9,
+    0,
+    2,
+    12
+   ]
+  }
+ ],
+ "place": [
+  {
+   "slug": "props/object/oak_tree_plain",
+   "at": [
+    3,
+    3
+   ]
+  },
+  {
+   "slug": "props/object/oak_tree_plain",
+   "at": [
+    16,
+    2.5
+   ]
+  },
+  {
+   "slug": "props/object/pine_tree_plain",
+   "at": [
+    15,
+    8
+   ]
+  },
+  {
+   "slug": "props/object/small_rock_plain",
+   "at": [
+    6,
+    6
+   ]
+  },
+  {
+   "slug": "props/object/chest_closed",
+   "at": [
+    12,
+    4.5
+   ]
+  }
+ ]
+}
