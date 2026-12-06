@@ -1,7 +1,7 @@
 """Assetrizz tool schemas and handlers.
 
-Two composable tools: assetrizz_search and assetrizz_scene. Every registered
-handler returns a JSON string envelope {ok, error, code, fix, ...}.
+Three composable tools: assetrizz_search, assetrizz_scene and assetrizz_audio.
+Every registered handler returns a JSON string envelope {ok, error, code, fix, ...}.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ import json
 from typing import Any, Callable
 
 from assetrizz_plugin import PLUGIN_ID, SKILL_ID, TOOLSET, __version__
+from assetrizz_plugin.audio_core import AudioError
 from assetrizz_plugin.config import ConfigError
 from assetrizz_plugin.errors import LibraryError
 from assetrizz_plugin.library import get_asset, parse_search_args, search, stats
@@ -33,7 +34,7 @@ from assetrizz_plugin.scene import (
     tile_fill,
 )
 
-TOOL_NAMES = ("assetrizz_search", "assetrizz_scene")
+TOOL_NAMES = ("assetrizz_search", "assetrizz_scene", "assetrizz_audio")
 
 SEARCH_OPS = ("search", "get", "stats")
 SCENE_OPS = (
@@ -51,6 +52,15 @@ SCENE_OPS = (
     "save",
     "load",
     "compose",
+)
+AUDIO_OPS = (
+    "doctor",
+    "sfx_recipes",
+    "sfx_render",
+    "sfx_export",
+    "music_validate",
+    "music_midi",
+    "music_render",
 )
 
 
@@ -81,16 +91,20 @@ CODE_FIX = {
     "offline": "Use a local library or cache, or set asset_mode to on_demand or local.",
     "hash_mismatch": "Delete the bad file and retry the download. Do not use a mismatched copy.",
     "fetch_failed": "Retry the on-demand fetch, or install a local library from the pane.",
+    "audio_tool_missing": (
+        "Install the optional audio extra (NumPy) or set music_config to music-skill's own "
+        "renderer configuration; the tool downloads nothing itself."
+    ),
+    "audio_render_failed": "Fix the project and options; see the error text, then retry.",
     Code.INTERNAL: "Retry the call. If it still fails, run the plugin doctor and inspect the error code.",
 }
 
 SCHEMA_SEARCH = {
     "name": "assetrizz_search",
     "description": (
-        "Search the assetrizz 2D game-asset catalog (FTS over slugs, tags, "
-        "descriptions, subjects, styles, categories). op=search filters; op=get "
-        "returns one asset by id or slug; op=stats returns library counts. "
-        "Does not compose scenes — use assetrizz_scene for that. If deferred, "
+        "Search the assetrizz 2D game-asset catalog. op=search filters; op=get "
+        "returns one asset by id or slug; op=stats returns counts. Does not "
+        "compose scenes. If deferred, "
         f'tool_search(["assetrizz"]) or skill_view("{SKILL_ID}").'
     ),
     "parameters": {
@@ -129,13 +143,10 @@ SCHEMA_SCENE = {
     "name": "assetrizz_scene",
     "description": (
         "Compose a 2D scene from library assets only. Ops: create, place, move, "
-        "scale, flip, layer (z-order), remove, tile (fill a rect), list, clear, "
-        "render (PNG under the export dir), save, load, compose (declarative "
-        "spec string). Assets must come from "
-        "assetrizz_search — no arbitrary file paths. Missing PNGs are fetched "
-        "on demand (pinned tag, SHA-256 verified) unless asset_mode is offline. "
-        "render returns a filesystem path, not a full PNG. The Desktop pane "
-        "live-previews the current scene and is where you download a local library. If deferred, "
+        "scale, flip, layer, remove, tile, list, clear, render, save, load, "
+        "compose (declarative JSON spec string). Assets come from "
+        "assetrizz_search; no arbitrary paths. Missing PNGs fetch on demand "
+        "unless offline. render returns a path, not a PNG. If deferred, "
         f'tool_search(["assetrizz"]) or skill_view("{SKILL_ID}").'
     ),
     "parameters": {
@@ -146,34 +157,62 @@ SCHEMA_SCENE = {
                 "enum": list(SCENE_OPS),
                 "description": "Scene action to perform.",
             },
-            "scene": {"type": "string", "description": "Scene id. Default: the current scene."},
-            "name": {"type": "string", "description": "Scene id for create, save, or load."},
-            "width": {"type": "integer", "description": "Scene or tile-fill width in pixels."},
-            "height": {"type": "integer", "description": "Scene or tile-fill height in pixels."},
-            "background": {
-                "type": "string",
-                "description": "For create: #RRGGBB, transparent, or a library slug to fill.",
-            },
-            "slug": {"type": "string", "description": "Library asset slug for place or tile."},
-            "asset_id": {"type": "integer", "description": "Library asset id for place or tile."},
-            "layer": {"type": "string", "description": "Layer id (L1, L2, …) for move/scale/flip/layer/remove."},
-            "x": {"type": "integer", "description": "X position in pixels (top-left)."},
-            "y": {"type": "integer", "description": "Y position in pixels (top-left)."},
-            "scale": {"type": "number", "description": "Scale factor for place or scale (default 1)."},
-            "flip_x": {"type": "boolean", "description": "Horizontal flip."},
-            "flip_y": {"type": "boolean", "description": "Vertical flip."},
-            "z": {"type": "integer", "description": "Z-order for place or layer. Higher is in front."},
+            "scene": {"type": "string"},
+            "name": {"type": "string"},
+            "width": {"type": "integer"},
+            "height": {"type": "integer"},
+            "background": {"type": "string"},
+            "slug": {"type": "string", "description": "Library asset slug."},
+            "asset_id": {"type": "integer", "description": "Library asset id."},
+            "layer": {"type": "string", "description": "Layer id (L1, L2, …)."},
+            "x": {"type": "integer", "description": "X position in pixels."},
+            "y": {"type": "integer", "description": "Y position in pixels."},
+            "scale": {"type": "number"},
+            "flip_x": {"type": "boolean"},
+            "flip_y": {"type": "boolean"},
+            "z": {"type": "integer"},
             "where": {
                 "type": "string",
                 "enum": ["front", "back"],
-                "description": "For op=layer, move the layer to front or back.",
             },
-            "tile_w": {"type": "integer", "description": "For op=tile, width of the filled rectangle."},
-            "tile_h": {"type": "integer", "description": "For op=tile, height of the filled rectangle."},
+            "tile_w": {"type": "integer"},
+            "tile_h": {"type": "integer"},
             "spec": {
                 "type": "string",
                 "description": "For op=compose: JSON spec string (template, style, terrain, place, optional hud).",
             },
+        },
+        "required": ["op"],
+        "additionalProperties": False,
+    },
+}
+
+SCHEMA_AUDIO = {
+    "name": "assetrizz_audio",
+    "description": (
+        "Synthesize game sound effects with the bundled sound-effects skill and "
+        "write music as notes/MIDI with music-production. project is a JSON "
+        "string; outputs stay under the plugin data/export dirs; never "
+        "downloads. music_render needs the user's music_config. If deferred, "
+        f'tool_search(["assetrizz"]).'
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "op": {
+                "type": "string",
+                "enum": list(AUDIO_OPS),
+                "description": "Audio action.",
+            },
+            "name": {"type": "string"},
+            "project": {"type": "string"},
+            "category": {"type": "string"},
+            "recipe": {"type": "string"},
+            "target": {
+                "type": "string",
+                "enum": ["godot", "unity", "unreal", "roblox", "web", "generic"],
+            },
+            "formats": {"type": "string"},
         },
         "required": ["op"],
         "additionalProperties": False,
@@ -300,6 +339,49 @@ def handle_scene(args: dict[str, Any] | None = None) -> str:
         return _from_exc(exc)
 
 
+def handle_audio(args: dict[str, Any] | None = None) -> str:
+    payload = _as_args(args)
+    op = str(payload.get("op") or "").strip().lower()
+    try:
+        from assetrizz_plugin import audio_core, audio_music, audio_sfx
+
+        if op == "list":
+            return _ok({"ops": list(AUDIO_OPS)})
+        if op == "doctor":
+            def _sub(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+                try:
+                    return fn()
+                except Exception as exc:  # a failing sub-doctor never fails the call
+                    return {"error": str(exc)}
+
+            return _ok(
+                {
+                    "status": audio_core.tool_status(),
+                    "sfx": _sub(audio_sfx.doctor),
+                    "music": _sub(audio_music.doctor),
+                }
+            )
+        if op == "sfx_recipes":
+            return _ok(audio_sfx.recipes(payload))
+        if op == "sfx_render":
+            return _ok(audio_sfx.render(payload))
+        if op == "sfx_export":
+            return _ok(audio_sfx.export(payload))
+        if op == "music_validate":
+            return _ok(audio_music.validate(payload))
+        if op == "music_midi":
+            return _ok(audio_music.midi(payload))
+        if op == "music_render":
+            return _ok(audio_music.render(payload))
+        return err(
+            Code.INVALID_OP,
+            f"Unknown op {op!r}.",
+            "Use one of: " + ", ".join(AUDIO_OPS) + ".",
+        )
+    except Exception as exc:
+        return _from_exc(exc)
+
+
 def _compose_scene(payload: dict[str, Any]) -> str:
     from assetrizz_plugin.compose_v2.compile import compile_spec
     from assetrizz_plugin.scene import compose, write_preview
@@ -390,7 +472,7 @@ def _compose_scene(payload: dict[str, Any]) -> str:
 
 
 def _from_exc(exc: BaseException) -> str:
-    if isinstance(exc, (ConfigError, LibraryError, PathError, SceneError)):
+    if isinstance(exc, (ConfigError, LibraryError, PathError, SceneError, AudioError)):
         code = getattr(exc, "code", None) or Code.INTERNAL
         fix = getattr(exc, "fix", "") or CODE_FIX.get(code)
         return err(code, str(exc), fix)
@@ -413,6 +495,14 @@ def handle_scene_safe(args: Any = None) -> str:
     return result if isinstance(result, str) else dumps(result)
 
 
+def handle_audio_safe(args: Any = None) -> str:
+    try:
+        result = handle_audio(args)
+    except Exception as exc:
+        result = _from_exc(exc)
+    return result if isinstance(result, str) else dumps(result)
+
+
 def tool_specs() -> list[dict[str, Any]]:
     return [
         {
@@ -426,6 +516,12 @@ def tool_specs() -> list[dict[str, Any]]:
             "schema": SCHEMA_SCENE,
             "handler": handle_scene_safe,
             "description": SCHEMA_SCENE["description"],
+        },
+        {
+            "name": "assetrizz_audio",
+            "schema": SCHEMA_AUDIO,
+            "handler": handle_audio_safe,
+            "description": SCHEMA_AUDIO["description"],
         },
     ]
 
@@ -449,7 +545,7 @@ def measure_schemas() -> dict[str, int]:
     import tiktoken
 
     text = json.dumps(
-        [SCHEMA_SEARCH, SCHEMA_SCENE],
+        [SCHEMA_SEARCH, SCHEMA_SCENE, SCHEMA_AUDIO],
         separators=(",", ":"),
         ensure_ascii=False,
     )
