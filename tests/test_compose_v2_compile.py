@@ -15,7 +15,7 @@ from PIL import Image
 from assetrizz_plugin.compose_v2 import BANDS, Metrics
 from assetrizz_plugin.compose_v2 import compile as compile_mod
 from assetrizz_plugin.compose_v2.compile import Issue, compile_spec
-from assetrizz_plugin.tools import SCENE_OPS, SCHEMA_SCENE, handle_scene_safe, measure_schemas
+from assetrizz_plugin.tools import SCENE_OPS, SCHEMA_SCENE, SCHEMA_SEARCH, handle_scene_safe, measure_schemas
 
 
 def _metrics() -> dict[str, Metrics]:
@@ -280,6 +280,7 @@ def test_scene_schema_adds_only_compose_and_an_opaque_spec_string():
     assert spec["type"] == "string"
     assert "properties" not in spec
 
-    counts = measure_schemas()
+    # compose-v2 budget covers search + scene only; assetrizz_audio has its own cap in test_audio_tool.py.
+    counts = measure_schemas([SCHEMA_SEARCH, SCHEMA_SCENE])
     assert counts["o200k_base"] <= 931 + 80
     assert counts["cl100k_base"] <= 918 + 80

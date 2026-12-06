@@ -81,6 +81,18 @@ Pass that object as the string value of `spec`. Keep using `op=place` /
 
 Sizes are 16–4096 px per side, at most 200 layers, scale 0.05–8.
 
+## Audio
+
+Use `assetrizz_audio` when the user wants synthesized game sound effects or
+original music. Ops: `doctor`, `sfx_recipes`, `sfx_render`, `sfx_export`,
+`music_validate`, `music_midi`, `music_render`. Pass the project as a JSON
+string and keep outputs under the plugin data / export directories. The full
+sound design guide is `skill_view("assetrizz:sound-effects")`; the music guide
+is `skill_view("assetrizz:music-production")`. The tool never downloads
+recordings, sample banks, or renderers, and it never calls the skills' setup
+commands. Music audio rendering needs the user's own `music_config`; without
+it `music_render` fails with `audio_tool_missing`. MIDI export always works.
+
 ## Pane
 
 The Assetrizz Desktop / dashboard pane (dark mode) live-previews the current

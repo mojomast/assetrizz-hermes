@@ -5,6 +5,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - Unreleased
+
+Minor feature release: game audio.
+
+### Added
+
+- `assetrizz_audio` tool with these ops: `doctor`, `sfx_recipes`, `sfx_render`, `sfx_export`, `music_validate`, `music_midi` and `music_render`. It runs in-process with NumPy, and its outputs stay under the plugin data directory and the Export directory.
+- Vendored MIT skills [owoevan-dev/sfx-skill](https://github.com/owoevan-dev/sfx-skill) (`skills/sound-effects`, 0.4.0 at `03c0d295`) and [owoevan-dev/music-skill](https://github.com/owoevan-dev/music-skill) (`skills/music-production`, 0.13.0 at `31d6949a`), registered as Hermes skills. music-skill's GPL Surge XT hosts are not vendored.
+- Optional `audio` extra (NumPy) and the settings `music_config` and `sfx_library`.
+- `THIRD_PARTY_NOTICES.md` and `skills/VENDORED.md`.
+- A rewritten README with a quickstart, a copy-paste agent prompt, a tool reference generated from the registered schemas (`scripts/gen_readme_tables.py`, checked by `tests/test_readme.py`), configuration, an offline and security model, troubleshooting and a FAQ.
+- [docs/demo.md](docs/demo.md): a real, step-by-step run of an agent adding sprites, a composed scene, five synthesized sound effects and a MIDI loop to the small game in `examples/demo-game/`, with before and after screenshots and spectrograms. About 0.7 MB of examples and images, all committed. `examples/demo-game/tools/run_demo.py` regenerates it.
+
+### Changed
+
+- Plugin, package, and dashboard manifest versions are `0.3.0`.
+- README: the disclosure no longer says no subprocesses are spawned. FFmpeg (Ogg, MP3, FLAC export) and a configured music renderer are separate processes you opt into.
+
 ## [0.2.0] - 2026-11-11
 
 Minor feature release: compose-v2.

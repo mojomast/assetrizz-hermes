@@ -1,0 +1,2337 @@
+{
+ "note": "The machine-readable side of the style maps (style-maps.md): the axes a style is described on, the limits review uses for each of its checks with where each comes from, and the map entries a project's `style` may name. An entry's checks override the defaults for the checks on the axes it governs. 'ours' marks a number this project set itself (on its early agent pieces), not a number from a source; per the project's rule a limit is never set on agent pieces again, only from the literature or measured on professional work. A family's or entry's `published_mix` is the published long-term spectrum measurement `analyze` sets the master beside (Pestana et al. 2013's slope over 100 Hz-10 kHz); an entry's replaces its family's, and `borrowed` or `why_none` says why one is lent or absent. An entry's `tempo_bpm` is the tempo range its source gives (its map's tempo cell); `review` asks about a piece whose main tempo lies outside it, a half- or double-time reading counting as inside. A family's `treatments` (0.11) are, by a part's role, the kinds of treatment a published source documents: each with the processing catalog's tools that do it (references/processing-catalog.json), `how` (usual: a corroborated defining convention; often: a source speaks of its frequency; documented: a session or a tutorial), its context, its source (a key of research/effects-0.11's literature notes, cited in the family's map) and `styles` where it holds for some entries only; `none` where the source says the role takes little or none of the kind. A family's `treatments_from` (0.11) names, for the entries it lists (`styles`), the family whose map each role (`roles`) reads where the family's own documents none, with the reason (`why`): that map's entries that hold for its whole family.",
+ "axes": [
+  "tempo",
+  "harmony",
+  "melody",
+  "rhythm",
+  "timbre",
+  "form",
+  "mix"
+ ],
+ "checks": {
+  "vertical": {
+   "axis": "harmony",
+   "params": {
+    "sustain_beats": 0.75,
+    "overlap_beats": 0.5,
+    "widest": 13
+   },
+   "origin": "ours",
+   "source": "the lengths are ours; the widest distance counted is the minor ninth of the avoid-note rule arrangement.md gives, wider compounds being given apart after Sethares (1993), whose model gives a semitone two octaves wide a quarter of a close one's roughness or less",
+   "what": "minor seconds and ninths between a sustained note and another part's note"
+  },
+  "clash": {
+   "axis": "harmony",
+   "params": {
+    "beats": 1.0,
+    "one_by_one": 5
+   },
+   "origin": "ours",
+   "source": "the places are the bar's two strongest metric levels (Longuet-Higgins and Lee 1984); the length and the number asked one by one are ours",
+   "what": "a counted clash that begins on a downbeat or a half-bar and sounds a beat or more, asked by itself"
+  },
+  "outside_chord": {
+   "axis": "harmony",
+   "params": {},
+   "origin": "source",
+   "source": "Open Music Theory, Embellishing Tones (the kinds); Longuet-Higgins and Lee 1984 (strong positions); Temperley 2007 (rock melodies leave them unresolved)",
+   "what": "notes on strong positions outside the written chord, not resolved by step"
+  },
+  "parallels": {
+   "axis": "harmony",
+   "params": {
+    "window": 8,
+    "doubled_share": 0.75
+   },
+   "ask": true,
+   "origin": "source",
+   "source": "Open Music Theory, First-Species Counterpoint (the rule, for independent voices); the window and the doubled share are ours",
+   "what": "parallel fifths and octaves between lines moving the same way"
+  },
+  "low_intervals": {
+   "axis": "harmony",
+   "params": {},
+   "origin": "source",
+   "source": "Hoffmann's low interval limits (arrangement.md, Spacing)",
+   "what": "close intervals under their low limit"
+  },
+  "static_texture": {
+   "axis": "form",
+   "params": {
+    "static_bars": 16,
+    "processes_vary": false
+   },
+   "origin": "ours",
+   "what": "every part repeating the same block of 1, 2, 4 or 8 bars note for note; with processes_vary, only the runs of the span in which no filter sweep, gain automation or controller curve moves the sound"
+  },
+  "repetition": {
+   "axis": "form",
+   "params": {
+    "pitched_loop_bars": 24,
+    "percussion_loop_bars": 33
+   },
+   "origin": "ours",
+   "what": "a part repeating a 1-, 2- or 4-bar cycle unchanged"
+  },
+  "literal_returns": {
+   "axis": "form",
+   "params": {},
+   "origin": "ours",
+   "what": "a section repeating an earlier one note for note in every part"
+  },
+  "arrivals_thinner": {
+   "axis": "form",
+   "params": {
+    "lower_measures": 2
+   },
+   "origin": "ours",
+   "what": "an arrival section thinner than the one before it in notes per bar, parts or velocity"
+  },
+  "sections_alike": {
+   "axis": "form",
+   "params": {
+    "density_share": 0.1,
+    "velocity": 3
+   },
+   "origin": "ours",
+   "what": "neighbouring sections with the same parts and nearly the same density and dynamics"
+  },
+  "stiffness": {
+   "axis": "harmony",
+   "params": {
+    "block_share": 0.9,
+    "min_chords": 8
+   },
+   "origin": "ours",
+   "what": "chord parts struck and released as one block"
+  },
+  "unchanging_part": {
+   "axis": "form",
+   "params": {
+    "share": 0.9
+   },
+   "ask": false,
+   "origin": "ours",
+   "what": "a rhythm or harmony part keeping one bar rhythm, and one chord shape where at least half its attacks are chords, over the share of its bars and chords in every section of 4 bars or more in which it attacks in 3 bars of 4, two such sections or more (views.accompaniment); asked where the entry governing the form says its sections differ in texture, or where the plan says a section differs from the one before"
+  },
+  "pushes": {
+   "axis": "rhythm",
+   "params": {},
+   "ask": true,
+   "origin": "source",
+   "source": "Tan, Lustig and Temperley 2019 (rock and pop melodies anticipate strong beats); Witek et al. 2014 (moderate syncopation)",
+   "what": "no melody or accompaniment attack anticipating a downbeat or half-bar"
+  },
+  "restatement": {
+   "axis": "melody",
+   "params": {
+    "min_bars": 8
+   },
+   "origin": "source",
+   "source": "Summach 2011 (pop sections state and restate an idea); Caplin 1998 (the sentence); the 8 bars are ours",
+   "what": "a section whose melody bars restate no earlier bar's rhythm and shape"
+  },
+  "melody_durations": {
+   "axis": "melody",
+   "params": {
+    "min_categories": 3
+   },
+   "origin": "ours",
+   "what": "a melody of few duration values"
+  },
+  "melody_velocities": {
+   "axis": "melody",
+   "params": {
+    "min_values": 4
+   },
+   "origin": "ours",
+   "what": "a melody of nearly flat velocity"
+  },
+  "transposed_samples": {
+   "axis": null,
+   "params": {
+    "limit_semitones": 4
+   },
+   "origin": "ours",
+   "what": "notes playing a sample transposed far from its root"
+  },
+  "highpass": {
+   "axis": null,
+   "params": {
+    "loss_db": 1.5
+   },
+   "origin": "ours",
+   "what": "a part's high-pass taking from the fundamental of its lowest note"
+  },
+  "widespread_lowpass": {
+   "axis": "mix",
+   "params": {
+    "below_hz": 12000,
+    "share": 0.5,
+    "min_parts": 3
+   },
+   "origin": "source",
+   "source": "Senior 2012 (Sound On Sound, Q&A): widespread low-pass filtering seldom helps a mix and easily dulls it; the 12 kHz (the lower edge of air in the mixing books listed by Moffat, De Man and Reiss 2022), the half and the three parts are ours",
+   "what": "most parts other than the bass low-passed at or under 12 kHz"
+  },
+  "tempo_range": {
+   "axis": "tempo",
+   "params": {},
+   "origin": "source",
+   "source": "the tempo ranges the entries' sources give (their maps' tempo cells, `tempo_bpm`); reading half and double time as inside is ours",
+   "what": "the piece's main tempo outside the range its style entry's source gives"
+  },
+  "treatment_part": {
+   "axis": "mix",
+   "params": {
+    "how": "usual"
+   },
+   "ask": false,
+   "origin": "ours",
+   "what": "a part whose role the map of the style governing the mix documents a kind of treatment for as usual (its `treatments`), while its mix holds no tool of that kind (views.treatment); asked of no family until a rule passes calibration on the 28 projects and paired cases (research/effects-0.11/calibration-treatment.md; Astra's review d011b, point 8): an entry may concern one instrument of the role, as an electric piano's tremolo does"
+  }
+ },
+ "families": {
+  "orchestral": {
+   "map": "style-map-orchestral.md",
+   "checks": {
+    "pushes": {
+     "ask": false,
+     "origin": "source",
+     "source": "Tan, Lustig and Temperley 2019 measured pushes in rock melodies; none of the family's sources describes anticipatory pushes (style-map-orchestral.md)"
+    }
+   },
+   "treatments": {
+    "harmony": [
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "sample mock-ups: every part sent to one shared reverb, the samplers' own reverb off, as a first approach",
+      "source": "scoring:S9",
+      "also": [
+       "scoring:S1"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [],
+      "how": "often",
+      "context": "other processing typically minimal: gentle control of loud peaks at most (1.5:1 on the bus on one record)",
+      "source": "scoring:S4",
+      "also": [
+       "scoring:S6"
+      ],
+      "none": true
+     },
+     {
+      "kind": "correction",
+      "tools": [
+       "mix.eq"
+      ],
+      "how": "documented",
+      "context": "EQ a last resort, in small moves; a cut near 900 Hz on boxy violins (recorded players)",
+      "source": "scoring:S4",
+      "also": [
+       "scoring:S10"
+      ]
+     },
+     {
+      "kind": "modulation",
+      "tools": [],
+      "how": "documented",
+      "context": "chorus made strings sound artificial and did little for woodwind (a subtle chorus worked on brass)",
+      "source": "scoring:S10",
+      "none": true
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "strings in a live room, reverb about 1.5-2.5 s (up to 4 s for a swimmy sound)",
+      "source": "scoring:S6",
+      "also": [
+       "scoring:S4"
+      ]
+     }
+    ],
+    "melody": [
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "sample mock-ups: every part sent to one shared reverb, the samplers' own reverb off, as a first approach",
+      "source": "scoring:S9",
+      "also": [
+       "scoring:S1"
+      ]
+     }
+    ],
+    "rhythm": [
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "more reverb on the rear sections (percussion, brass), less on the front",
+      "source": "scoring:S2",
+      "also": [
+       "scoring:S10"
+      ]
+     }
+    ],
+    "texture": [
+     {
+      "kind": "colour",
+      "tools": [
+       "mix.saturate",
+       "surge_fx.distortion"
+      ],
+      "how": "documented",
+      "context": "saturation and overdrive on single parts (an electric cello)",
+      "source": "scoring:S11",
+      "styles": [
+       "orchestral/cinematic"
+      ]
+     },
+     {
+      "kind": "sound design",
+      "tools": [
+       "surge_fx.resonator",
+       "surge_fx.nimbus"
+      ],
+      "how": "documented",
+      "context": "synths through resonators (Dune); granular plug-ins (another score)",
+      "source": "scoring:S12",
+      "also": [
+       "scoring:S11"
+      ],
+      "styles": [
+       "orchestral/cinematic"
+      ]
+     }
+    ]
+   }
+  },
+  "horror": {
+   "map": "style-map-horror.md",
+   "checks": {
+    "vertical": {
+     "ask": false,
+     "origin": "source",
+     "source": "Lehne and Koelsch 2015: dissonance and instability carry the tension; Ireland 2023 (The Conversation): the dissonance is left standing; Trevor et al. 2020: rough, scream-like music"
+    },
+    "outside_chord": {
+     "ask": false,
+     "origin": "source",
+     "source": "Lehne and Koelsch 2015: dissonance and instability carry the tension; Ireland 2023 (The Conversation): the dissonance is left standing"
+    },
+    "low_intervals": {
+     "ask": false,
+     "origin": "source",
+     "source": "Ireland 2023 (The Conversation): low drones and rumbling; film-score.md: low clusters for dread"
+    },
+    "pushes": {
+     "ask": false,
+     "origin": "source",
+     "source": "Tan, Lustig and Temperley 2019 measured pushes in rock melodies; none of the family's sources describes them (style-map-horror.md)"
+    }
+   },
+   "treatments": {
+    "texture": [
+     {
+      "kind": "sound design",
+      "tools": [
+       "surge_fx.nimbus",
+       "surge_fx.distortion",
+       "surge_fx.reverb_2"
+      ],
+      "how": "documented",
+      "context": "recordings broken into granular pieces, distorted and stretched into large reverbs (The Callisto Protocol)",
+      "source": "scoring:S15"
+     }
+    ]
+   }
+  },
+  "electronic": {
+   "map": "style-map-electronic.md",
+   "checks": {
+    "pushes": {
+     "ask": false,
+     "origin": "source",
+     "source": "Tan, Lustig and Temperley 2019 measured pushes in rock melodies; the family's sources describe syncopation in the drums, not anticipations in melody (style-map-electronic.md)"
+    }
+   },
+   "published_mix": {
+    "genre": "electronic",
+    "slope": -0.746,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged electronic"
+   },
+   "treatments": {
+    "drums": [
+     {
+      "kind": "colour",
+      "tools": [
+       "mix.saturate",
+       "surge_fx.tape",
+       "airwindows.ToTape6"
+      ],
+      "how": "documented",
+      "context": "the kick saturated or taped (house, techno); the drum group through a saturator (drum and bass); tape as a finish",
+      "source": "electronic:S9",
+      "also": [
+       "electronic:S9b",
+       "electronic:S10",
+       "electronic:S18"
+      ]
+     },
+     {
+      "kind": "lo-fi",
+      "tools": [
+       "airwindows.DeRez2",
+       "effects.bitcrush"
+      ],
+      "how": "documented",
+      "context": "one open hat very slightly bitcrushed (house); a bitcrushed ride (drum and bass)",
+      "source": "electronic:S9",
+      "also": [
+       "electronic:S18"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "light drum-bus compression, tape to finish",
+      "source": "electronic:S10",
+      "styles": [
+       "electronic/techno"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "kit.gated_reverb"
+      ],
+      "how": "often",
+      "context": "the gated-reverb snare, a common trick of 1980s dance music",
+      "source": "electronic:S3",
+      "also": [
+       "electronic:S22"
+      ],
+      "styles": [
+       "electronic/synthwave"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "the top layer of a three-layer snare in a subtle hall",
+      "source": "electronic:S18",
+      "styles": [
+       "electronic/drum-and-bass"
+      ]
+     },
+     {
+      "kind": "sound design",
+      "tools": [
+       "surge_fx.resonator"
+      ],
+      "how": "documented",
+      "context": "a resonator with feedback giving a closed hi-hat a metallic ring",
+      "source": "electronic:S27"
+     }
+    ],
+    "bass": [
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.duck"
+      ],
+      "how": "usual",
+      "context": "the bass ducked in time with the beat (sidechain): pumping is almost universal in French house and EDM, the bass among the parts most ducked; keyed by the kick or a steady pulse",
+      "source": "electronic:S1",
+      "also": [
+       "electronic:S11",
+       "electronic:S8"
+      ],
+      "styles": [
+       "electronic/house",
+       "electronic/festival-edm"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.duck"
+      ],
+      "how": "often",
+      "context": "the sub-bass ducked by the kick, quite popular in dance music",
+      "source": "electronic:S5",
+      "styles": [
+       "electronic/dubstep"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.duck"
+      ],
+      "how": "documented",
+      "context": "an off-beat bass pumping from the kick",
+      "source": "electronic:S13",
+      "styles": [
+       "electronic/trance"
+      ]
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "mix.saturate",
+       "airwindows.BassDrive",
+       "surge_fx.distortion"
+      ],
+      "how": "often",
+      "context": "saturation or distortion on 808s and subs, common among the producers interviewed; the lowest band driven far less (a split near 123 Hz)",
+      "source": "electronic:S11",
+      "also": [
+       "electronic:S16"
+      ]
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "surge_fx.distortion",
+       "surge_fx.waveshaper",
+       "airwindows.Fracture"
+      ],
+      "how": "documented",
+      "context": "a reese bass distorted or folded (drum and bass, techno)",
+      "source": "electronic:S25",
+      "also": [
+       "electronic:S2"
+      ]
+     }
+    ],
+    "harmony": [
+     {
+      "kind": "modulation",
+      "tools": [
+       "surge_fx.chorus",
+       "effects.chorus"
+      ],
+      "how": "documented",
+      "context": "chorus on 1980s polysynth sounds: most of one synth's patches (the Elka Synthex); string synths with it built in",
+      "source": "electronic:S23",
+      "styles": [
+       "electronic/synthwave"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send",
+       "surge_fx.reverb_2"
+      ],
+      "how": "documented",
+      "context": "supersaw chords through a reverb at half its size; pitch-bent stabs in a little reverb (5 % wet)",
+      "source": "electronic:S12",
+      "also": [
+       "electronic:S26"
+      ]
+     }
+    ],
+    "melody": [
+     {
+      "kind": "delay",
+      "tools": [
+       "mix.delay",
+       "surge_fx.delay"
+      ],
+      "how": "documented",
+      "context": "a festival lead with a delay (feedback about 40 %, mix about 30 %)",
+      "source": "electronic:S20",
+      "styles": [
+       "electronic/festival-edm"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send",
+       "surge_fx.reverb_2"
+      ],
+      "how": "documented",
+      "context": "the festival lead in a long reverb (about 3.6 s)",
+      "source": "electronic:S20",
+      "styles": [
+       "electronic/festival-edm"
+      ]
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "surge_fx.ensemble",
+       "surge_fx.chorus"
+      ],
+      "how": "documented",
+      "context": "the festival lead with a little chorus-ensemble (about 20 %)",
+      "source": "electronic:S20",
+      "styles": [
+       "electronic/festival-edm"
+      ]
+     }
+    ],
+    "texture": [
+     {
+      "kind": "sound design",
+      "tools": [
+       "surge_fx.nimbus"
+      ],
+      "how": "documented",
+      "context": "granular processing: grains of about 10-100 ms, dense, their position modulated",
+      "source": "electronic:S6"
+     },
+     {
+      "kind": "delay",
+      "tools": [
+       "mix.delay",
+       "surge_fx.delay"
+      ],
+      "how": "documented",
+      "context": "an arpeggio through a delay, then a reverb; a kalimba through a tape delay",
+      "source": "electronic:S24"
+     },
+     {
+      "kind": "sound design",
+      "tools": [
+       "surge_fx.ring_modulator",
+       "surge_fx.flanger"
+      ],
+      "how": "documented",
+      "context": "ring modulation, flanging and delay from a modified Casio (Autechre)",
+      "source": "electronic:S14",
+      "styles": [
+       "electronic/idm"
+      ]
+     }
+    ],
+    "effect": [
+     {
+      "kind": "modulation",
+      "tools": [
+       "mix.filter_sweep"
+      ],
+      "how": "documented",
+      "context": "white noise through a resonant low-pass opening into the chorus: a sweep",
+      "source": "electronic:S27"
+     }
+    ]
+   }
+  },
+  "jpop": {
+   "map": "style-map-jpop.md",
+   "published_mix": {
+    "genre": "pop",
+    "slope": -0.943,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged pop",
+    "borrowed": "no spectrum of J-pop read; the nearest published measurement"
+   },
+   "checks": {
+    "unchanging_part": {
+     "ask": true,
+     "origin": "source",
+     "source": "Summach 2012, in Open Music Theory (Hughes and Lavengood, Verse-Chorus Form): the chorus more intense than the verse, a fuller or busier texture; Koozin 2011, Music Theory Online 17(3), paragraphs 15-16: a rhythm guitar's voicing changes between verse and chorus, open-string chords in one and barre or power chords in the other"
+    }
+   },
+   "treatments_from": {
+    "styles": [
+     "jpop/anime-opening",
+     "jpop/city-pop"
+    ],
+    "roles": {
+     "drums": "rock",
+     "bass": "rock",
+     "rhythm": "rock",
+     "harmony": "pop",
+     "melody": "pop"
+    },
+    "why": "no source read documents a J-pop band's processing; the anime opening and city pop are played on a rock band's instruments with pop's keyboards (anime-opening.md, Instruments; style-map-jpop.md), so their drum, bass and rhythm parts read the rock family's map and their harmony and melody parts the pop family's: the skill's choice, as the family's spectrum is borrowed"
+   }
+  },
+  "pop": {
+   "map": "style-map-pop.md",
+   "published_mix": {
+    "genre": "pop",
+    "slope": -0.943,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged pop"
+   },
+   "checks": {
+    "unchanging_part": {
+     "ask": true,
+     "origin": "source",
+     "source": "Summach 2012, in Open Music Theory (Hughes and Lavengood, Verse-Chorus Form): the chorus more intense than the verse, a fuller or busier texture; Koozin 2011, Music Theory Online 17(3), paragraphs 15-16: a rhythm guitar's voicing changes between verse and chorus, open-string chords in one and barre or power chords in the other"
+    }
+   },
+   "treatments": {
+    "harmony": [
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.tremolo",
+       "mix.auto_pan"
+      ],
+      "how": "usual",
+      "context": "an electric piano's tremolo, panning side to side in stereo: by far its most common stereo effect, almost synonymous with it",
+      "source": "pop:1",
+      "also": [
+       "pop:2",
+       "pop:3"
+      ]
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.phaser",
+       "surge_fx.phaser"
+      ],
+      "how": "often",
+      "context": "a phaser on the electric piano, widely used; often heard on slower songs and ballads from the later 1970s",
+      "source": "pop:2",
+      "also": [
+       "pop:3"
+      ]
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.chorus",
+       "surge_fx.chorus"
+      ],
+      "how": "often",
+      "context": "chorus on the electric piano, commonly applied, after the phaser had been",
+      "source": "pop:1",
+      "also": [
+       "pop:2",
+       "pop:3"
+      ]
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "surge_fx.exciter"
+      ],
+      "how": "documented",
+      "context": "an exciter to give a dull electric piano some top, with care",
+      "source": "pop:14"
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "surge_fx.ensemble",
+       "effects.chorus"
+      ],
+      "how": "documented",
+      "context": "an ensemble chorus, which defined one string machine (the RS202)",
+      "source": "kinds:S21"
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.chorus",
+       "surge_fx.chorus"
+      ],
+      "how": "documented",
+      "context": "chorus on backdrop parts such as pads, kept shallow and slow so that they do not recede too far",
+      "source": "pop:4"
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "a hall on the piano",
+      "source": "pop:16",
+      "styles": [
+       "pop/ballad"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "the piano at 1.2:1 with a soft knee, 2-5 dB on chords, for sustain",
+      "source": "pop:16",
+      "styles": [
+       "pop/ballad"
+      ]
+     }
+    ],
+    "rhythm": [
+     {
+      "kind": "correction",
+      "tools": [
+       "mix.highpass",
+       "mix.eq"
+      ],
+      "how": "documented",
+      "context": "Nile Rodgers' guitar high-passed at 160 Hz and cut at 220 Hz to leave the bass room, its treble lifted (Chic, Le Freak)",
+      "source": "pop:11",
+      "styles": [
+       "pop/disco"
+      ]
+     }
+    ],
+    "drums": [
+     {
+      "kind": "space",
+      "tools": [
+       "kit.gated_reverb"
+      ],
+      "how": "documented",
+      "context": "gated reverb on the drums, a classic sound (Phil Collins, Peter Gabriel); Hugh Padgham's own route",
+      "source": "pop:5",
+      "also": [
+       "pop:6"
+      ]
+     },
+     {
+      "kind": "delay",
+      "tools": [
+       "mix.delay"
+      ],
+      "how": "documented",
+      "context": "a drum machine given a short digital delay instead of a reverb, which can muddy it (Hugh Padgham)",
+      "source": "pop:6"
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "surge_fx.exciter"
+      ],
+      "how": "documented",
+      "context": "a touch of excitement on close-miked drums and cymbals",
+      "source": "pop:14",
+      "also": [
+       "pop:15"
+      ]
+     }
+    ],
+    "bass": [
+     {
+      "kind": "colour",
+      "tools": [
+       "surge_fx.exciter"
+      ],
+      "how": "documented",
+      "context": "an enhancer adding the top that a miked bass lacks",
+      "source": "pop:15"
+     }
+    ],
+    "melody": [
+     {
+      "kind": "delay",
+      "tools": [
+       "mix.delay",
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "saxophone parts through a delay and a digital reverb (ABC)",
+      "source": "pop:7"
+     }
+    ]
+   }
+  },
+  "rock": {
+   "map": "style-map-rock.md",
+   "checks": {
+    "parallels": {
+     "ask": false,
+     "origin": "source",
+     "source": "Herbst 2019 and Lilja 2015: distorted guitars play power chords, which move in parallel fifths; Wikipedia, Doom metal: guitars and bass on the same riff, \"the usual heavy metal compositional technique\" (read 9 November 2026)"
+    },
+    "unchanging_part": {
+     "ask": true,
+     "origin": "source",
+     "source": "Summach 2012, in Open Music Theory (Hughes and Lavengood, Verse-Chorus Form): the chorus more intense than the verse, a fuller or busier texture; Koozin 2011, Music Theory Online 17(3), paragraphs 15-16: a rhythm guitar's voicing changes between verse and chorus, open-string chords in one and barre or power chords in the other",
+     "params": {
+      "witnesses": [
+       "rock/heavy-metal",
+       "rock/thrash",
+       "rock/doom",
+       "rock/extreme-metal",
+       "rock/metalcore",
+       "rock/nu-metal",
+       "rock/power-metal",
+       "rock/punk",
+       "rock/progressive"
+      ]
+     },
+     "witnesses_source": "Hudson 2021, Music Theory Online 27(1), [2.1.1]: metal is built from riff modules, and a major shift in drum pattern makes a new module as a new riff does, so in these styles a rhythm or harmony part that keeps its riff from the verse into the arrival is not asked about where the bass or the kit changes between the two (the metal styles from that source; punk and progressive, where math rock is written, are this skill's extension)"
+    }
+   },
+   "published_mix": {
+    "genre": "rock",
+    "slope": -0.979,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged rock"
+   },
+   "treatments": {
+    "drums": [
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor",
+       "airwindows.Pressure4"
+      ],
+      "how": "documented",
+      "context": "the room microphones compressed (about 4:1, sometimes 2:1; hard in another mix); on a kit part, its compressor",
+      "source": "rock:S3",
+      "also": [
+       "rock:S4"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "parallel compression of the drums, blended back (6:1 at about 18 dB on the kick, snare and toms)",
+      "source": "rock:S6",
+      "also": [
+       "rock:S2"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "kit.gated_reverb"
+      ],
+      "how": "documented",
+      "context": "a room gated open by the snare (one song); gated reverb on the drums, a classic sound (Phil Collins, Peter Gabriel)",
+      "source": "rock:S2",
+      "also": [
+       "rock:S12"
+      ]
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "surge_fx.tape",
+       "airwindows.ToTape6",
+       "mix.saturate"
+      ],
+      "how": "documented",
+      "context": "the drums recorded to tape at 30 ips; tape on the snare and tom buses for body and warmth",
+      "source": "rock:S3",
+      "also": [
+       "rock:S6"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [],
+      "how": "documented",
+      "context": "a dry record overall, at the band's wish (a little reverb added in the final mix; Green Day, Dookie)",
+      "source": "rock:S9",
+      "styles": [
+       "rock/punk"
+      ],
+      "none": true
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "a short plate on the snare (about 500-800 ms, 7-11 ms pre-delay) as a general guide; one or two reverbs in all",
+      "source": "rock:S5",
+      "styles": [
+       "rock/heavy-metal",
+       "rock/thrash",
+       "rock/power-metal",
+       "rock/extreme-metal",
+       "rock/doom",
+       "rock/metalcore",
+       "rock/nu-metal"
+      ]
+     }
+    ],
+    "rhythm": [
+     {
+      "kind": "space",
+      "tools": [],
+      "how": "documented",
+      "context": "a dry record overall, at the band's wish (a little reverb added in the final mix; Green Day, Dookie)",
+      "source": "rock:S9",
+      "styles": [
+       "rock/punk"
+      ],
+      "none": true
+     },
+     {
+      "kind": "space",
+      "tools": [],
+      "how": "documented",
+      "context": "electric guitars kept out of the reverb (one song); a whole mix kept very dry (another)",
+      "source": "rock:S2",
+      "also": [
+       "rock:S3"
+      ],
+      "none": true
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "an 1176-type compressor on the guitars (per track; on a submix in one song)",
+      "source": "rock:S4",
+      "also": [
+       "rock:S2"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [],
+      "how": "often",
+      "context": "distorted rhythm guitars left uncompressed by many producers: the distortion already restricts their range",
+      "source": "rock:S6",
+      "also": [
+       "rock:S5"
+      ],
+      "styles": [
+       "rock/heavy-metal",
+       "rock/thrash",
+       "rock/power-metal",
+       "rock/extreme-metal",
+       "rock/doom",
+       "rock/metalcore",
+       "rock/nu-metal"
+      ],
+      "none": true
+     },
+     {
+      "kind": "delay",
+      "tools": [
+       "mix.delay"
+      ],
+      "how": "documented",
+      "context": "filtered sixteenth-note delays and quarter and eighth echoes panned left and right",
+      "source": "rock:S4"
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.tremolo"
+      ],
+      "how": "documented",
+      "context": "a tremolo on one guitar track",
+      "source": "rock:S4"
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "surge_fx.spring_reverb"
+      ],
+      "how": "documented",
+      "context": "a spring reverb on the guitars, with heavy compression and a delay across two amps",
+      "source": "rock:S4"
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.flanger",
+       "surge_fx.flanger",
+       "effects.chorus"
+      ],
+      "how": "documented",
+      "context": "an Electric Mistress set nearer chorus than flange: a bright, glassy guitar (Andy Summers)",
+      "source": "rock:S11"
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "surge_fx.tape",
+       "airwindows.ToTape6"
+      ],
+      "how": "documented",
+      "context": "tape emulation at 30 ips on the guitars for warmth and cohesion",
+      "source": "rock:S6",
+      "styles": [
+       "rock/heavy-metal",
+       "rock/thrash",
+       "rock/power-metal",
+       "rock/extreme-metal",
+       "rock/doom",
+       "rock/metalcore",
+       "rock/nu-metal"
+      ]
+     },
+     {
+      "kind": "correction",
+      "tools": [
+       "mix.highpass",
+       "mix.eq",
+       "mix.lowpass"
+      ],
+      "how": "documented",
+      "context": "a high-pass by the tuning (65-105 Hz) and a cut near 250 Hz; on the bus a high-pass near 85 Hz and a low-pass near 7.5 kHz",
+      "source": "rock:S5",
+      "also": [
+       "rock:S6"
+      ],
+      "styles": [
+       "rock/heavy-metal",
+       "rock/thrash",
+       "rock/power-metal",
+       "rock/extreme-metal",
+       "rock/doom",
+       "rock/metalcore",
+       "rock/nu-metal"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send",
+       "surge_fx.reverb_1"
+      ],
+      "how": "often",
+      "context": "heavy reverb on a clean-ish, big guitar tone, typically (the source names no kind of reverb)",
+      "source": "rock:S16",
+      "styles": [
+       "rock/surf"
+      ]
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.tremolo"
+      ],
+      "how": "often",
+      "context": "tremolo, common on surf guitar",
+      "source": "rock:S16",
+      "styles": [
+       "rock/surf"
+      ]
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.tremolo"
+      ],
+      "how": "documented",
+      "context": "two amps' tremolos at different rates for one riff (Only Shallow)",
+      "source": "rock:S7",
+      "styles": [
+       "rock/shoegaze"
+      ]
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "mix.amp",
+       "airwindows.Drive"
+      ],
+      "how": "documented",
+      "context": "distortion from effects fed into a Marshall and from overdriven microphones",
+      "source": "rock:S7",
+      "styles": [
+       "rock/shoegaze"
+      ]
+     }
+    ],
+    "bass": [
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor",
+       "airwindows.Pressure4",
+       "airwindows.VariMu"
+      ],
+      "how": "often",
+      "context": "4:1 or more, commonplace in chart mixes; in metal two compressors in series, 8:1 or 10:1 often needed",
+      "source": "rock:S13",
+      "also": [
+       "rock:S5"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.duck"
+      ],
+      "how": "often",
+      "context": "the bass ducked on each kick, rarely by more than 2-3 dB: a well-known workhorse technique",
+      "source": "rock:S13"
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "a dbx 160A on the bass in Japanese rock (Soichiro Nakamura)",
+      "source": "rock:S15"
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "mix.amp",
+       "mix.saturate",
+       "airwindows.BassDrive"
+      ],
+      "how": "documented",
+      "context": "distortion in parallel, heavily EQed; in metal a distorted channel band-limited (about 250-400 Hz to 2-5 kHz)",
+      "source": "rock:S13",
+      "also": [
+       "rock:S4",
+       "rock:S5"
+      ]
+     },
+     {
+      "kind": "correction",
+      "tools": [
+       "mix.eq"
+      ],
+      "how": "often",
+      "context": "the 1 kHz area brought out for definition, frequently in rock and metal",
+      "source": "rock:S13"
+     },
+     {
+      "kind": "colour",
+      "tools": [
+       "mix.saturate",
+       "airwindows.Drive"
+      ],
+      "how": "documented",
+      "context": "a fuzz pedal on the bass (My Bloody Valentine, Only Shallow)",
+      "source": "rock:S7",
+      "styles": [
+       "rock/shoegaze"
+      ]
+     }
+    ],
+    "melody": [
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "guitar solos compressed about 6 dB",
+      "source": "rock:S6",
+      "styles": [
+       "rock/heavy-metal",
+       "rock/thrash",
+       "rock/power-metal",
+       "rock/extreme-metal",
+       "rock/doom",
+       "rock/metalcore",
+       "rock/nu-metal"
+      ]
+     }
+    ],
+    "harmony": [
+     {
+      "kind": "modulation",
+      "tools": [
+       "surge_fx.rotary_speaker"
+      ],
+      "how": "documented",
+      "context": "a Hammond organ through a Leslie, miked at its horn and its drum",
+      "source": "rock:S1",
+      "also": [
+       "rock:S8"
+      ]
+     },
+     {
+      "kind": "lo-fi",
+      "tools": [
+       "effects.bitcrush",
+       "airwindows.DeRez2"
+      ],
+      "how": "documented",
+      "context": "a hook keyboard through a lo-fi plug-in",
+      "source": "rock:S3"
+     },
+     {
+      "kind": "delay",
+      "tools": [
+       "mix.delay",
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "synths with an octave-up delay and a stone-room reverb",
+      "source": "rock:S4"
+     }
+    ]
+   }
+  },
+  "beats": {
+   "map": "style-map-beats.md",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Chapman 2003, quoted by Christodoulou 2020 (Dancecult): in hip-hop, sampled breakbeat grooves are looped; Schloss 2002, quoted there: cyclic motion, repetition and variation"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Schloss 2002, quoted by Christodoulou 2020 (Dancecult): repetition balanced by variation; the 16 bars are ours"
+    },
+    "pushes": {
+     "ask": false,
+     "origin": "source",
+     "source": "Tan, Lustig and Temperley 2019 measured pushes in rock melodies; the family's sources describe syncopation and swing in the drums, not anticipations in melody (style-map-beats.md)"
+    }
+   },
+   "published_mix": {
+    "genre": "hip-hop",
+    "slope": -0.814,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged hip-hop"
+   },
+   "treatments": {
+    "drums": [
+     {
+      "kind": "colour",
+      "tools": [
+       "surge_fx.tape",
+       "airwindows.ToTape6",
+       "mix.saturate"
+      ],
+      "how": "documented",
+      "context": "kicks and snares recorded hot to tape (Dr Dre, 2001); tape-style saturation on a lo-fi drum bus",
+      "source": "beats:6",
+      "also": [
+       "beats:5"
+      ]
+     },
+     {
+      "kind": "lo-fi",
+      "tools": [
+       "effects.bitcrush",
+       "airwindows.DeRez2",
+       "airwindows.BitGlitter"
+      ],
+      "how": "documented",
+      "context": "the SP-1200's 26.04 kHz and the MPC60's 12 bits emulated; a decimator on a snare, sample-rate reduction on a hat loop",
+      "source": "beats:6",
+      "also": [
+       "beats:7",
+       "beats:5"
+      ]
+     },
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "a drum-bus processor on the drum group",
+      "source": "beats:8",
+      "styles": [
+       "beats/boom-bap"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "a hall on the clap",
+      "source": "beats:8",
+      "styles": [
+       "beats/boom-bap"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send",
+       "surge_fx.spring_reverb"
+      ],
+      "how": "documented",
+      "context": "a dark reverb with spring-like overtones on the drum machine",
+      "source": "beats:5",
+      "styles": [
+       "beats/lo-fi"
+      ]
+     }
+    ],
+    "harmony": [
+     {
+      "kind": "correction",
+      "tools": [
+       "mix.highpass",
+       "mix.lowpass"
+      ],
+      "how": "documented",
+      "context": "the sample's low end rolled off and its top trimmed a little; a band-limited lo-fi channel beside it",
+      "source": "beats:8",
+      "also": [
+       "beats:4"
+      ]
+     },
+     {
+      "kind": "lo-fi",
+      "tools": [
+       "airwindows.ToTape6",
+       "mix.wow_flutter"
+      ],
+      "how": "documented",
+      "context": "gentle wow and flutter, the slow pitch drift of worn tape",
+      "source": "beats:11",
+      "also": [
+       "beats:5"
+      ],
+      "styles": [
+       "beats/lo-fi"
+      ]
+     },
+     {
+      "kind": "modulation",
+      "tools": [
+       "effects.chorus",
+       "surge_fx.chorus"
+      ],
+      "how": "often",
+      "context": "chorus on Rhodes-style keys, particularly popular; on a glassy synth loop",
+      "source": "beats:11",
+      "also": [
+       "beats:5"
+      ],
+      "styles": [
+       "beats/lo-fi"
+      ]
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "a lo-fi reverb on the piano",
+      "source": "beats:4",
+      "styles": [
+       "beats/lo-fi"
+      ]
+     }
+    ],
+    "texture": [
+     {
+      "kind": "noise",
+      "tools": [
+       "airwindows.DustBunny",
+       "airwindows.TapeDust"
+      ],
+      "how": "documented",
+      "context": "a crackle or noise bed kept barely perceptible, pumped by the kick or gated between notes",
+      "source": "beats:5",
+      "also": [
+       "beats:4"
+      ],
+      "styles": [
+       "beats/lo-fi"
+      ]
+     }
+    ],
+    "bass": [
+     {
+      "kind": "colour",
+      "tools": [
+       "airwindows.BassDrive",
+       "mix.saturate",
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "an 808 that a reviewer hears as heavily compressed and saturated, working as a bass note (Future, Mask Off)",
+      "source": "beats:14",
+      "styles": [
+       "beats/trap"
+      ]
+     }
+    ]
+   }
+  },
+  "jazz": {
+   "map": "style-map-jazz.md",
+   "published_mix": {
+    "genre": "jazz",
+    "slope": -1.293,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged jazz"
+   },
+   "treatments": {
+    "melody": [
+     {
+      "kind": "dynamics",
+      "tools": [],
+      "how": "documented",
+      "context": "a quartet recorded with no compressor, its gain ridden by hand",
+      "source": "beats:2",
+      "none": true
+     },
+     {
+      "kind": "space",
+      "tools": [
+       "mix.reverb_send"
+      ],
+      "how": "documented",
+      "context": "a very small hall on the saxophone",
+      "source": "beats:2"
+     }
+    ],
+    "bass": [
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "the DI bass compressed (one engineer usually finds it necessary)",
+      "source": "beats:3"
+     },
+     {
+      "kind": "correction",
+      "tools": [
+       "mix.eq"
+      ],
+      "how": "documented",
+      "context": "funk bass round with little top, a slight lift near 5-6 kHz for fingerpicking",
+      "source": "pop:13",
+      "styles": [
+       "jazz/funk"
+      ]
+     }
+    ],
+    "harmony": [
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "modest compression on the piano",
+      "source": "beats:3"
+     }
+    ],
+    "drums": [
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "a trio's kit: parallel compression and reverb, its stick noise tamed with multiband compression",
+      "source": "beats:20"
+     }
+    ],
+    "rhythm": [
+     {
+      "kind": "dynamics",
+      "tools": [
+       "mix.compressor"
+      ],
+      "how": "documented",
+      "context": "funk guitar compressed before its EQ (heavily on a funk lead)",
+      "source": "pop:12",
+      "styles": [
+       "jazz/funk"
+      ]
+     }
+    ]
+   }
+  },
+  "latin": {
+   "map": "style-map-latin.md"
+  },
+  "chinese": {
+   "map": "style-map-chinese.md"
+  },
+  "folk": {
+   "map": "style-map-folk.md",
+   "published_mix": {
+    "genre": "folk",
+    "slope": -1.182,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged folk"
+   }
+  },
+  "game": {
+   "map": "style-map-game.md",
+   "published_mix": {
+    "slope": null,
+    "why_none": "a place takes its sound and mix from the game's own style, the entry it borrows form and harmony into (style-map-game.md); no spectrum of game music was read"
+   }
+  }
+ },
+ "styles": {
+  "orchestral/baroque": {
+   "family": "orchestral",
+   "map": "style-map-orchestral.md#baroque"
+  },
+  "orchestral/classical-era": {
+   "family": "orchestral",
+   "map": "style-map-orchestral.md#classical-era"
+  },
+  "orchestral/romantic": {
+   "family": "orchestral",
+   "map": "style-map-orchestral.md#romantic"
+  },
+  "orchestral/impressionist": {
+   "family": "orchestral",
+   "map": "style-map-orchestral.md#impressionist",
+   "checks": {
+    "parallels": {
+     "ask": false,
+     "origin": "source",
+     "source": "Hutchinson, MT21C 32.1: planing moves whole voicings in parallel, against the prohibition of parallel fifths and octaves"
+    }
+   }
+  },
+  "orchestral/post-tonal": {
+   "family": "orchestral",
+   "map": "style-map-orchestral.md#post-tonal",
+   "checks": {
+    "parallels": {
+     "ask": false,
+     "origin": "source",
+     "source": "Clark et al. 2016, Understanding Music 7.3.2: new systems of organisation in place of the rules of tonal harmony; the parallels rule is tonal voice leading (OMT, First-Species Counterpoint)"
+    },
+    "restatement": {
+     "ask": false,
+     "origin": "source",
+     "source": "Clark et al. 2016, Understanding Music 7.7: twelve-tone music avoided repetition"
+    }
+   }
+  },
+  "orchestral/neoclassical": {
+   "family": "orchestral",
+   "map": "style-map-orchestral.md#neoclassical"
+  },
+  "orchestral/minimalist": {
+   "family": "orchestral",
+   "map": "style-map-orchestral.md#minimalist",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Clark et al. 2016, Understanding Music 7.7: repetition the very focus; Hutchinson, MT21C 35.2: patterns repeated incessantly"
+    },
+    "static_texture": {
+     "ask": false,
+     "origin": "source",
+     "source": "Clark et al. 2016, Understanding Music 7.7: repetition the very focus"
+    },
+    "sections_alike": {
+     "ask": false,
+     "origin": "source",
+     "source": "Clark et al. 2016, Understanding Music 7.7: change only in very slow variations of rhythmic density, texture and range"
+    }
+   }
+  },
+  "orchestral/cinematic": {
+   "family": "orchestral",
+   "map": "style-map-orchestral.md#cinematic-orchestral"
+  },
+  "horror/shrieking-strings": {
+   "family": "horror",
+   "map": "style-map-horror.md#shrieking-strings"
+  },
+  "horror/drone-dread": {
+   "family": "horror",
+   "map": "style-map-horror.md#drone-dread",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Ireland 2023 (The Conversation): drones, held notes or a figure that repeats"
+    },
+    "static_texture": {
+     "ask": false,
+     "origin": "source",
+     "source": "Lehne and Koelsch 2015: an expectation raised and kept waiting; Ireland 2023 (The Conversation): the development one expects is held back"
+    }
+   }
+  },
+  "horror/ostinato-pulse": {
+   "family": "horror",
+   "map": "style-map-horror.md#ostinato-pulse",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Ireland 2023 (The Conversation): short tunes played over and over carry the tension; Lehne and Koelsch 2015: an expectation raised and kept waiting"
+    },
+    "static_texture": {
+     "ask": false,
+     "origin": "source",
+     "source": "Lehne and Koelsch 2015: an expectation raised and kept waiting; Ireland 2023 (The Conversation): the development one expects is held back"
+    },
+    "stiffness": {
+     "ask": false,
+     "origin": "source",
+     "source": "Ireland 2023 (The Conversation): building, dissonant string stabs"
+    }
+   }
+  },
+  "horror/corrupted-innocence": {
+   "family": "horror",
+   "map": "style-map-horror.md#corrupted-innocence"
+  },
+  "electronic/house": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#house",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   },
+   "tempo_bpm": {
+    "range": [
+     115,
+     130
+    ],
+    "source": "Ableton Learning Music (typically 115-130), which WP House music cites"
+   }
+  },
+  "electronic/techno": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#techno",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   },
+   "tempo_bpm": {
+    "range": [
+     120,
+     140
+    ],
+    "source": "Ableton Learning Music: techno and trance typically 120-140; WP Techno's 120-150 cites no source"
+   }
+  },
+  "electronic/trance": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#trance",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   },
+   "tempo_bpm": {
+    "range": [
+     120,
+     150
+    ],
+    "source": "WP Trance music, after Snoman 2009 (The Dance Music Manual); Ableton Learning Music gives 120-140 for techno and trance"
+   }
+  },
+  "electronic/festival-edm": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#festival-edm",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   },
+   "tempo_bpm": {
+    "range": [
+     126,
+     132
+    ],
+    "source": "WP Big room house, which cites no source for it"
+   }
+  },
+  "electronic/hard-dance": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#hard-dance",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   },
+   "tempo_bpm": {
+    "range": [
+     140,
+     null
+    ],
+    "source": "WP Hardstyle (140-160, no source cited), WP Hardcore (160-200 or more, after a webzine) and WP Gabber (140-190, after Balli in Dancecult)"
+   }
+  },
+  "electronic/drum-and-bass": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#drum-and-bass",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   },
+   "tempo_bpm": {
+    "range": [
+     160,
+     180
+    ],
+    "source": "Ableton Learning Music and WP Drum and bass: usually 160-180; at about 140 the same elements make a breakbeat track (Christodoulou 2020)"
+   }
+  },
+  "electronic/uk-garage": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#uk-garage",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    },
+    "pushes": {
+     "ask": true,
+     "origin": "source",
+     "source": "Wikipedia, 2-step garage: syncopated basslines; UK garage: shuffled, syncopated rhythms (read 9 November 2026)"
+    }
+   }
+  },
+  "electronic/dubstep": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#dubstep",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    },
+    "pushes": {
+     "ask": true,
+     "origin": "source",
+     "source": "Wikipedia, Dubstep: rhythms usually syncopated, often shuffled or in tuplets (read 9 November 2026)"
+    }
+   },
+   "tempo_bpm": {
+    "range": [
+     135,
+     145
+    ],
+    "source": "Ableton Learning Music: typically 135-145; WP Dubstep: mostly 140 (after McKinnon 2007, CBC)"
+   }
+  },
+  "electronic/future-bass": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#future-bass",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   },
+   "tempo_bpm": {
+    "range": [
+     130,
+     175
+    ],
+    "source": "WP Future bass, after a music blog"
+   }
+  },
+  "electronic/edm-trap": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#edm-trap",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   }
+  },
+  "electronic/electro": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#electro",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Garcia 2005 (MTO): the loop, a riff of modular length one strongly expects to repeat, is the fundamental unit of EDM (after Butler 2006); Smith 2021 (MTO): EDM rhythms repeat in short loops"
+    },
+    "static_texture": {
+     "params": {
+      "processes_vary": true
+     },
+     "origin": "source",
+     "source": "Smith 2021 (MTO): continuous processes, filter sweeps, crescendos, fades, give variety to the repetitious loops of EDM; Garcia 2005 (MTO): looping as adding and subtracting loops; the 16 bars are ours"
+    }
+   }
+  },
+  "electronic/eurobeat": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#eurobeat"
+  },
+  "electronic/synthwave": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#synthwave",
+   "tempo_bpm": {
+    "range": [
+     80,
+     140
+    ],
+    "source": "WP Synthwave, after a production article (ModeAudio): 80-118 BPM, upbeat tracks 128-140"
+   }
+  },
+  "electronic/chiptune": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#chiptune"
+  },
+  "electronic/ambient": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#ambient",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Wikipedia, Ambient music: sustained or repeated notes, as in drone music; repetitive patterns or pulses shared with minimalism (read 9 November 2026)"
+    },
+    "static_texture": {
+     "ask": false,
+     "origin": "source",
+     "source": "Wikipedia, Ambient music: tone and atmosphere over traditional musical structure; textural layers (read 9 November 2026)"
+    },
+    "sections_alike": {
+     "ask": false,
+     "origin": "source",
+     "source": "Wikipedia, Ambient music: tone and atmosphere over traditional musical structure (read 9 November 2026)"
+    },
+    "restatement": {
+     "ask": false,
+     "origin": "source",
+     "source": "Wikipedia, Ambient music: often without structured melody (read 9 November 2026)"
+    }
+   },
+   "published_mix": {
+    "slope": null,
+    "why_none": "often without beat (WP Ambient music), and percussion raises the top (Elowsson and Friberg 2017): the chart electronic Pestana et al. measured is no reference"
+   }
+  },
+  "electronic/idm": {
+   "family": "electronic",
+   "map": "style-map-electronic.md#idm"
+  },
+  "jpop/anime-opening": {
+   "family": "jpop",
+   "map": "style-map-jpop.md#anime-opening"
+  },
+  "jpop/fast-electro": {
+   "family": "jpop",
+   "map": "style-map-jpop.md#fast-electro-j-pop"
+  },
+  "jpop/idol-pop": {
+   "family": "jpop",
+   "map": "style-map-jpop.md#idol-pop"
+  },
+  "jpop/city-pop": {
+   "family": "jpop",
+   "map": "style-map-jpop.md#city-pop"
+  },
+  "jpop/enka": {
+   "family": "jpop",
+   "map": "style-map-jpop.md#enka"
+  },
+  "pop/uptempo": {
+   "family": "pop",
+   "map": "style-map-pop.md#up-tempo-pop"
+  },
+  "pop/ballad": {
+   "family": "pop",
+   "map": "style-map-pop.md#ballad"
+  },
+  "pop/disco": {
+   "family": "pop",
+   "map": "style-map-pop.md#disco",
+   "published_mix": {
+    "genre": "disco",
+    "slope": -0.804,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged disco"
+   }
+  },
+  "pop/synth-pop": {
+   "family": "pop",
+   "map": "style-map-pop.md#synth-pop"
+  },
+  "pop/hyperpop": {
+   "family": "pop",
+   "map": "style-map-pop.md#hyperpop"
+  },
+  "rock/classic-hard": {
+   "family": "rock",
+   "map": "style-map-rock.md#classic-and-hard-rock"
+  },
+  "rock/punk": {
+   "family": "rock",
+   "map": "style-map-rock.md#punk"
+  },
+  "rock/alternative": {
+   "family": "rock",
+   "map": "style-map-rock.md#alternative-and-indie"
+  },
+  "rock/shoegaze": {
+   "family": "rock",
+   "map": "style-map-rock.md#shoegaze"
+  },
+  "rock/post-rock": {
+   "family": "rock",
+   "map": "style-map-rock.md#post-rock",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Osborn 2011 (MTO): post-rock pieces often unified by one motive, a relentless two-chord progression in one example"
+    },
+    "static_texture": {
+     "ask": false,
+     "origin": "source",
+     "source": "Osborn 2011 (MTO): one motive developed by texture, timbre and dynamics, a structural crescendo"
+    }
+   }
+  },
+  "rock/progressive": {
+   "family": "rock",
+   "map": "style-map-rock.md#progressive-rock"
+  },
+  "rock/surf": {
+   "family": "rock",
+   "map": "style-map-rock.md#surf"
+  },
+  "rock/heavy-metal": {
+   "family": "rock",
+   "map": "style-map-rock.md#heavy-metal"
+  },
+  "rock/thrash": {
+   "family": "rock",
+   "map": "style-map-rock.md#thrash"
+  },
+  "rock/power-metal": {
+   "family": "rock",
+   "map": "style-map-rock.md#power-metal"
+  },
+  "rock/extreme-metal": {
+   "family": "rock",
+   "map": "style-map-rock.md#extreme-metal"
+  },
+  "rock/doom": {
+   "family": "rock",
+   "map": "style-map-rock.md#doom",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Wikipedia, Doom metal: repetitive rhythms with little regard to harmonic progression and musical structure (read 9 November 2026)"
+    }
+   }
+  },
+  "rock/metalcore": {
+   "family": "rock",
+   "map": "style-map-rock.md#metalcore"
+  },
+  "rock/nu-metal": {
+   "family": "rock",
+   "map": "style-map-rock.md#nu-metal"
+  },
+  "beats/lo-fi": {
+   "family": "beats",
+   "map": "style-map-beats.md#lo-fi",
+   "published_mix": {
+    "slope": null,
+    "why_none": "a deliberately unpolished mix (WP Lofi hip-hop), not the chart hip-hop Pestana et al. measured"
+   },
+   "checks": {
+    "widespread_lowpass": {
+     "ask": false,
+     "origin": "source",
+     "source": "WP Lofi hip-hop: a deliberately unpolished mix with audio imperfections and the samplers' lo-fi effect (style-map-beats.md); the worn sound's muffled highs (beats.md)"
+    }
+   }
+  },
+  "beats/boom-bap": {
+   "family": "beats",
+   "map": "style-map-beats.md#boom-bap"
+  },
+  "beats/trap": {
+   "family": "beats",
+   "map": "style-map-beats.md#trap",
+   "tempo_bpm": {
+    "range": [
+     100,
+     176
+    ],
+    "source": "WP Trap music, after a nightclub blog: 100 to 176 in use"
+   }
+  },
+  "beats/drill": {
+   "family": "beats",
+   "map": "style-map-beats.md#drill"
+  },
+  "beats/phonk": {
+   "family": "beats",
+   "map": "style-map-beats.md#phonk"
+  },
+  "beats/trip-hop": {
+   "family": "beats",
+   "map": "style-map-beats.md#trip-hop"
+  },
+  "beats/g-funk": {
+   "family": "beats",
+   "map": "style-map-beats.md#g-funk",
+   "tempo_bpm": {
+    "range": [
+     90,
+     100
+    ],
+    "source": "WP G-funk, after a fan site"
+   }
+  },
+  "jazz/swing": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#swing-and-big-band"
+  },
+  "jazz/modern-combo": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#modern-jazz-combo"
+  },
+  "jazz/modal": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#modal-jazz"
+  },
+  "jazz/fusion": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#jazz-fusion"
+  },
+  "jazz/smooth": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#smooth-jazz",
+   "tempo_bpm": {
+    "range": [
+     90,
+     105
+    ],
+    "source": "WP Smooth jazz, which cites no source: the most widely played tracks"
+   }
+  },
+  "jazz/gypsy": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#gypsy-jazz"
+  },
+  "jazz/blues": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#blues"
+  },
+  "jazz/funk": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#funk",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Danielsen 2006 (p. 164), quoted by Christodoulou 2020 (Dancecult): one repeats an internal difference, each part answering the others, every time the same; Wikipedia, Funk: interlocking grooves (read 9 November 2026)"
+    }
+   }
+  },
+  "jazz/soul": {
+   "family": "jazz",
+   "map": "style-map-jazz.md#soul",
+   "published_mix": {
+    "genre": "soul",
+    "slope": -1.03,
+    "source": "Pestana et al. 2013, Table 2: US and UK number-one singles 1950-2010 tagged soul"
+   }
+  },
+  "latin/bossa-nova": {
+   "family": "latin",
+   "map": "style-map-latin.md#bossa-nova"
+  },
+  "latin/samba": {
+   "family": "latin",
+   "map": "style-map-latin.md#samba"
+  },
+  "latin/salsa": {
+   "family": "latin",
+   "map": "style-map-latin.md#salsa"
+  },
+  "latin/reggae": {
+   "family": "latin",
+   "map": "style-map-latin.md#reggae"
+  },
+  "latin/reggaeton": {
+   "family": "latin",
+   "map": "style-map-latin.md#reggaeton"
+  },
+  "latin/tango": {
+   "family": "latin",
+   "map": "style-map-latin.md#tango"
+  },
+  "latin/cumbia": {
+   "family": "latin",
+   "map": "style-map-latin.md#cumbia"
+  },
+  "latin/flamenco": {
+   "family": "latin",
+   "map": "style-map-latin.md#flamenco"
+  },
+  "chinese/sizhu": {
+   "family": "chinese",
+   "map": "style-map-chinese.md#silk-and-bamboo"
+  },
+  "chinese/gufeng": {
+   "family": "chinese",
+   "map": "style-map-chinese.md#ancient-style-music"
+  },
+  "chinese/shidaiqu": {
+   "family": "chinese",
+   "map": "style-map-chinese.md#shanghai-popular-song"
+  },
+  "folk/celtic": {
+   "family": "folk",
+   "map": "style-map-folk.md#celtic"
+  },
+  "folk/klezmer": {
+   "family": "folk",
+   "map": "style-map-folk.md#klezmer"
+  },
+  "folk/bluegrass": {
+   "family": "folk",
+   "map": "style-map-folk.md#bluegrass"
+  },
+  "folk/country": {
+   "family": "folk",
+   "map": "style-map-folk.md#country"
+  },
+  "latin/calypso-soca": {
+   "family": "latin",
+   "map": "style-map-latin.md#calypso-and-soca"
+  },
+  "game/town": {
+   "family": "game",
+   "map": "style-map-game.md#town"
+  },
+  "game/overworld": {
+   "family": "game",
+   "map": "style-map-game.md#overworld"
+  },
+  "game/dungeon": {
+   "family": "game",
+   "map": "style-map-game.md#dungeon",
+   "checks": {
+    "repetition": {
+     "ask": false,
+     "origin": "source",
+     "source": "Elkins 2020 (NACVGM abstract): dungeon themes' significant amount of internal repetition"
+    }
+   }
+  },
+  "game/battle": {
+   "family": "game",
+   "map": "style-map-game.md#battle"
+  }
+ }
+}

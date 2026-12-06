@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "about": "The character table (0.13, B3-B5): which sampled presets take a `character`, each family's analysis settings, the parameters with their ranges, and the words an agent can use. musiclib/characters.py reads it; references/instrument-characters.md explains it. A parameter's `measured` ranges are what was measured on real players for a family (`measured_from` gives the source; a family's `measured` names its group), the only ranges a seed draws; its `makeover` range is what the code accepts. A word's deltas are the skill's choice unless `documented` says what was read; each band's meaning is Dunnwald's (1991).",
+  "default_on": false,
+  "default_on_note": "False (0.13): nothing measured shows that a rebuilt take sounds as good as the recording (the takes are checked for level, seam and pitch, not for how they sound), so new pieces keep the recordings and a part takes a character only where it asks for one. Were it true, `studio.py start` and Song(..., characters='auto') would write a seed character on new projects' sustained solo parts on a listed preset.",
+  "families": {
+    "strings": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "idiomatic",
+      "measured": "strings"
+    },
+    "strings_low": {
+      "periods": 6.0,
+      "fmax": 8000.0,
+      "floor_db": 80.0,
+      "vibrato": "idiomatic",
+      "measured": "strings"
+    },
+    "strings_recorded": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "recorded",
+      "measured": null
+    },
+    "clarinets": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "none",
+      "measured": null
+    },
+    "clarinets_low": {
+      "periods": 6.0,
+      "fmax": 8000.0,
+      "floor_db": 80.0,
+      "vibrato": "none",
+      "measured": null
+    },
+    "flutes": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "idiomatic",
+      "measured": "flutes"
+    },
+    "flutes_recorded": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "recorded",
+      "measured": null
+    },
+    "flutes_recorded_low": {
+      "periods": 6.0,
+      "fmax": 8000.0,
+      "floor_db": 80.0,
+      "vibrato": "recorded",
+      "measured": null
+    },
+    "brass": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "none",
+      "measured": null
+    },
+    "brass_low": {
+      "periods": 6.0,
+      "fmax": 8000.0,
+      "floor_db": 80.0,
+      "vibrato": "none",
+      "measured": null
+    },
+    "saxophones": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "idiomatic",
+      "measured": null
+    },
+    "saxophones_low": {
+      "periods": 6.0,
+      "fmax": 8000.0,
+      "floor_db": 80.0,
+      "vibrato": "idiomatic",
+      "measured": null
+    },
+    "oboes": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "idiomatic",
+      "measured": null
+    },
+    "erhu": {
+      "periods": 6.0,
+      "fmax": 16000.0,
+      "floor_db": 80.0,
+      "vibrato": "idiomatic",
+      "measured": null
+    }
+  },
+  "families_note": "vibrato: 'idiomatic' (the seed may draw one for a straight take: strings, flutes, oboe, saxophones, erhu), 'none' (straight takes of instruments usually played without one in orchestral practice, clarinets and brass: the seed draws none, an agent may set one), 'recorded' (the takes hold a vibrato: rebuilt colour-only, no vibrato parameters). Measured on three takes per preset with motion.pitch_track and motion.swing (research/sms-0.13/coverage/vibrato_probe.py, 2026-12-03). VSCO's solo violin holds a recorded vibrato (strings_recorded); the room recordings listed in 0.13 (VSCO, VCSL, cello_bigcat, erhu, sax_bear) are straight. The low families read up to 8 kHz only: above it their takes are noise, which the residual's bands keep. measured: the family whose measured ranges its seed draws from (parameters' `measured`); none, nothing is drawn but the body's modes.",
+  "presets": [
+    {
+      "soundfont": "iowa_strings",
+      "bank": 0,
+      "program": 40,
+      "name": "Violin",
+      "family": "strings"
+    },
+    {
+      "soundfont": "iowa_strings",
+      "bank": 0,
+      "program": 41,
+      "name": "Viola",
+      "family": "strings"
+    },
+    {
+      "soundfont": "iowa_strings",
+      "bank": 0,
+      "program": 42,
+      "name": "Cello",
+      "family": "strings"
+    },
+    {
+      "soundfont": "iowa_strings",
+      "bank": 0,
+      "program": 43,
+      "name": "Double Bass",
+      "family": "strings_low"
+    },
+    {
+      "soundfont": "iowa_winds",
+      "bank": 0,
+      "program": 70,
+      "name": "Bass Clarinet",
+      "family": "clarinets_low"
+    },
+    {
+      "soundfont": "iowa_winds",
+      "bank": 0,
+      "program": 71,
+      "name": "Eb Clarinet",
+      "family": "clarinets"
+    },
+    {
+      "soundfont": "iowa_winds",
+      "bank": 0,
+      "program": 73,
+      "name": "Alto Flute",
+      "family": "flutes_recorded"
+    },
+    {
+      "soundfont": "iowa_winds",
+      "bank": 0,
+      "program": 74,
+      "name": "Bass Flute",
+      "family": "flutes_recorded_low"
+    },
+    {
+      "soundfont": "iowa_brass",
+      "bank": 0,
+      "program": 57,
+      "name": "Bass Trombone",
+      "family": "brass_low"
+    },
+    {
+      "soundfont": "iowa_brass",
+      "bank": 0,
+      "program": 60,
+      "name": "Horn",
+      "family": "brass"
+    },
+    {
+      "soundfont": "vsco",
+      "bank": 0,
+      "program": 73,
+      "name": "Flute",
+      "family": "flutes"
+    },
+    {
+      "soundfont": "vsco",
+      "bank": 0,
+      "program": 56,
+      "name": "Trumpet",
+      "family": "brass"
+    },
+    {
+      "soundfont": "vsco",
+      "bank": 0,
+      "program": 40,
+      "name": "Solo Violin",
+      "family": "strings_recorded"
+    },
+    {
+      "soundfont": "vcsl_winds",
+      "bank": 0,
+      "program": 66,
+      "name": "Tenor Sax",
+      "family": "saxophones"
+    },
+    {
+      "soundfont": "vsco",
+      "bank": 0,
+      "program": 71,
+      "name": "Clarinet",
+      "family": "clarinets"
+    },
+    {
+      "soundfont": "vsco",
+      "bank": 0,
+      "program": 68,
+      "name": "Oboe",
+      "family": "oboes"
+    },
+    {
+      "soundfont": "cello_bigcat",
+      "bank": 0,
+      "program": 42,
+      "name": "Cello",
+      "family": "strings"
+    },
+    {
+      "soundfont": "erhu",
+      "bank": 0,
+      "program": 110,
+      "name": "Erhu",
+      "family": "erhu"
+    },
+    {
+      "soundfont": "sax_bear",
+      "bank": 0,
+      "program": 67,
+      "name": "Bear Sax",
+      "family": "saxophones_low"
+    }
+  ],
+  "parameters": {
+    "body_db": {
+      "default": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "measured": {},
+      "measured_from": "No measurement of how far instruments of one kind differ in these bands, recorded alike, has been read (the banks' two violins and two cellos differ by their rooms and microphones as much as by their instruments); the seed does not move them.",
+      "makeover": [
+        -12,
+        12
+      ],
+      "unit": "dB in each of five bands: 190-650, 650-1300, 1300-4200, 4200-6400 Hz and above (Dunnwald 1991)"
+    },
+    "fine_std_db": {
+      "default": 5,
+      "measured": {},
+      "measured_from": "No measurement read: the 5 dB spread is the skill's choice. The seed draws a body (its modes) at this spread, not the spread itself.",
+      "makeover": [
+        0,
+        8
+      ],
+      "unit": "dB: the spread of the seeded body's fine structure (0: none)"
+    },
+    "bow_noise_db": {
+      "default": 0,
+      "measured": {},
+      "measured_from": "No measurement of the noise's spread between instruments of one kind recorded alike; the seed does not move it.",
+      "makeover": [
+        -40,
+        12
+      ],
+      "unit": "dB: the bow or breath noise (the residual) against the recording's"
+    },
+    "bow_noise_tilt_db_oct": {
+      "default": 0,
+      "measured": {},
+      "measured_from": "No measurement read; the seed does not move it.",
+      "makeover": [
+        -3,
+        3
+      ],
+      "unit": "dB per octave above 2 kHz on that noise"
+    },
+    "vibrato_hz": {
+      "default": null,
+      "measured": {
+        "strings": [
+          5.5,
+          8.0
+        ],
+        "flutes": [
+          4.2,
+          5.3
+        ]
+      },
+      "measured_from": "strings: the rates reviews give for string players in performance, 5.5-8 Hz (Timmers and Desain 2000, after Seashore 1938, Sundberg 1987 and Meyer 1992); flutes: measured here on the recorded vibrato of the Iowa alto and bass flutes, 69 takes by two players (the 5th to 95th percentile). The oboe, the saxophones and the erhu: no source read yet, so the seed draws no vibrato for them.",
+      "makeover": [
+        3,
+        9
+      ],
+      "unit": "Hz"
+    },
+    "vibrato_cents": {
+      "default": null,
+      "measured": {
+        "strings": [
+          10.0,
+          17.5
+        ],
+        "flutes": [
+          8.1,
+          27.3
+        ]
+      },
+      "measured_from": "strings: 0.2-0.35 semitone from peak to trough (Timmers and Desain 2000), half of it as the peak; flutes: measured here (the peak, the 5th to 95th percentile of the 69 takes).",
+      "makeover": [
+        0,
+        60
+      ],
+      "unit": "cents, the peak deviation"
+    },
+    "vibrato_onset_s": {
+      "default": 0.12,
+      "measured": {
+        "flutes": [
+          0.15,
+          0.71
+        ]
+      },
+      "measured_from": "flutes: measured here, from the note's start to where the vibrato reaches half its width (0.15 s is the earliest the reading sees); strings: none read (the recorded violin begins in vibrato), so the default stays.",
+      "makeover": [
+        0,
+        0.8
+      ],
+      "unit": "seconds after the attack"
+    },
+    "vibrato_ramp_s": {
+      "default": 0.2,
+      "measured": {
+        "flutes": [
+          0.05,
+          0.93
+        ]
+      },
+      "measured_from": "flutes: measured here, from a tenth to nine tenths of the width (the shortest readable is held to the accepted 0.05 s); strings: none read, so the default stays.",
+      "makeover": [
+        0.05,
+        1.0
+      ],
+      "unit": "seconds to its full width"
+    }
+  },
+  "vibrato_centre": {
+    "vibrato_hz": 5.8,
+    "vibrato_cents": 12
+  },
+  "vibrato_centre_note": "Where a vibrato word moves a vibrato that is none, it starts here: inside the rates and widths reviews give for string players (Timmers and Desain 2000) and the rates measured on singers (Seashore 1938; Prame 1994). The skill's choice inside them.",
+  "words": {
+    "warm": {
+      "deltas": {
+        "body_db": [
+          2.0,
+          0.5,
+          -1.5,
+          -2.0,
+          -1.5
+        ]
+      },
+      "documented": "the bands' meanings (Dunnwald 1991: the lowest band carries the tone's power and fullness); the gains are the skill's choice"
+    },
+    "dark": {
+      "deltas": {
+        "body_db": [
+          1.0,
+          0.0,
+          -2.5,
+          -3.0,
+          -2.0
+        ]
+      },
+      "documented": "the bands' meanings (Dunnwald 1991); the gains are the skill's choice"
+    },
+    "bright": {
+      "deltas": {
+        "body_db": [
+          -1.0,
+          -0.5,
+          2.0,
+          1.5,
+          1.0
+        ]
+      },
+      "documented": "the bands' meanings (Dunnwald 1991: 1300-4200 Hz brilliance, 4200-6400 clarity); the gains are the skill's choice"
+    },
+    "brilliant": {
+      "deltas": {
+        "body_db": [
+          0.0,
+          -1.0,
+          2.5,
+          1.0,
+          0.5
+        ]
+      },
+      "documented": "Dunnwald (1991): 1300-4200 Hz is the band of brilliance; the gains are the skill's choice"
+    },
+    "nasal": {
+      "deltas": {
+        "body_db": [
+          -0.5,
+          3.0,
+          -0.5,
+          -1.0,
+          -1.0
+        ]
+      },
+      "documented": "Dunnwald (1991): 650-1300 Hz is the band of nasality; the gains are the skill's choice"
+    },
+    "breathy": {
+      "deltas": {
+        "bow_noise_db": 3.0,
+        "bow_noise_tilt_db_oct": 0.5
+      },
+      "documented": "the skill's choice"
+    },
+    "airy": {
+      "deltas": {
+        "bow_noise_db": 2.0,
+        "bow_noise_tilt_db_oct": 1.0
+      },
+      "documented": "the skill's choice"
+    },
+    "rosiny": {
+      "deltas": {
+        "bow_noise_db": 3.5
+      },
+      "documented": "the skill's choice (the trial's third character)"
+    },
+    "clean": {
+      "deltas": {
+        "bow_noise_db": -3.0,
+        "bow_noise_tilt_db_oct": -0.5
+      },
+      "documented": "the skill's choice"
+    },
+    "singing": {
+      "deltas": {
+        "vibrato_cents": 4.0,
+        "vibrato_hz": -0.2
+      },
+      "vibrato": true,
+      "documented": "the skill's choice, inside the measured rates and widths (Seashore 1938; Prame 1994; Geringer and Allen 2004)"
+    },
+    "nervous": {
+      "deltas": {
+        "vibrato_hz": 0.6,
+        "vibrato_cents": -2.0
+      },
+      "vibrato": true,
+      "documented": "the skill's choice, inside the measured rates (Seashore 1938; Geringer and Allen 2004)"
+    },
+    "wide": {
+      "deltas": {
+        "vibrato_cents": 5.0
+      },
+      "vibrato": true,
+      "documented": "the skill's choice"
+    },
+    "narrow": {
+      "deltas": {
+        "vibrato_cents": -5.0
+      },
+      "vibrato": true,
+      "documented": "the skill's choice"
+    },
+    "late": {
+      "deltas": {
+        "vibrato_onset_s": 0.06,
+        "vibrato_ramp_s": 0.04
+      },
+      "vibrato": true,
+      "documented": "the skill's choice"
+    }
+  },
+  "makeovers": {
+    "bigger": {
+      "what": "a larger body: the body response estimated from the preset's own takes, moved 20% lower, with a moderate vibrato (5.6 Hz, 14 cents); each note keeps its recorded attack through the same change",
+      "use": "a solo line that should sound thicker and darker than the instrument while still a real instrument",
+      "not_for": "a line that needs the instrument's own brilliance; a section",
+      "presets": [
+        [
+          "iowa_strings",
+          0,
+          40
+        ],
+        [
+          "iowa_strings",
+          0,
+          41
+        ],
+        [
+          "iowa_strings",
+          0,
+          42
+        ],
+        [
+          "iowa_strings",
+          0,
+          43
+        ]
+      ]
+    },
+    "toward_erhu": {
+      "what": "each note 70% of the way to the erhu's spectrum at the nearest pitch the erhu preset holds (its bow noise likewise), with an erhu's wide, slow vibrato (5.0 Hz, 28 cents); each note keeps its recorded attack through the same change",
+      "use": "an East Asian colour or a fusion piece on a violin line (for an erhu itself, the erhu preset)",
+      "not_for": "a Western orchestral line meant to sound as one",
+      "presets": [
+        [
+          "iowa_strings",
+          0,
+          40
+        ]
+      ],
+      "presets_note": "the violin alone: the erhu preset holds no note under D4, so it has no spectrum to move a lower instrument toward",
+      "needs": {
+        "soundfont": "erhu",
+        "bank": 0,
+        "program": 110,
+        "name": "Erhu"
+      }
+    },
+    "section": {
+      "what": "six players from one: six voices from the model, each with its own tuning (within 9 cents), vibrato, body, bow noise and slow swell, entering up to 22 ms apart",
+      "use": "a line that should sound like a few players together, a chamber-sized group",
+      "not_for": "a solo line; a full orchestral section (a section preset)",
+      "presets": [
+        [
+          "iowa_strings",
+          0,
+          40
+        ],
+        [
+          "iowa_strings",
+          0,
+          41
+        ],
+        [
+          "iowa_strings",
+          0,
+          42
+        ],
+        [
+          "iowa_strings",
+          0,
+          43
+        ]
+      ]
+    },
+    "breath": {
+      "what": "the tone turned to breath: the partials 18 dB down, their power given to noise shaped like them, the bow noise 3 dB up",
+      "use": "a fantasy, dream, horror or ambient texture",
+      "not_for": "a piece meant to sound like real players",
+      "presets": [
+        [
+          "iowa_strings",
+          0,
+          40
+        ],
+        [
+          "iowa_strings",
+          0,
+          41
+        ],
+        [
+          "iowa_strings",
+          0,
+          42
+        ],
+        [
+          "iowa_strings",
+          0,
+          43
+        ]
+      ]
+    },
+    "glass": {
+      "what": "partials stretched off the harmonic series by the stiff-string law (Fletcher 1964; B = 0.0015), the even ones 12 dB down, no bow noise, a slow narrow vibrato (4.6 Hz, 6 cents)",
+      "use": "a fantasy, science-fiction or music-box dream",
+      "not_for": "a piece meant to sound like real players",
+      "presets": [
+        [
+          "iowa_strings",
+          0,
+          40
+        ],
+        [
+          "iowa_strings",
+          0,
+          41
+        ],
+        [
+          "iowa_strings",
+          0,
+          42
+        ],
+        [
+          "iowa_strings",
+          0,
+          43
+        ]
+      ]
+    }
+  },
+  "makeovers_note": "A makeover remakes the preset's takes far past a character's ranges, for a purpose the part states (`character.purpose`): `use` is what it is for, `not_for` what it is not. The section's tuning and entries are inside published measurements (Ternström 1993: unison scatter typically preferred at 0 or 5 cents, 14 chosen as most tolerable; Wing et al. 2014: professional string quartets 3 and 12 ms after their leader on average); its other sizes and the other makeovers' have no published measurement behind them and are the skill's choices (the 0.13 makeover trial); bigger and toward_erhu keep each note's recorded attack, the others are the model from the start. A makeover takes no words or parameters, and never comes by default."
+}
