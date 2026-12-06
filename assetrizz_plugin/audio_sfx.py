@@ -20,7 +20,7 @@ RENDER_RE = re.compile(r"^render_(\d+)$")
 TARGETS = ("godot", "unity", "unreal", "roblox", "web", "generic")
 FORMATS = ("wav", "flac", "ogg", "mp3")
 PROJECT_FILE = "project.json"
-RECIPE_OUTPUT_CHARS = 100_000
+RECIPE_OUTPUT_CHARS = 20_000  # the full listing is about 17,500 characters
 
 
 def _text(result: dict[str, Any]) -> str:
@@ -41,13 +41,8 @@ def _failure(action: str, result: dict[str, Any]) -> core.AudioError:
 
 
 def _run_recipes(argv: list[str]) -> dict[str, Any]:
-    """Recipe listings are long; keep the whole text instead of the global 4000-char tail."""
-    original = core.MAX_OUTPUT_CHARS
-    core.MAX_OUTPUT_CHARS = max(original, RECIPE_OUTPUT_CHARS)
-    try:
-        return core.run_sfx(argv)
-    finally:
-        core.MAX_OUTPUT_CHARS = original
+    """Recipe listings are long; keep the whole text instead of the default 4000-char tail."""
+    return core.run_sfx(argv, max_chars=RECIPE_OUTPUT_CHARS)
 
 
 def _samples() -> list[str]:

@@ -210,15 +210,18 @@ def _import_entry(skill: str, module: str):
     return importlib.import_module(module)
 
 
-def _tail(text: str) -> str:
+def _tail(text: str, limit: int | None = None) -> str:
+    limit = MAX_OUTPUT_CHARS if limit is None else max(1, int(limit))
     text = text.strip()
-    if len(text) <= MAX_OUTPUT_CHARS:
+    if len(text) <= limit:
         return text
-    return "..." + text[-MAX_OUTPUT_CHARS:]
+    return "..." + text[-limit:]
 
 
-def run_sfx(argv: list[str]) -> dict[str, Any]:
-    """Run ``sfx.py <argv>`` in-process. Paths in argv must be absolute and already confined."""
+def run_sfx(argv: list[str], max_chars: int | None = None) -> dict[str, Any]:
+    """Run ``sfx.py <argv>`` in-process. Paths in argv must be absolute and already confined.
+
+    ``max_chars`` caps the stdout/stderr tails (default MAX_OUTPUT_CHARS)."""
     require_numpy()
     with _RUN_LOCK:
         mod = _import_entry(SFX_SKILL, "sfx")
@@ -233,7 +236,7 @@ def run_sfx(argv: list[str]) -> dict[str, Any]:
             except Exception as exc:  # a vendored script's failure must never take the host down
                 print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
                 code = 2
-    return {"exit": code, "stdout": _tail(out.getvalue()), "stderr": _tail(err.getvalue())}
+    return {"exit": code, "stdout": _tail(out.getvalue(), max_chars), "stderr": _tail(err.getvalue(), max_chars)}
 
 
 def run_music(argv: list[str], config: Path | None = None) -> dict[str, Any]:
