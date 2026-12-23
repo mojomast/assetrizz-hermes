@@ -42,7 +42,8 @@ def engine_hash():
     """The renderer's code: every musiclib module and the two Surge hosts the renderer starts."""
     scripts=Path(__file__).resolve().parents[1]
     return digest({**{p.name:file_hash(p) for p in Path(__file__).parent.glob('*.py')},
-                   **{name:file_hash(scripts/name) for name in ('surge_host.py','surgefx_host.py')}})
+                   **{name:(file_hash(scripts/name) if (scripts/name).is_file() else 'absent')
+                      for name in ('surge_host.py','surgefx_host.py')}})
 
 def _memory(free):
     """Bytes of memory free for new work (`free`), or installed; None where it cannot be read (macOS: half its installed

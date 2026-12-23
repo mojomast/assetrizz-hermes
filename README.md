@@ -248,6 +248,8 @@ Downloads use the same pinned tag (`mojomast/assetrizz` `v0.1.0`), SHA-256 verif
 | `web` | WAV (Ogg and MP3 on request) |
 | `generic` | 16-bit and 24-bit WAV |
 
+`music_render` needs `music_config` to point at the configuration music-skill's `bootstrap.py` (or `studio.py configure`) wrote. Give the song enough `clock.tail_seconds` for its releases and reverb to fade; music-skill's `tail_quiet` delivery check fails a render whose master still sounds in its last 50 ms, and the demo loop uses 4 seconds.
+
 Music exports as a type-1 MIDI file: every DAW, tracker and game engine with a MIDI player can use it. Rendering it to audio is optional and uses FluidSynth.
 
 ### What the optional extras cost

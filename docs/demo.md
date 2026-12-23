@@ -506,7 +506,7 @@ _Project trimmed here; the full file is examples/demo-game/project/song.json_
     "schema": "music-production/v1",
     "title": "Meadow Loop",
     "version": "1.0",
-    "clock": {"bars": 8, "meter": [4, 4], "tail_seconds": 1, "tempo": [[0, 112.0]]},
+    "clock": {"bars": 8, "meter": [4, 4], "tail_seconds": 4, "tempo": [[0, 112.0]]},
     "sections": [
       {
         "id": "loop",
@@ -755,7 +755,7 @@ Result (trimmed):
   "ok": true,
   "name": "meadow_loop",
   "project": "<plugin data>/audio/music/meadow_loop/song.json",
-  "summary": {"tracks": 3, "notes": 89, "bars": 8, "seconds": 18.143, "sections": 1, "warnings": []}
+  "summary": {"tracks": 3, "notes": 89, "bars": 8, "seconds": 21.143, "sections": 1, "warnings": []}
 }
 ```
 

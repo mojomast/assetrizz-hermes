@@ -111,3 +111,24 @@ class TestDoctor:
         out = music.doctor()
         assert out["music_config"] == "not set"
         assert "music_config" in out["text"]
+
+
+class TestVendoredEngineHashWithoutGplHosts:
+    """The GPL Surge hosts are not vendored; hashing the engine must not need them."""
+
+    def test_engine_hash_tolerates_absent_surge_hosts(self):
+        import importlib.util
+
+        scripts = Path(core.__file__).resolve().parents[1] / "skills" / "music-production" / "scripts"
+        assert not (scripts / "surge_host.py").exists()
+        assert not (scripts / "surgefx_host.py").exists()
+        import sys
+
+        sys.path.insert(0, str(scripts))
+        try:
+            from musiclib import render as vendored_render  # type: ignore
+
+            digest = vendored_render.engine_hash()
+        finally:
+            sys.path.remove(str(scripts))
+        assert isinstance(digest, str) and len(digest) == 64

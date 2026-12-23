@@ -18,6 +18,11 @@ Minor feature release: game audio.
 - A rewritten README with a quickstart, a copy-paste agent prompt, a tool reference generated from the registered schemas (`scripts/gen_readme_tables.py`, checked by `tests/test_readme.py`), configuration, an offline and security model, troubleshooting and a FAQ.
 - [docs/demo.md](docs/demo.md): a real, step-by-step run of an agent adding sprites, a composed scene, five synthesized sound effects and a MIDI loop to the small game in `examples/demo-game/`, with before and after screenshots and spectrograms. About 0.7 MB of examples and images, all committed. `examples/demo-game/tools/run_demo.py` regenerates it.
 
+### Fixed
+
+- `music_render` failed on every song with `FileNotFoundError: .../surge_host.py`, because the vendored music skill hashes its two GPL Surge XT host files, which this MIT plugin leaves out. A missing host is now hashed as `absent` (see [skills/VENDORED.md](skills/VENDORED.md)), so songs that use the built-in synths render once `music_config` is set.
+- The demo loop `examples/demo-game/project/song.json` now uses `clock.tail_seconds: 4` (was 1), so an audio render of it passes music-skill's `tail_quiet` delivery check. The exported MIDI is unchanged.
+
 ### Changed
 
 - Plugin, package, and dashboard manifest versions are `0.3.0`.

@@ -16,8 +16,14 @@ plugin registers them as Hermes skills and drives them through the
   are GPL-3.0-or-later (they load Surge XT through pedalboard), and so is
   `music-production/LICENSES/GPL-3.0-or-later.txt`, which only covers them.
   They are not shipped, so this plugin stays MIT. Parts and effects that
-  need Surge XT report as unavailable. Install music-skill itself from
-  upstream if you want them.
+  need Surge XT report as unavailable.
+- Local change to `music-production/scripts/musiclib/render.py`: upstream's
+  `engine_hash()` hashes both GPL host files on every render, so with them
+  left out every `music_render` stopped with `FileNotFoundError: .../surge_host.py`,
+  even for songs that use only the built-in synths. A host file that is not
+  present is now hashed as the marker `absent`. When both hosts are present
+  the hash is unchanged. Install music-skill itself from
+  upstream if you want the Surge hosts.
 - The upstream repositories' tests, CI, translations, images and examples
   outside the skill folders are not copied.
 - No recordings, sound banks, SoundFonts, sample libraries or binaries are
