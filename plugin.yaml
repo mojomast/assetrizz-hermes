@@ -1,34 +1,43 @@
 name: assetrizz
-version: "0.2.0"
+version: "0.3.0"
 description: >-
-  Skill id assetrizz:assetrizz-composer. Search the assetrizz 2D game-asset
-  catalog (FTS over slugs, tags, descriptions, styles, and categories) and
-  compose scenes from those assets. Tools: assetrizz_search and assetrizz_scene.
-  assetrizz_scene op=compose compiles a compact signed spec into a scene
-  (four gameplay templates, and layer lint for
-  collisions, HUD/playfield overlap, and off-canvas).
-  This repository is the installable plugin (about 16 MB including a 15 MB
-  SHA-256-pinned, scannable JSONL catalog). The plugin builds a lean SQLite
-  + FTS5 index in the plugin data directory on first search. The 14,641 PNGs
-  (about 1.65 GB, 23 style packs) live in https://github.com/mojomast/assetrizz
-  and are not copied into the plugins folder. Search works after install. Asset
-  mode is one of on_demand
-  (default: fetch a single PNG from GitHub raw when you place, render, or
-  preview it), local (you download the full library or chosen style packs
-  once into a directory you pick), or offline (local files only, no network).
-  Bulk library downloads are user-initiated only — use the Download library
-  button in the Desktop pane (size estimate, progress, cancel) or
-  python -m assetrizz_plugin.cli; they are not a model tool. Fetches go only
-  to raw.githubusercontent.com/mojomast/assetrizz/<pinned tag v0.1.0>/assets/…,
+  Skill ids assetrizz:assetrizz-composer, assetrizz:sound-effects and
+  assetrizz:music-production. Search the assetrizz 2D game-asset catalog
+  (FTS over slugs, tags, descriptions, styles, and categories), compose
+  scenes from those assets, and make original game audio. Tools:
+  assetrizz_search, assetrizz_scene and assetrizz_audio. This repository is
+  the installable plugin (about 32 MB: a 15 MB SHA-256-pinned, scannable
+  JSONL catalog plus two vendored MIT agent skills, owoevan-dev sfx-skill
+  and music-skill, pinned to exact commits, with their GPL Surge hosts left
+  out). The plugin builds a lean SQLite + FTS5 index in the plugin data
+  directory on first search. The 14,641 PNGs (about 1.65 GB, 23 style
+  packs) live in https://github.com/mojomast/assetrizz and are not copied
+  into the plugins folder. Search works after install. Asset mode is one of
+  on_demand (default: fetch a single PNG from GitHub raw when you place,
+  render, or preview it), local (you download the full library or chosen
+  style packs once into a directory you pick), or offline (local files
+  only, no network). Bulk library downloads are user-initiated only — use
+  the Download library button in the Desktop pane (size estimate,
+  progress, cancel) or python -m assetrizz_plugin.cli; they are not a
+  model tool. Fetches go only to
+  raw.githubusercontent.com/mojomast/assetrizz/<pinned tag v0.1.0>/assets/…,
   use the Hermes SSRF guard, cap size, and verify SHA-256 from the catalog.
-  Optional library_path / ASSETRIZZ_LIBRARY still prefers a complete checkout
-  of the library repo when you have one. Rendered scenes write PNG and JSON
-  under the plugin data directory and, if you set it, the Export directory
-  (must not be a filesystem root; never chosen by a tool argument). No
-  credentials, no subprocesses. Hermes Desktop 0.23 or newer can show a dark
-  compose pane that live-previews the current scene through ctx.rest and
-  lets you install or remove a local library (deletion needs confirmation).
-  The two tools still run when that pane is unavailable.
+  Optional library_path / ASSETRIZZ_LIBRARY still prefers a complete
+  checkout of the library repo when you have one. Rendered scenes write PNG
+  and JSON under the plugin data directory and, if you set it, the Export
+  directory (must not be a filesystem root; never chosen by a tool
+  argument). assetrizz_audio synthesizes sound effects and writes music as
+  MIDI in-process with NumPy (the optional audio extra), under the plugin
+  data directory and the Export directory only. It downloads nothing:
+  recordings, sound banks, FluidSynth, FFmpeg and Surge XT are optional
+  installs the user makes, and op=doctor only reports them. Optional
+  external programs: Ogg, MP3 and FLAC export runs your own FFmpeg as a
+  separate process, and a music render (only when you set music_config to
+  music-skill's own renderer configuration) runs the FluidSynth and FFmpeg
+  that configuration names. No credentials. Hermes Desktop 0.23 or newer can
+  show a dark compose pane that live-previews the current scene through
+  ctx.rest and lets you install or remove a local library (deletion needs
+  confirmation). The tools still run when that pane is unavailable.
 author: mojomast
 license: MIT
 homepage: https://github.com/mojomast/assetrizz-hermes
@@ -38,12 +47,15 @@ tags:
   - sprites
   - desktop
   - skills
+  - audio
+  - music
 manifest_version: 2
 api_version: 1
 requires_hermes: ">=0.23.0"
 provides_tools:
   - assetrizz_search
   - assetrizz_scene
+  - assetrizz_audio
 provides_hooks: []
 requires_env: []
 # Kept in step with pyproject.toml beside this file. That file is what
@@ -97,3 +109,20 @@ config_schema:
     description: >-
       Optional directory for rendered PNG and saved scene JSON. Must not be a
       filesystem root. Defaults to the plugin data exports folder.
+  music_config:
+    type: str
+    default: ""
+    label: Music renderer configuration
+    description: >-
+      Optional path to the configuration that music-skill's own bootstrap.py
+      wrote (it names FluidSynth, FFmpeg and the sound banks you installed).
+      Only then can assetrizz_audio op=music_render run. Leave empty to write
+      music as MIDI only. Never chosen by a tool argument.
+  sfx_library:
+    type: str
+    default: ""
+    label: Sound-effects sample library
+    description: >-
+      Optional folder holding sample packs for recorded sound-effect layers
+      (for example the FSD50K selection you downloaded yourself with
+      sfx-skill's samples command). Leave empty for synthesis only.

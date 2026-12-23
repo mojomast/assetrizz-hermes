@@ -1,0 +1,93 @@
+{
+ "scene": "assets/scene.png",
+ "sprites": {
+  "ranger_front": "assets/sprites/ranger_front.png",
+  "ranger_back": "assets/sprites/ranger_back.png",
+  "ranger_side": "assets/sprites/ranger_side.png",
+  "coin": "assets/sprites/coin.png"
+ },
+ "sounds": {
+  "bump": [
+   "assets/audio/bump_01.ogg",
+   "assets/audio/bump_02.ogg"
+  ],
+  "coin": [
+   "assets/audio/coin_01.ogg",
+   "assets/audio/coin_02.ogg"
+  ],
+  "start": [
+   "assets/audio/start_01.ogg",
+   "assets/audio/start_02.ogg"
+  ],
+  "step": [
+   "assets/audio/step_01.ogg",
+   "assets/audio/step_02.ogg",
+   "assets/audio/step_03.ogg"
+  ],
+  "win": [
+   "assets/audio/win_01.ogg",
+   "assets/audio/win_02.ogg"
+  ]
+ },
+ "music": "assets/audio/meadow-loop.mid",
+ "level": {
+  "start": [
+   320,
+   300
+  ],
+  "solids": [
+   [
+    499,
+    66,
+    26,
+    12
+   ],
+   [
+    83,
+    82,
+    26,
+    12
+   ],
+   [
+    371,
+    130,
+    26,
+    12
+   ],
+   [
+    179,
+    178,
+    26,
+    12
+   ],
+   [
+    467,
+    242,
+    26,
+    12
+   ]
+  ],
+  "coins": [
+   [
+    130,
+    300
+   ],
+   [
+    210,
+    120
+   ],
+   [
+    330,
+    60
+   ],
+   [
+    500,
+    190
+   ],
+   [
+    560,
+    310
+   ]
+  ]
+ }
+}

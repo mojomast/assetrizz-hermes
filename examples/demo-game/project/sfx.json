@@ -1,0 +1,77 @@
+{
+ "schema": "sound-effects/1",
+ "title": "Meadow Ranger SFX",
+ "variants": 2,
+ "seed": 7,
+ "style": {
+  "space": {
+   "size": 0.3,
+   "decay": 0.4,
+   "mix": 0.08
+  }
+ },
+ "sounds": [
+  {
+   "id": "start",
+   "category": "ui",
+   "recipe": "ui.confirm",
+   "params": {
+    "base_hz": 523,
+    "interval": 7,
+    "brightness": 0.4
+   },
+   "notes": "press Enter on the title card"
+  },
+  {
+   "id": "step",
+   "category": "impact",
+   "recipe": "impact.thud",
+   "params": {
+    "base_hz": 150,
+    "length": 0.12,
+    "hardness": 0.15
+   },
+   "vary": {
+    "base_hz": 25
+   },
+   "variants": 3,
+   "trim_db": -8,
+   "notes": "soft footfall on grass"
+  },
+  {
+   "id": "coin",
+   "category": "retro",
+   "recipe": "retro.coin",
+   "params": {
+    "base_hz": 1318,
+    "tail": 0.3,
+    "console": 0
+   },
+   "notes": "coin collected"
+  },
+  {
+   "id": "bump",
+   "category": "impact",
+   "recipe": "impact.wood_knock",
+   "params": {
+    "base_hz": 160,
+    "length": 0.18,
+    "hardness": 0.35,
+    "hollow_db": -8
+   },
+   "trim_db": -3,
+   "notes": "walked into a tree or rock"
+  },
+  {
+   "id": "win",
+   "category": "retro",
+   "recipe": "retro.extra_life",
+   "params": {
+    "base_hz": 440,
+    "tail": 0.4,
+    "console": 0
+   },
+   "notes": "all coins found"
+  }
+ ]
+}

@@ -1,0 +1,2849 @@
+{
+ "version": 1,
+ "note": "The writing vocabulary by family of the style maps (0.12, design D). Each entry is documented (its source with the sections read) or the skill's choice (with why); a family stops where its honest sources run out and lists its gaps. scripts/vocabulary_check.py checks this file; studio.py vocabulary gives a piece its short list. Documented means that the source gives the technique or observation an entry names; when (its use and effect) and turn (ways to vary it) are the source's where it gives them, else this skill's suggestions.",
+ "families": {
+  "pop": {
+   "entries": [
+    {
+     "id": "pop.progression.doo-wop",
+     "kind": "progression",
+     "function": "arrive",
+     "name": "Doo-wop schema",
+     "what": "I-vi-IV-V as a repeating cycle; the tonic is reached each time by an authentic V-I.",
+     "when": "A loop that should keep landing clearly on the tonic: a chorus that resolves every four bars, a retro ballad.",
+     "turn": [
+      "ii for IV (I-vi-ii-V)",
+      "rotated to start on IV (IV-V-I-vi), so phrases begin away from the tonic"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes and M. Lavengood",
+      "year": 2023,
+      "title": "\"Four-Chord Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Doo-wop\", \"Substituting ii for IV\", \"Rotation\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/4-chord-schemas/"
+     },
+     "example": "C-Am-F-G"
+    },
+    {
+     "id": "pop.progression.singer-songwriter",
+     "kind": "progression",
+     "function": "suspend",
+     "name": "Singer/songwriter schema",
+     "what": "vi-IV-I-V or I-V-vi-IV: the four common chords with no authentic cadence, so the tonic can be heard as the major chord or its relative minor.",
+     "when": "A verse or chorus that should stay open between major and minor, or a song that moves between a relative minor intro and a major chorus.",
+     "turn": [
+      "start on IV (IV-I-V-vi) to end on a deceptive V-vi",
+      "let a minor intro over a tonic pedal hand the same chords to a major chorus"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes and M. Lavengood",
+      "year": 2023,
+      "title": "\"Four-Chord Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Singer/Songwriter\", \"Tonal ambiguity\", \"Rotations\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/4-chord-schemas/"
+     },
+     "example": "Am-F-C-G"
+    },
+    {
+     "id": "pop.progression.hopscotch",
+     "kind": "progression",
+     "function": "drive",
+     "name": "Hopscotch schema",
+     "what": "IV-V-vi-I (VI-VII-i-III in minor): roots step, step, skip, the major tonic reached by a skip rather than a cadence.",
+     "when": "A loop in recent pop (common since about 2010) that should keep moving without settling.",
+     "turn": [
+      "in minor, V for VII (VI-V-i-III), its colour sharper",
+      "that V in inversion so the bass keeps step, step, skip"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes and M. Lavengood",
+      "year": 2023,
+      "title": "\"Four-Chord Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Hopscotch\", \"Replacing VII in minor with V\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/4-chord-schemas/"
+     },
+     "example": "F-G-Am-C"
+    },
+    {
+     "id": "pop.progression.puff",
+     "kind": "progression",
+     "function": "lift",
+     "name": "Puff schema",
+     "what": "I-iii-IV at the start of a phrase, not usually looped; what follows IV varies (back to I, or on to V-I).",
+     "when": "The opening of a goal-directed phrase, rising toward IV before the phrase closes.",
+     "turn": [
+      "III-sharp for iii (I-III#-IV), a chromatic line 5-#5-6",
+      "follow IV with iv for mixture (I-III#-IV-iv)",
+      "in minor, i-III-iv or a major IV"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes and M. Lavengood",
+      "year": 2023,
+      "title": "\"Puff Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "opening paragraphs; sections \"I-III#-IV\", \"III#-IV as Deceptive Motion\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/puff-schemas/"
+     },
+     "example": "A-C#m-D-A"
+    },
+    {
+     "id": "pop.cadence.plagal-sigh",
+     "kind": "cadence",
+     "function": "release",
+     "name": "Plagal sigh",
+     "what": "IV-iv-I: the major subdominant turns minor before the tonic, a voice falling la-le-sol.",
+     "when": "A phrase ending that should settle softly rather than with a dominant.",
+     "turn": [
+      "the I-IV vamp of R&B and soul for a whole section",
+      "extend the plagal chain backwards (bVI-bIII-bVII-IV-I)"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes",
+      "year": 2023,
+      "title": "\"Blues-Based Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-based-schemas/"
+     }
+    },
+    {
+     "id": "pop.device.prechorus-build",
+     "kind": "device",
+     "function": "lift",
+     "name": "Prechorus energy gain",
+     "what": "A section between verse and chorus recognised by rising energy: fragmented ideas, a faster harmonic rhythm, a move away from the tonic and an open ending.",
+     "when": "A verse-chorus song whose chorus should arrive as a release of built tension.",
+     "turn": [
+      "shorten the melodic units bar by bar",
+      "quicken the chord changes into the chorus",
+      "end it on an open, non-tonic harmony"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes and M. Lavengood",
+      "year": 2023,
+      "title": "\"Verse-Chorus Form\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Sections within Verse-Chorus Form\", \"Prechorus (P)\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/verse-chorus-form/"
+     }
+    },
+    {
+     "id": "pop.device.emergent-tonic",
+     "kind": "device",
+     "function": "arrive",
+     "name": "Emergent tonic",
+     "what": "The true tonic chord withheld until a triumphant moment such as the chorus; earlier sections lean on other chords, some of which sound like the tonic at first.",
+     "when": "A song about overcoming or arriving, whose chorus should feel like a discovery.",
+     "turn": [
+      "open on the relative minor so the major tonic arrives late",
+      "let the prechorus imply another tonic before the real one"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Fragile, Absent, and Emergent Tonics\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways; section \"Emergent Tonics\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fragile-absent-and-emergent-tonics/"
+     }
+    },
+    {
+     "id": "pop.texture.novelty-layer",
+     "kind": "texture",
+     "function": "contrast",
+     "name": "Novelty layer",
+     "what": "A layer that answers the melody with interjections and call-and-response, in a timbre that does not blend with the rest.",
+     "when": "A texture of beat, bass, harmonic filler and melody that needs a voice set apart from them.",
+     "turn": [
+      "give the answers to an instrument the arrangement uses nowhere else",
+      "place them in the melody's rests"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Texture in Pop Music\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways (functional layers)",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/texture-in-pop-music/"
+     }
+    },
+    {
+     "id": "pop.rhythm.tresillo",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Tresillo 3+3+2",
+     "what": "A nearly even syncopation dividing eight pulses 3+3+2.",
+     "when": "A groove or bass line that should push against a square beat.",
+     "turn": [
+      "shift notes of a square rhythm early by half their length (straight syncopation)",
+      "carry 3+3+2 in the bass under a square backbeat"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes, M. Lavengood and K. Shaffer",
+      "year": 2023,
+      "title": "\"Rhythm and Meter in Pop Music\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/rhythm-and-meter-in-pop-music/"
+     }
+    },
+    {
+     "id": "pop.cadence.lydian-cadence",
+     "kind": "cadence",
+     "function": "colour",
+     "name": "Lydian cadence",
+     "what": "II#-IV-I: a major II whose raised fourth is at once cancelled by IV, a smooth chromatic line fi-fa-mi into the tonic.",
+     "when": "A brief lydian colour in a major-key song, looped or at phrase ends.",
+     "turn": [
+      "loop it under a whole section with the chromatic line in background voices",
+      "the lydian shuttle I-II# with a tonic pedal"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Modal Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Lydian: II#\", \"Lydian shuttle\", \"Lydian cadence\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/"
+     }
+    },
+    {
+     "id": "pop.progression.dorian-shuttle",
+     "kind": "progression",
+     "function": "drive",
+     "name": "Dorian shuttle",
+     "what": "Minor i alternating with major IV, prolonging the tonic; the IV's upper voices neighbour la.",
+     "when": "Disco and funk-derived grooves.",
+     "turn": [
+      "expand to i-IV-i7-IV",
+      "keep the minor tonic clear so the IV is not heard as a V"
+     ],
+     "styles": [
+      "pop/disco"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Modal Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Dorian: IV with a Minor Tonic\", \"Dorian shuttle\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/"
+     }
+    }
+   ],
+   "gaps": []
+  },
+  "rock": {
+   "entries": [
+    {
+     "id": "rock.progression.double-plagal",
+     "kind": "progression",
+     "function": "arrive",
+     "name": "Double plagal",
+     "what": "bVII-IV-I: two plagal steps into a major tonic, bVII doing a dominant's work.",
+     "when": "A mixolydian ending or loop where V would sound too classical.",
+     "turn": [
+      "chain more applied IVs before it (bVI-bIII-bVII-IV-I)"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Modal Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Mixolydian: bVII\", \"Double plagal\"; with B. Hughes, \"Blues-Based Schemas\", Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/"
+     }
+    },
+    {
+     "id": "rock.progression.subtonic-shuttle",
+     "kind": "progression",
+     "function": "drive",
+     "name": "Subtonic shuttle",
+     "what": "The tonic and bVII rocking back and forth (I-bVII mixolydian, i-bVII aeolian), the melody leaning on te.",
+     "when": "An intro or verse groove that should hold one tonic with a modal colour.",
+     "turn": [
+      "major tonic for mixolydian, minor for aeolian",
+      "make te the melody's goal"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Modal Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Subtonic shuttle\" (mixolydian and aeolian)",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/"
+     }
+    },
+    {
+     "id": "rock.progression.aeolian-shuttle",
+     "kind": "progression",
+     "function": "darken",
+     "name": "Aeolian shuttle",
+     "what": "i-bVII-bVI-bVII: a circle between i and bVI through a passing bVII that reaches no goal.",
+     "when": "A dark chorus or riff loop that should keep turning rather than cadence.",
+     "turn": [
+      "break the loop with the aeolian cadence at the section end"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Modal Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Aeolian shuttle\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/"
+     }
+    },
+    {
+     "id": "rock.cadence.aeolian-cadence",
+     "kind": "cadence",
+     "function": "arrive",
+     "name": "Aeolian cadence",
+     "what": "bVI-bVII-i, goal-directed and not looped, very often with a major tonic (bVI-bVII-I).",
+     "when": "An ending meant to sound heroic or triumphant.",
+     "turn": [
+      "major tonic (a Picardy third) for triumph",
+      "minor tonic for a darker close"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Modal Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Aeolian cadence\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/"
+     },
+     "example": "Ab-Bb-C"
+    },
+    {
+     "id": "rock.progression.lament",
+     "kind": "progression",
+     "function": "darken",
+     "name": "Lament descent",
+     "what": "The bass falling do-te-le-sol, usually I-bVII-bVI-V (or i-bVII-bVI-v without a leading tone, for aeolian).",
+     "when": "A descending verse or a turnaround back to its own start.",
+     "turn": [
+      "seventh on the final V as the turnaround",
+      "shorten and syncopate the middle chords",
+      "harmonize te otherwise (a III in second inversion)"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes and K. Shaffer",
+      "year": 2023,
+      "title": "\"Classical Schemas (in a Pop Context)\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Lament\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/classical-schemas/"
+     }
+    },
+    {
+     "id": "rock.progression.circle-of-fifths",
+     "kind": "progression",
+     "function": "drive",
+     "name": "Circle of fifths",
+     "what": "Four or more chords whose roots fall by fifths, often from i toward the relative major.",
+     "when": "A passage that should propel forward without confirming the tonic, or carry a verse in minor into a chorus in the relative major.",
+     "turn": [
+      "make each pair a local applied ii-V for a chromatic chain",
+      "follow a lament with it and land on III as the new tonic"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes and K. Shaffer",
+      "year": 2023,
+      "title": "\"Classical Schemas (in a Pop Context)\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Circle-of-Fifths\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/classical-schemas/"
+     }
+    },
+    {
+     "id": "rock.progression.pentatonic-roots",
+     "kind": "progression",
+     "function": "colour",
+     "name": "Chords on pentatonic roots",
+     "what": "Chord roots taken from the pentatonic scale with any quality (major or minor triads, power chords), so the chord tones can clash across scale degrees (mi against me).",
+     "when": "Blues-rooted rock harmony and riffs.",
+     "turn": [
+      "parallel major triads on the roots for cross relations",
+      "power chords to leave the thirds out"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Gotham and B. Hughes",
+      "year": 2023,
+      "title": "\"Pentatonic Harmony\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Scale Degree conflict a.k.a. Cross Relations\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/pentatonic-harmony/"
+     }
+    },
+    {
+     "id": "rock.progression.extended-plagal",
+     "kind": "progression",
+     "function": "lift",
+     "name": "Extended plagal chain",
+     "what": "Applied IV chords chained backwards into the tonic: bVI-bIII-bVII-IV-I.",
+     "when": "A climb toward an arrival that avoids the dominant.",
+     "turn": [
+      "cut it to bVII-IV-I, the double plagal",
+      "begin the chain at bIII (bIII-bVII-IV-I)"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes",
+      "year": 2023,
+      "title": "\"Blues-Based Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-based-schemas/"
+     }
+    },
+    {
+     "id": "rock.device.fragile-tonic",
+     "kind": "device",
+     "function": "suspend",
+     "name": "Fragile tonic",
+     "what": "The tonic chord sounds but is weakened, by inversion or the like, so the key stays uncertain.",
+     "when": "A verse that should feel unsettled before a firmer chorus.",
+     "turn": [
+      "the tonic only over a non-root bass",
+      "save the root-position tonic for the arrival"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Fragile, Absent, and Emergent Tonics\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fragile-absent-and-emergent-tonics/"
+     }
+    },
+    {
+     "id": "rock.rhythm.half-double-time",
+     "kind": "rhythm",
+     "function": "contrast",
+     "name": "Half-time and double-time feels",
+     "what": "The kick-and-snare alternation of the basic rock beat set at half or twice the speed the rest of the groove keeps (its tactus 80-160 BPM).",
+     "when": "A section that should feel heavier (half time) or more frantic (double time) without a change of tempo.",
+     "turn": [
+      "half time for a heavy chorus or breakdown",
+      "double time for a driving verse in metal"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "S. Hanenberg",
+      "year": 2023,
+      "title": "\"Drumbeats\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats/",
+      "pages": "Key Takeaways; section \"Half- and Double-Time Feels\""
+     }
+    },
+    {
+     "id": "rock.device.riff-scheme",
+     "kind": "device",
+     "function": "drive",
+     "name": "A riff scheme",
+     "what": "A riff in two parts, a statement and a contrasting close, laid out with a repetition inside it: the first gesture repeated, then the close; one statement, then the close repeated; the statement and its repetition with the end changed; or a gesture and then its transposition. A module repeats the riff, most typically four times.",
+     "when": "The verse or chorus riff of a punk or hardcore song; any riff whose two halves should push against each other.",
+     "turn": [
+      "the scheme unfolded over a whole module instead of one phrase",
+      "the vocal phrased with the riff's parts (a line over the repeated gesture, the line's end on the close)"
+     ],
+     "styles": [
+      "rock/punk",
+      "rock/metalcore",
+      "rock/alternative"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. B. Easley",
+      "year": 2015,
+      "title": "Riff Schemes, Form, and the Genre of Early American Hardcore Punk (1978-83), Music Theory Online 21(1)",
+      "url": "https://www.mtosmt.org/issues/mto.15.21.1/mto.15.21.1.easley.html",
+      "pages": "paragraphs [2.2], [3.1]-[3.4]"
+     }
+    },
+    {
+     "id": "rock.texture.collectivist-riff",
+     "kind": "texture",
+     "function": "drive",
+     "name": "Every part on the riff",
+     "what": "The riff as every part's material: the guitar in power chords (root, fifth, optional octave, one hand shape slid along the neck), the bass doubling the root, the drums marking the riff's rhythm, the vocal phrased with its parts.",
+     "when": "A punk or hardcore band in which no part stands apart from the others.",
+     "turn": [
+      "the drums thin and syncopated (kick, toms, snare, a crash) under the riff's first part, an even backbeat with open hi-hat quarters under its close"
+     ],
+     "styles": [
+      "rock/punk",
+      "rock/metalcore"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. B. Easley",
+      "year": 2015,
+      "title": "Riff Schemes, Form, and the Genre of Early American Hardcore Punk (1978-83), Music Theory Online 21(1)",
+      "url": "https://www.mtosmt.org/issues/mto.15.21.1/mto.15.21.1.easley.html",
+      "pages": "paragraphs [2.1], [3.2]"
+     }
+    },
+    {
+     "id": "rock.texture.open-divisions",
+     "kind": "texture",
+     "function": "release",
+     "name": "Straight, open divisions",
+     "what": "Guitars and bass playing a steady stream of beat divisions open (not palm-muted), an accompaniment of plain rhythm over the drums in normal time.",
+     "when": "A metal chorus, so the vocal melody is heard over the band.",
+     "turn": [
+      "a pedal-tone riff or a weak-beat syncopation in the verse around it, for the chorus to open into"
+     ],
+     "styles": [
+      "rock/heavy-metal",
+      "rock/thrash",
+      "rock/extreme-metal",
+      "rock/metalcore",
+      "rock/doom",
+      "rock/nu-metal",
+      "rock/power-metal"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. M. Garza, Jr.",
+      "year": 2021,
+      "title": "Transcending Time (Feels): Riff Types, Timekeeping Cymbals, and Time Feels in Contemporary Metal Music, Music Theory Online 27(1)",
+      "url": "https://mtosmt.org/issues/mto.21.27.1/mto.21.27.1.garza.html",
+      "pages": "paragraphs [10]-[11]"
+     }
+    },
+    {
+     "id": "rock.rhythm.breakdown-riff",
+     "kind": "rhythm",
+     "function": "contrast",
+     "name": "A breakdown riff",
+     "what": "Low notes in uneven rhythms played in unison by guitar, bass and sometimes the kick, palm-muted and staccato with silence between them, under a slow time feel (half time) with crash or China cymbals.",
+     "when": "The breakdown section of a metalcore or deathcore song: its heaviest moment.",
+     "turn": [
+      "the China cymbal on every beat to keep the band together in half time"
+     ],
+     "styles": [
+      "rock/metalcore",
+      "rock/extreme-metal",
+      "rock/nu-metal"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. M. Garza, Jr.",
+      "year": 2021,
+      "title": "Transcending Time (Feels): Riff Types, Timekeeping Cymbals, and Time Feels in Contemporary Metal Music, Music Theory Online 27(1)",
+      "url": "https://mtosmt.org/issues/mto.21.27.1/mto.21.27.1.garza.html",
+      "pages": "paragraphs [12], [20]"
+     }
+    },
+    {
+     "id": "rock.rhythm.long-durations",
+     "kind": "rhythm",
+     "function": "darken",
+     "name": "Long durations",
+     "what": "A riff of values mostly longer than a quarter note over a slow feel: half time, or slower, kick and snare alternating once a bar (quarter time).",
+     "when": "Doom and sludge: a section that should feel heavy and slow without a slower tempo.",
+     "turn": [
+      "in compound meter, the snare on the bar's third dotted quarter (half time)"
+     ],
+     "styles": [
+      "rock/doom",
+      "rock/extreme-metal",
+      "rock/heavy-metal"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. M. Garza, Jr.",
+      "year": 2021,
+      "title": "Transcending Time (Feels): Riff Types, Timekeeping Cymbals, and Time Feels in Contemporary Metal Music, Music Theory Online 27(1)",
+      "url": "https://mtosmt.org/issues/mto.21.27.1/mto.21.27.1.garza.html",
+      "pages": "paragraphs [13]-[14]"
+     }
+    },
+    {
+     "id": "rock.rhythm.pedal-tone-riff",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "A pedal-tone riff",
+     "what": "A repeated low note, unfretted and palm-muted, under higher notes fretted and open (single notes, power chords or chords) on the beat divisions, the higher notes as long as the pedal or longer; the bass plays open, not muted.",
+     "when": "A thrash or death metal riff in normal or double time.",
+     "turn": [
+      "with an open hi-hat on the divisions in a faster feel"
+     ],
+     "styles": [
+      "rock/thrash",
+      "rock/extreme-metal",
+      "rock/heavy-metal",
+      "rock/power-metal"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. M. Garza, Jr.",
+      "year": 2021,
+      "title": "Transcending Time (Feels): Riff Types, Timekeeping Cymbals, and Time Feels in Contemporary Metal Music, Music Theory Online 27(1)",
+      "url": "https://mtosmt.org/issues/mto.21.27.1/mto.21.27.1.garza.html",
+      "pages": "paragraphs [15]-[16], [19]"
+     }
+    },
+    {
+     "id": "rock.rhythm.weak-beat-syncopation",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Weak-beat syncopation",
+     "what": "A riff played open whose weak-beat onsets are displaced by rests or ties, taking its rhythm from both kick and snare, in double time.",
+     "when": "Black metal, metalcore and grindcore, close to hardcore punk's riff rhythms.",
+     "turn": [
+      "palm-muted and matched to the kick alone in a slower feel, it turns into a breakdown riff"
+     ],
+     "styles": [
+      "rock/metalcore",
+      "rock/extreme-metal",
+      "rock/punk"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. M. Garza, Jr.",
+      "year": 2021,
+      "title": "Transcending Time (Feels): Riff Types, Timekeeping Cymbals, and Time Feels in Contemporary Metal Music, Music Theory Online 27(1)",
+      "url": "https://mtosmt.org/issues/mto.21.27.1/mto.21.27.1.garza.html",
+      "pages": "paragraph [17]"
+     }
+    },
+    {
+     "id": "rock.rhythm.tremolo-riff",
+     "kind": "rhythm",
+     "function": "lift",
+     "name": "A tremolo riff",
+     "what": "Constant double-picking, up and down, of single notes or chords at a very fast rate, over a feel faster than double time (the blast beat: kick and snare at four times the rate of normal time).",
+     "when": "The most intense stretch of a black, death or thrash metal song.",
+     "turn": [
+      "with open hi-hat divisions, a wash of sound in a faster feel still"
+     ],
+     "styles": [
+      "rock/extreme-metal",
+      "rock/thrash"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. M. Garza, Jr.",
+      "year": 2021,
+      "title": "Transcending Time (Feels): Riff Types, Timekeeping Cymbals, and Time Feels in Contemporary Metal Music, Music Theory Online 27(1)",
+      "url": "https://mtosmt.org/issues/mto.21.27.1/mto.21.27.1.garza.html",
+      "pages": "paragraphs [18]-[19]"
+     }
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "the riff schemes of metal beyond the six riff types, punk's and metal's harmony and form as entries",
+     "where": "Easley (2015) and Garza (2021), read again; Hudson (2021) and Pearson (2019) stay in the guide",
+     "note": "Hudson and Pearson not re-read for entries yet"
+    }
+   ]
+  },
+  "jazz": {
+   "entries": [
+    {
+     "id": "jazz.progression.ii-v-i",
+     "kind": "progression",
+     "function": "arrive",
+     "name": "ii-V-I",
+     "what": "iim7-V7-Imaj7 (iim7b5-V7-im7 in minor): roots by fifth with that chain of qualities.",
+     "when": "Any cadence of traditional jazz, and any chord approached as a local tonic.",
+     "turn": [
+      "an applied ii-V to tonicize another chord",
+      "an incomplete ii-V left hanging"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"ii-V-I\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ii-v-i/"
+     }
+    },
+    {
+     "id": "jazz.progression.applied-dominant-chain",
+     "kind": "progression",
+     "function": "drive",
+     "name": "Chain of applied dominants",
+     "what": "Where roots move by fifth, each chord turned into a dominant seventh so it applies to the next.",
+     "when": "A turnaround that should pull harder toward its goal.",
+     "turn": [
+      "change only the last chords of the chain",
+      "apply it anywhere roots fall by fifth"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Substitutions\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Applied Chords as Substitutions\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/substitutions/"
+     }
+    },
+    {
+     "id": "jazz.progression.tritone-substitution",
+     "kind": "progression",
+     "function": "colour",
+     "name": "Tritone substitution",
+     "what": "A dominant replaced by the dominant a tritone away, which shares its tritone.",
+     "when": "A V7 whose root motion should slide by half step into the next chord.",
+     "turn": [
+      "on the V of a ii-V-I",
+      "inside a turnaround"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Substitutions\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways; section \"Tritone Substitutions\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/substitutions/"
+     }
+    },
+    {
+     "id": "jazz.progression.minor-mixture-predominant",
+     "kind": "progression",
+     "function": "darken",
+     "name": "Borrowed iim7b5 and V7b9",
+     "what": "In major, iim7b5 for iim7 and a flat nine on V7, both taking le for la from the parallel minor.",
+     "when": "A major-key cadence that should cloud over before it resolves.",
+     "turn": [
+      "only the b9 on V",
+      "both, for a darker turn before a bright tonic"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Substitutions\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Mode Mixture\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/substitutions/"
+     }
+    },
+    {
+     "id": "jazz.voicing.harmonic-series-spacing",
+     "kind": "voicing",
+     "function": "colour",
+     "name": "Voicing by the harmonic series",
+     "what": "Wide intervals low and close ones high, extensions in the upper voices, the fifth left out, usually doubling only the bass or root.",
+     "when": "Any chordal part: keys, horns, pads under a melody.",
+     "turn": [
+      "leave the root to the bass and voice from the third up",
+      "add the ninth or thirteenth at the top"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Jazz Voicings\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways; section \"Spacing\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/jazz-voicings/"
+     }
+    },
+    {
+     "id": "jazz.voicing.guide-tone-lines",
+     "kind": "voicing",
+     "function": "release",
+     "name": "Guide-tone lines",
+     "what": "Smooth, lazy voice leading in which the third of one chord moves to the seventh of the next, another line the ninth to the thirteenth.",
+     "when": "A progression by fifths that should flow without leaps.",
+     "turn": [
+      "move each voice as little as possible between chords",
+      "the ninth of one chord to the thirteenth of the next in a second line"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Jazz Voicings\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways (voice leading)",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/jazz-voicings/"
+     }
+    },
+    {
+     "id": "jazz.device.embellishing-ii",
+     "kind": "device",
+     "function": "drive",
+     "name": "Embellishing ii before a dominant",
+     "what": "A dominant chord preceded by the minor seventh (or half-diminished) chord a fifth above it, making a local ii-V; the harmonic rhythm doubles to fit it.",
+     "when": "A long dominant-quality chord that should move more.",
+     "turn": [
+      "an applied V7 before any chord",
+      "split one chord's length between the two"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Embellishing Chords\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways; section \"Embellishing Applied Chords\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/jazz-embellishing-chords/"
+     }
+    },
+    {
+     "id": "jazz.device.common-tone-diminished",
+     "kind": "device",
+     "function": "suspend",
+     "name": "Common-tone diminished seventh",
+     "what": "A diminished seventh that shares the root of the chord it embellishes, every other voice moving by neighbour.",
+     "when": "A held chord, especially a tonic, that should be decorated without leaving it.",
+     "turn": [
+      "before a major tonic",
+      "before a dominant seventh"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Embellishing Chords\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/jazz-embellishing-chords/"
+     }
+    },
+    {
+     "id": "jazz.progression.twelve-bar-blues",
+     "kind": "progression",
+     "function": "drive",
+     "name": "Twelve-bar blues",
+     "what": "A schema in which every chord is a dominant seventh; it survives many alterations and stays a blues.",
+     "when": "Blues, swing, soul and funk forms.",
+     "turn": [
+      "the sixteen-bar blues",
+      "the minor blues",
+      "the jazz blues, with ii-Vs and substitutions in it"
+     ],
+     "styles": [
+      "jazz/blues",
+      "jazz/swing",
+      "jazz/soul",
+      "jazz/funk"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes and M. Lavengood",
+      "year": 2023,
+      "title": "\"Blues Harmony\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-harmony/"
+     }
+    },
+    {
+     "id": "jazz.progression.dorian-shuttle",
+     "kind": "progression",
+     "function": "drive",
+     "name": "Dorian shuttle",
+     "what": "Minor i and major IV alternating, a tonic prolonged with la in the upper voices.",
+     "when": "A funk or soul vamp.",
+     "turn": [
+      "i-IV-i7-IV",
+      "voice the IV so its top note neighbours down to the tonic chord"
+     ],
+     "styles": [
+      "jazz/funk",
+      "jazz/soul"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Modal Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Dorian: IV with a Minor Tonic\", \"Dorian shuttle\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/"
+     }
+    },
+    {
+     "id": "jazz.rhythm.extended-tresillo",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Extended tresillo",
+     "what": "Attacks every three units against a duple frame, run on until the frame's next strong point: 3-3-3-3-4 in sixteen units (the double tresillo, ragtime's secondary rag), or eight threes and a gap of eight in thirty-two (the quadruple tresillo of a big band's brass figure).",
+     "when": "A riff or a section's figure that should pull against the bar for a while and land on the next large downbeat.",
+     "turn": [
+      "the closing span of four split by an attack two units before the cycle ends",
+      "begun elsewhere than the downbeat (a rotation)",
+      "two layers at once: a slow tresillo in the bass under a faster double tresillo above"
+     ],
+     "styles": [
+      "jazz/swing"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "R. Cohn",
+      "year": 2016,
+      "title": "A Platonic Model of Funky Rhythms, Music Theory Online 22(2)",
+      "url": "https://mtosmt.org/issues/mto.16.22.2/mto.16.22.2.cohn.html",
+      "pages": "paragraphs [4.5]-[5.5], [6.1]"
+     }
+    }
+   ],
+   "gaps": []
+  },
+  "orchestral": {
+   "entries": [
+    {
+     "id": "orchestral.progression.modal-mixture",
+     "kind": "progression",
+     "function": "darken",
+     "name": "Modal mixture",
+     "what": "Notes and chords borrowed from the parallel key (mostly minor into major), changing a chord's quality and not its function.",
+     "when": "A major-key phrase, return or ending that should darken for a moment.",
+     "turn": [
+      "one borrowed chord (iv, bVI)",
+      "an extended tonicization or a modulation through the borrowed key"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Jarvis",
+      "year": 2023,
+      "title": "\"Modal Mixture\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-mixture/"
+     }
+    },
+    {
+     "id": "orchestral.cadence.neapolitan",
+     "kind": "cadence",
+     "function": "darken",
+     "name": "Neapolitan sixth",
+     "what": "The major triad on lowered 2 as a predominant, usually in first inversion, ra falling to ti.",
+     "when": "A minor-key cadence that should sound more poignant.",
+     "turn": [
+      "in first inversion, its usual form",
+      "ra falling to ti in the voice leading"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Jarvis",
+      "year": 2023,
+      "title": "\"Neapolitan Sixth Chords (bII6)\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/bii6/"
+     }
+    },
+    {
+     "id": "orchestral.cadence.augmented-sixth",
+     "kind": "cadence",
+     "function": "arrive",
+     "name": "Augmented sixth chords",
+     "what": "Italian, French or German predominants built on the augmented sixth le-fi, which opens onto a root-position dominant.",
+     "when": "The approach to a half cadence or a big dominant arrival.",
+     "turn": [
+      "Italian, French or German colour",
+      "le and fi opening to the octave of the dominant"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Jarvis",
+      "year": 2023,
+      "title": "\"Augmented Sixth Chords\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/augmented-sixth-chords/"
+     }
+    },
+    {
+     "id": "orchestral.device.common-tone-diminished",
+     "kind": "device",
+     "function": "suspend",
+     "name": "Common-tone chords",
+     "what": "A diminished seventh (or augmented sixth) sharing the root of the I or V it embellishes, decorating it rather than leading to a new chord.",
+     "when": "A sustained tonic or dominant that should shimmer.",
+     "turn": [
+      "common-tone augmented sixth",
+      "double the fifth of the embellished chord in four voices"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Jarvis",
+      "year": 2023,
+      "title": "\"Common-Tone Chords\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/common-tone-chords/"
+     }
+    },
+    {
+     "id": "orchestral.progression.chromatic-mediant",
+     "kind": "progression",
+     "function": "contrast",
+     "name": "Chromatic mediants",
+     "what": "Chords whose roots lie a third apart: a chromatic mediant keeps one common tone and its quality, a doubly chromatic one keeps none.",
+     "when": "A sudden shift of colour or scene without a cadence.",
+     "turn": [
+      "diatonic (two common tones) for a milder shift",
+      "doubly chromatic for the starkest one"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Gotham",
+      "year": 2023,
+      "title": "\"Mediants\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/mediants/"
+     }
+    },
+    {
+     "id": "orchestral.progression.neo-riemannian",
+     "kind": "progression",
+     "function": "colour",
+     "name": "Common-tone triadic transformations",
+     "what": "Major and minor triads linked by moving one note (parallel, relative, leading-tone exchange), two (slide, nebenverwandt) or all three (hexatonic pole, each by half step).",
+     "when": "Chromatic harmony that should move smoothly between keys that are far apart.",
+     "turn": [
+      "moves that keep two common tones (P, R, L) for the smoothest change",
+      "H for the starkest shift, every note moving by half step"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes",
+      "year": 2023,
+      "title": "\"Neo-Riemannian Triadic Progressions\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/neo-riemannian-triadic-progressions/"
+     }
+    },
+    {
+     "id": "orchestral.progression.omnibus",
+     "kind": "progression",
+     "function": "suspend",
+     "name": "Omnibus progression",
+     "what": "From a root-position dominant seventh, the bass and another voice move by semitone in contrary motion with a voice exchange while the rest hold, prolonging the dominant.",
+     "when": "A dominant that should be stretched before the resolution, or a route to a distant key.",
+     "turn": [
+      "converging (bass up, leading tone down) or diverging (seventh up, bass down)",
+      "reset it at the next root-position dominant seventh"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "B. Hughes",
+      "year": 2023,
+      "title": "\"The Omnibus Progression\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/the-omnibus-progression/"
+     }
+    },
+    {
+     "id": "orchestral.voicing.section-by-section",
+     "kind": "voicing",
+     "function": "colour",
+     "name": "Each section a chord of its own",
+     "what": "In tutti, each section (winds, brass, strings) voiced as a self-contained chord, with all or the main harmonic pitches, the third not overdoubled, wide gaps low and close ones high.",
+     "when": "A blended full-orchestra chord.",
+     "turn": [
+      "double the bass an octave apart in cellos and basses",
+      "keep the densest packing in the middle register"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Gotham",
+      "year": 2023,
+      "title": "\"Core Principles of Orchestration\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Voicing chords\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/core-principles-of-orchestration/"
+     }
+    },
+    {
+     "id": "orchestral.texture.orchestral-crescendo",
+     "kind": "texture",
+     "function": "lift",
+     "name": "Orchestral crescendo",
+     "what": "A crescendo made by the scoring: instruments added from the lightest to the heaviest (strings, woodwinds, brass, percussion), the range widened upward or outward, and the note values diversified (sustained notes, tremolo, repetitions).",
+     "when": "A build toward a planned high point.",
+     "turn": [
+      "widen the range from the bass upward",
+      "turn an accompaniment figure into the focus as the build peaks"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Gotham",
+      "year": 2023,
+      "title": "\"Core Principles of Orchestration\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Crescendos\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/core-principles-of-orchestration/"
+     }
+    },
+    {
+     "id": "orchestral.device.held-back-timbre",
+     "kind": "device",
+     "function": "arrive",
+     "name": "A timbre held back",
+     "what": "An instrument kept out of a full texture until a single moment (the piccolo for the top note), or the bass taken away just before the final chord.",
+     "when": "An arrival or a last chord that should feel larger than what came before.",
+     "turn": [
+      "reserve the highest instrument for the peak note",
+      "drop the bass for a bar before the final tutti"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Gotham",
+      "year": 2023,
+      "title": "\"Core Principles of Orchestration\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "sections \"Holding a timbre back for effect\", \"Crescendos\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/core-principles-of-orchestration/"
+     }
+    },
+    {
+     "id": "orchestral.texture.antiphony",
+     "kind": "texture",
+     "function": "contrast",
+     "name": "Antiphony",
+     "what": "Material passed whole from one section to another (strings to winds) to vary colour and mark the form.",
+     "when": "A repeat of a tune that should change without new notes.",
+     "turn": [
+      "the same tune and register in another section",
+      "continue the exchange upward as the register expands"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Gotham",
+      "year": 2023,
+      "title": "\"Core Principles of Orchestration\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Successive (Horizontal) Combinations\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/core-principles-of-orchestration/"
+     }
+    },
+    {
+     "id": "orchestral.device.ground-bass",
+     "kind": "device",
+     "function": "drive",
+     "name": "Ground bass",
+     "what": "A bass line repeated throughout, the variety coming from the parts above: reharmonizations that touch other keys, imitation between the upper parts.",
+     "when": "Baroque variation forms and any piece built over a repeating bass.",
+     "turn": [
+      "reharmonize the bass to tonicize other keys",
+      "add imitation between upper parts on each repeat"
+     ],
+     "styles": [
+      "orchestral/baroque"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Gotham",
+      "year": 2023,
+      "title": "\"Ground Bass\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "Key Takeaways",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ground-bass/"
+     }
+    }
+   ],
+   "gaps": []
+  },
+  "game": {
+   "entries": [
+    {
+     "id": "game.cadence.aeolian-fanfare",
+     "kind": "cadence",
+     "function": "arrive",
+     "name": "Aeolian cadence as a fanfare",
+     "what": "bVI-bVII-I with a major tonic, heard as a victory fanfare in games (the end of a level, a battle won).",
+     "when": "A short success or victory cue.",
+     "turn": [
+      "minor tonic for a darker win",
+      "as the last phrase of an overworld theme"
+     ],
+     "styles": [
+      "game/battle",
+      "game/overworld"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. Lavengood",
+      "year": 2023,
+      "title": "\"Modal Schemas\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "pages": "section \"Aeolian cadence\"",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/"
+     }
+    },
+    {
+     "id": "game.device.smooth-seam",
+     "kind": "device",
+     "function": "release",
+     "name": "A smooth seam between modules",
+     "what": "A seam between two modules that fits: the new module's first notes continue the pulse streams of the one before (together when within 50 ms, the article's working estimate), keep some or all of its instruments and techniques, repeat pitch classes of its last five seconds, and arrive at a steady volume through a fade or a natural decay; two modules layered together support one meter and add no new intervals, or consonances only.",
+     "when": "A switch or a layer meant to pass unnoticed (the aim, not a promise): the score heard as one piece across areas and states.",
+     "turn": [
+      "a long fading sustain at the end of the first module as the hand-off",
+      "a short silence between the two to buffer what still differs",
+      "an introduction that ends into the loop, its pulses and some of its instruments carried on"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "E. Medina-Gray",
+      "year": 2019,
+      "title": "Analyzing Modular Smoothness in Video Game Music, Music Theory Online 25(3)",
+      "url": "https://www.mtosmt.org/issues/mto.19.25.3/mto.19.25.3.medina.gray.html",
+      "pages": "paragraphs [11]-[12], [16]-[32]"
+     }
+    },
+    {
+     "id": "game.device.disjunct-seam",
+     "kind": "device",
+     "function": "contrast",
+     "name": "A disjunct seam, on purpose",
+     "what": "A seam that breaks on purpose: no pulse stream continues (a new tempo), no instrument or technique is shared (a bowed bass turned pizzicato), the volume falls to silence and back, or the music is cut off.",
+     "when": "A new location or game state the player should register, a pause that renews attention, or a sound set apart from the score as feedback.",
+     "turn": [
+      "the old loop faded out, a short silence, the new one from its start (smooth in its fades, disjunct in all else)",
+      "a brief cue in an unrelated timbre over the loop, between its pulses, so it stands apart"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "E. Medina-Gray",
+      "year": 2019,
+      "title": "Analyzing Modular Smoothness in Video Game Music, Music Theory Online 25(3)",
+      "url": "https://www.mtosmt.org/issues/mto.19.25.3/mto.19.25.3.medina.gray.html",
+      "pages": "paragraphs [8], [11], [13], [21]-[25], [30]-[31], [60]"
+     }
+    },
+    {
+     "id": "game.texture.synchronized-layer",
+     "kind": "texture",
+     "function": "lift",
+     "name": "A synchronized layer",
+     "what": "A second looping layer aligned with the first in one way only, which the game adds or takes away at any point of the loop as the player's state changes (setting sail adds it); its pitches inside the first layer's add no new interval, and it plays at about the first layer's level.",
+     "when": "A loop whose intensity follows play without a switch: exploring, then moving or danger near.",
+     "turn": [
+      "a passing note of the layer outside the first layer's chord, heard as a brief dissonance against it",
+      "a layer of related instruments (more brass over brass) for a milder change of colour"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "E. Medina-Gray",
+      "year": 2019,
+      "title": "Analyzing Modular Smoothness in Video Game Music, Music Theory Online 25(3)",
+      "url": "https://www.mtosmt.org/issues/mto.19.25.3/mto.19.25.3.medina.gray.html",
+      "pages": "paragraphs [7], [10], [24]-[25], [28]-[30]"
+     },
+     "comment": "In this skill a layer is written as its own parts and `loop.layers` delivers each as a loop of its own (game-music.md)."
+    },
+    {
+     "id": "game.device.intro-into-loop",
+     "kind": "device",
+     "function": "arrive",
+     "name": "An introduction into the loop",
+     "what": "A short non-looping module (eight bars in the analysed example) whose end starts the loop, the loop's first notes continuing its pulse streams and some of its instruments and pitch classes.",
+     "when": "Entering an area: the music sets out, then settles into the loop that plays as long as the player stays.",
+     "turn": [
+      "its layers synchronized like the loop's, the game sounding the second where the player is moving"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "E. Medina-Gray",
+      "year": 2019,
+      "title": "Analyzing Modular Smoothness in Video Game Music, Music Theory Online 25(3)",
+      "url": "https://www.mtosmt.org/issues/mto.19.25.3/mto.19.25.3.medina.gray.html",
+      "pages": "paragraphs [8], [20], [24], [27]"
+     },
+     "comment": "In this skill an introduction before the loop is written in the same project, the loop starting after it (schema.md, loop)."
+    },
+    {
+     "id": "game.device.event-cue",
+     "kind": "device",
+     "function": "colour",
+     "name": "A brief cue over the loop",
+     "what": "A brief module, one or a few attacks, that the game adds over the continuous loop on an event (a conversation), always from its start: fitting where it lands on a strong pulse of the loop and uses its pitch classes, standing apart where it falls between pulses in an unrelated timbre.",
+     "when": "Feedback over a playing loop: a dialogue line, an item, a menu choice.",
+     "turn": [
+      "on the loop's downbeat, at its level, to belong to the music",
+      "off the pulses, in another timbre, to be heard as a signal"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "E. Medina-Gray",
+      "year": 2019,
+      "title": "Analyzing Modular Smoothness in Video Game Music, Music Theory Online 25(3)",
+      "url": "https://www.mtosmt.org/issues/mto.19.25.3/mto.19.25.3.medina.gray.html",
+      "pages": "paragraphs [7], [13], [22], [25], [60]"
+     }
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "progressions, melodies and textures of overworld, town, dungeon and battle themes",
+     "where": "Open Music Theory and Medina-Gray (2019), read whole",
+     "note": "Medina-Gray studies the seams between modules, not the themes; the books on game music (Summers 2016 and others) are not open"
+    }
+   ]
+  },
+  "electronic": {
+   "entries": [
+    {
+     "id": "electronic.device.uplifter",
+     "kind": "device",
+     "function": "lift",
+     "name": "Uplifters through the build-up",
+     "what": "An uplifter (a rising sound) laid through a build-up toward the drop: one of the five techniques the build-ups studied use.",
+     "when": "A build-up meant to raise tension and anticipation before a drop.",
+     "turn": [
+      "with the drum-roll effect and the bass taken out, as the build-ups studied combine them",
+      "end it on the drop's downbeat"
+     ],
+     "styles": [
+      "electronic/festival-edm",
+      "electronic/future-bass",
+      "electronic/dubstep",
+      "electronic/edm-trap",
+      "electronic/trance",
+      "electronic/hard-dance",
+      "electronic/house",
+      "electronic/techno",
+      "electronic/electro",
+      "electronic/drum-and-bass",
+      "electronic/uk-garage",
+      "electronic/eurobeat"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "R. T. Solberg",
+      "year": 2014,
+      "title": "\"Waiting for the Bass to Drop\": Correlations between Intense Emotional Experiences and Production Techniques in Build-up and Drop Sections of Electronic Dance Music, Dancecult 6(1)",
+      "pages": "abstract (its five techniques)",
+      "url": "https://dj.dancecult.net/index.php/dancecult/article/view/451"
+     },
+     "comment": "How it is made here is this skill's suggestion, not the source's: a noise or synth riser climbing in pitch and brightness (electronic.md)."
+    },
+    {
+     "id": "electronic.rhythm.drum-roll",
+     "kind": "rhythm",
+     "function": "lift",
+     "name": "The drum-roll effect",
+     "what": "The drum-roll effect through a build-up toward the drop: one of the five techniques the build-ups studied use.",
+     "when": "The last bars before a drop.",
+     "turn": [
+      "with an uplifter over it",
+      "end it on the drop's downbeat"
+     ],
+     "styles": [
+      "electronic/festival-edm",
+      "electronic/future-bass",
+      "electronic/dubstep",
+      "electronic/edm-trap",
+      "electronic/trance",
+      "electronic/hard-dance",
+      "electronic/house",
+      "electronic/techno",
+      "electronic/electro",
+      "electronic/drum-and-bass",
+      "electronic/uk-garage",
+      "electronic/eurobeat"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "R. T. Solberg",
+      "year": 2014,
+      "title": "\"Waiting for the Bass to Drop\": Correlations between Intense Emotional Experiences and Production Techniques in Build-up and Drop Sections of Electronic Dance Music, Dancecult 6(1)",
+      "pages": "abstract (its five techniques)",
+      "url": "https://dj.dancecult.net/index.php/dancecult/article/view/451"
+     },
+     "comment": "How it is made here is this skill's suggestion, not the source's: a snare or clap repeated in faster subdivisions, the last bars the densest (electronic.md)."
+    },
+    {
+     "id": "electronic.device.frequency-sweep",
+     "kind": "device",
+     "function": "lift",
+     "name": "Large frequency changes",
+     "what": "Large changes of frequency through a build-up toward the drop: one of the five techniques the build-ups studied use.",
+     "when": "A build-up whose drop should feel like a return of weight.",
+     "turn": [
+      "with the bass taken out over the same bars",
+      "the full range back on the drop's downbeat"
+     ],
+     "styles": [
+      "electronic/festival-edm",
+      "electronic/future-bass",
+      "electronic/dubstep",
+      "electronic/edm-trap",
+      "electronic/trance",
+      "electronic/hard-dance",
+      "electronic/house",
+      "electronic/techno",
+      "electronic/electro",
+      "electronic/drum-and-bass",
+      "electronic/uk-garage",
+      "electronic/eurobeat"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "R. T. Solberg",
+      "year": 2014,
+      "title": "\"Waiting for the Bass to Drop\": Correlations between Intense Emotional Experiences and Production Techniques in Build-up and Drop Sections of Electronic Dance Music, Dancecult 6(1)",
+      "pages": "abstract (its five techniques)",
+      "url": "https://dj.dancecult.net/index.php/dancecult/article/view/451"
+     },
+     "comment": "How it is made here is this skill's suggestion, not the source's: the low end filtered away and the top opened, the full range back at the drop (electronic.md)."
+    },
+    {
+     "id": "electronic.device.bass-removal",
+     "kind": "device",
+     "function": "suspend",
+     "name": "Bass and kick taken out, then back",
+     "what": "The bass and bass drum removed for the build-up and reintroduced at the drop.",
+     "when": "The arrival of a drop or a main section.",
+     "turn": [
+      "for the whole build-up",
+      "back on the drop's downbeat"
+     ],
+     "styles": [
+      "electronic/festival-edm",
+      "electronic/future-bass",
+      "electronic/dubstep",
+      "electronic/edm-trap",
+      "electronic/trance",
+      "electronic/hard-dance",
+      "electronic/house",
+      "electronic/techno",
+      "electronic/electro",
+      "electronic/drum-and-bass",
+      "electronic/uk-garage",
+      "electronic/eurobeat"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "R. T. Solberg",
+      "year": 2014,
+      "title": "\"Waiting for the Bass to Drop\": Correlations between Intense Emotional Experiences and Production Techniques in Build-up and Drop Sections of Electronic Dance Music, Dancecult 6(1)",
+      "pages": "abstract (its five techniques)",
+      "url": "https://dj.dancecult.net/index.php/dancecult/article/view/451"
+     }
+    },
+    {
+     "id": "electronic.texture.breakdown",
+     "kind": "texture",
+     "function": "contrast",
+     "name": "A contrasting breakdown",
+     "what": "A contrasting breakdown before the build-up and drop: one of the five techniques the build-ups studied use.",
+     "when": "Between two high-energy sections of a dance track.",
+     "turn": [
+      "before the build-up and drop",
+      "with a continuous process that blurs the beat (electronic.device.continuous-process)"
+     ],
+     "styles": [
+      "electronic/festival-edm",
+      "electronic/future-bass",
+      "electronic/dubstep",
+      "electronic/edm-trap",
+      "electronic/trance",
+      "electronic/hard-dance",
+      "electronic/house",
+      "electronic/techno",
+      "electronic/electro",
+      "electronic/drum-and-bass",
+      "electronic/uk-garage",
+      "electronic/eurobeat"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "R. T. Solberg",
+      "year": 2014,
+      "title": "\"Waiting for the Bass to Drop\": Correlations between Intense Emotional Experiences and Production Techniques in Build-up and Drop Sections of Electronic Dance Music, Dancecult 6(1)",
+      "pages": "abstract (its five techniques)",
+      "url": "https://dj.dancecult.net/index.php/dancecult/article/view/451"
+     }
+    },
+    {
+     "id": "electronic.device.continuous-process",
+     "kind": "device",
+     "function": "lift",
+     "name": "Continuous processes",
+     "what": "A parameter changed continuously rather than in steps (a pitch slide, a crescendo, a fade-in, an accelerando, a filter sweep), automated over a passage, which tells dancers where the music is going.",
+     "when": "Ornament, orientation toward a boundary (with intensification or its release) or, in a breakdown, disorientation.",
+     "turn": [
+      "short, as an ornament on one sound",
+      "long, as orientation into a drop",
+      "in a breakdown, to blur where the beat is"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. W. Smith",
+      "year": 2021,
+      "title": "The Functions of Continuous Processes in Contemporary Electronic Dance Music, Music Theory Online 27(2)",
+      "pages": "abstract",
+      "url": "https://mtosmt.org/ojs/index.php/mto/article/view/466"
+     }
+    },
+    {
+     "id": "electronic.texture.add-subtract-loops",
+     "kind": "texture",
+     "function": "drive",
+     "name": "Loops added and taken away",
+     "what": "Sections built by layering loops of modular length, adding and subtracting them, so that the same groove keeps changing.",
+     "when": "A track that grows or thins over a long repeating groove.",
+     "turn": [
+      "add or remove one layer at a phrase downbeat",
+      "take a layer out before it returns, so its return is heard"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "L.-M. Garcia",
+      "year": 2005,
+      "title": "On and On: Repetition as Process and Pleasure in Electronic Dance Music, Music Theory Online 11(4)",
+      "pages": "paragraph [3.9]",
+      "url": "https://mtosmt.org/issues/mto.05.11.4/mto.05.11.4.garcia.php"
+     }
+    },
+    {
+     "id": "electronic.rhythm.four-on-the-floor",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Four on the floor",
+     "what": "The kick on every quarter note, usually with a snare or clap backbeat, or with no snare at all.",
+     "when": "House, techno, trance and other club styles in quadruple time.",
+     "turn": [
+      "with the backbeat on 2 and 4",
+      "without a snare, the hats on the off-beats"
+     ],
+     "styles": [
+      "electronic/house",
+      "electronic/techno",
+      "electronic/trance",
+      "electronic/eurobeat",
+      "electronic/hard-dance",
+      "electronic/festival-edm",
+      "electronic/electro"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "S. Hanenberg",
+      "year": 2023,
+      "title": "\"Drumbeats\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats/",
+      "pages": "section \"The Kick Drum\""
+     }
+    },
+    {
+     "id": "electronic.rhythm.tresillo-ostinato",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "A tresillo ostinato carried past its cycle",
+     "what": "A half-bar 3-3-2 ostinato on two alternating pitches cycled through an eight-bar unit; near its end the threes run on through a downbeat the pattern had left silent, into a brief melodic figure, and the ostinato resumes.",
+     "when": "A long preparatory or central module that repeats and needs a mark of its eight-bar cycle.",
+     "turn": [
+      "as the transition out of an ambient opening, the half-bar tresillos alternating two pitches",
+      "the whole module as one 32-unit pattern: ten threes and a two-unit hiccup that restores the large downbeat"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "R. Cohn",
+      "year": 2016,
+      "title": "A Platonic Model of Funky Rhythms, Music Theory Online 22(2)",
+      "url": "https://mtosmt.org/issues/mto.16.22.2/mto.16.22.2.cohn.html",
+      "pages": "paragraphs [0.1], [6.2]-[6.4]"
+     }
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "harmony and sound-design devices of the electronic styles (chord loops, supersaw stacks, the 303 line) as entries",
+     "where": "the sources electronic.md cites",
+     "note": "not read for entries on the first pass; Solberg and Dibben (2019) not read (its journal's page)"
+    }
+   ]
+  },
+  "latin": {
+   "entries": [
+    {
+     "id": "latin.rhythm.dembow",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Dembow",
+     "what": "The kick on all four beats and the snare on the last two parts of a tresillo (3+3+2).",
+     "when": "Reggaeton and the grooves near it.",
+     "turn": [
+      "its simplest form first, then varied between sections"
+     ],
+     "styles": [
+      "latin/reggaeton"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "S. Hanenberg",
+      "year": 2023,
+      "title": "\"Drumbeats\", in M. Gotham et al. (eds.), Open Music Theory, version 2",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats/",
+      "pages": "section \"Dembow\""
+     }
+    },
+    {
+     "id": "latin.rhythm.marcato-arrastre",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Marcato, with arrastre",
+     "what": "The accompaniment marks every quarter note, march-like (the violins in short down-bows near the frog, a bow retaken for each); arrastre, a slide that anticipates the beat, gives it its swing.",
+     "when": "The accompaniment of most of a tango in four: the pattern of the Golden Age tangos.",
+     "turn": [
+      "the 3-3-2 in its place, from the 1920s on and a signature rhythm of the Nuevo Tango",
+      "the accompaniment patterns combined over the course of the piece",
+      "the marcato accented and articulated in a way of the piece's own, as each orchestra had its own"
+     ],
+     "styles": [
+      "latin/tango"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Turci-Escobar",
+      "year": 2019,
+      "title": "Review-essay of K. Link and K. Wendland, Tracing Tangueros: Argentine Tango Instrumental Music (Oxford, 2016), Music Theory Online 25(3)",
+      "url": "https://mtosmt.org/issues/mto.19.25.3/mto.19.25.3.turciescobar.html",
+      "note": "the review's account of the book; the book itself not read",
+      "pages": "paragraphs [7], [12], [16], [29], [30]"
+     }
+    },
+    {
+     "id": "latin.device.variaciones",
+     "kind": "device",
+     "function": "lift",
+     "name": "Variaciones at the last return",
+     "what": "At the last return of the main melody the bandoneones play elaborate figurations against it, in counterpoint, bringing the piece to a climactic close.",
+     "when": "The end of a tango arrangement: the theme's last statement.",
+     "turn": [
+      "placed elsewhere in the arrangement, as the Golden Age orchestras tried"
+     ],
+     "styles": [
+      "latin/tango"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Turci-Escobar",
+      "year": 2019,
+      "title": "Review-essay of K. Link and K. Wendland, Tracing Tangueros: Argentine Tango Instrumental Music (Oxford, 2016), Music Theory Online 25(3)",
+      "url": "https://mtosmt.org/issues/mto.19.25.3/mto.19.25.3.turciescobar.html",
+      "note": "the review's account of the book; the book itself not read",
+      "pages": "paragraphs [8], [15]"
+     }
+    },
+    {
+     "id": "latin.cadence.chan-chan",
+     "kind": "cadence",
+     "function": "arrive",
+     "name": "Chan-chan",
+     "what": "The short cadential tag that punctuates the end of almost every tango (the review does not give its notes).",
+     "when": "The last bar of a tango.",
+     "turn": [
+      "closed in a way of the piece's own: the tag was one of the marks of each Golden Age orchestra's style"
+     ],
+     "styles": [
+      "latin/tango"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Turci-Escobar",
+      "year": 2019,
+      "title": "Review-essay of K. Link and K. Wendland, Tracing Tangueros: Argentine Tango Instrumental Music (Oxford, 2016), Music Theory Online 25(3)",
+      "url": "https://mtosmt.org/issues/mto.19.25.3/mto.19.25.3.turciescobar.html",
+      "note": "the review's account of the book; the book itself not read",
+      "pages": "paragraphs [9], [16]"
+     }
+    },
+    {
+     "id": "latin.texture.instrumental-narrative",
+     "kind": "texture",
+     "function": "colour",
+     "name": "The instrumental narrative",
+     "what": "Melody and accompaniment, each with its instruments: the violins and bandoneones carry the melody, the piano and double bass the harmony and the rhythm.",
+     "when": "Scoring a tango; its core since the 1920s is the sextet of two violins, two bandoneones, piano and double bass.",
+     "turn": [
+      "a larger orchestra, more and other instruments over wider registers and colours, the same roles kept",
+      "a small early group with guitar and flute"
+     ],
+     "styles": [
+      "latin/tango"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Turci-Escobar",
+      "year": 2019,
+      "title": "Review-essay of K. Link and K. Wendland, Tracing Tangueros: Argentine Tango Instrumental Music (Oxford, 2016), Music Theory Online 25(3)",
+      "url": "https://mtosmt.org/issues/mto.19.25.3/mto.19.25.3.turciescobar.html",
+      "note": "the review's account of the book; the book itself not read",
+      "pages": "paragraphs [6], [11], [15]"
+     }
+    },
+    {
+     "id": "latin.device.ritmico-cantando",
+     "kind": "device",
+     "function": "contrast",
+     "name": "Rítmico and cantando",
+     "what": "Two manners of melody, telling sections apart: rítmico, rhythmic, with its typical articulations, and cantando, singing, played with fraseo, a flexible, elastic rhythm against the beat.",
+     "when": "Setting a tango's sections apart: a cantando section where the melody should sing, after a rítmico one.",
+     "turn": [
+      "the cantando melody with adornos, melodic slides and scalar fills",
+      "countermelodies and connecting links (enlaces) between the phrases"
+     ],
+     "styles": [
+      "latin/tango"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Turci-Escobar",
+      "year": 2019,
+      "title": "Review-essay of K. Link and K. Wendland, Tracing Tangueros: Argentine Tango Instrumental Music (Oxford, 2016), Music Theory Online 25(3)",
+      "url": "https://mtosmt.org/issues/mto.19.25.3/mto.19.25.3.turciescobar.html",
+      "note": "the review's account of the book; the book itself not read",
+      "pages": "paragraphs [8], [27], [31], [40]"
+     }
+    },
+    {
+     "id": "latin.rhythm.weight-on-two",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "The weight on beat 2",
+     "what": "A two-beat bar whose accent has moved from its beginning to its second half: the strong surdo (bass drum) stroke on each beat 2 is what holds the bar together.",
+     "when": "A samba's groove.",
+     "turn": [
+      "the melody's weight on the bar's second half as well, given by a longer note rather than a louder one"
+     ],
+     "styles": [
+      "latin/samba"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. T. de Ulhôa (1999), translated by C. Stover",
+      "year": 2024,
+      "title": "Translation of Martha Tupinambá de Ulhôa's \"Métrica derramada: Musical Prosody in Brazilian Popular Song\", Music Theory Online 30(4)",
+      "url": "https://mtosmt.org/issues/mto.24.30.4/mto.24.30.4.stover.html",
+      "pages": "paragraphs [4.5], [5.5] and the translator's note 10"
+     }
+    },
+    {
+     "id": "latin.device.fluid-meter",
+     "kind": "device",
+     "function": "suspend",
+     "name": "Fluid meter (métrica derramada)",
+     "what": "At a significant moment the melody comes loose from a steady accompaniment: its attacks stray from the accompaniment's (by almost half a beat at one moment of the performance analysed), and it stretches or compresses its phrase while the accompaniment keeps the bar's length; then it rejoins.",
+     "when": "The moment a samba or bossa nova melody should be heard most, such as its high point; not throughout: a melody placed always ahead of or behind the beat sounds distant and cold.",
+     "turn": [
+      "the parts intertwined without merging into one synchronized mass, as in instrumental choro",
+      "a drum fill to end it, the accompaniment returning to its regular bar"
+     ],
+     "styles": [
+      "latin/samba",
+      "latin/bossa-nova"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. T. de Ulhôa (1999), translated by C. Stover",
+      "year": 2024,
+      "title": "Translation of Martha Tupinambá de Ulhôa's \"Métrica derramada: Musical Prosody in Brazilian Popular Song\", Music Theory Online 30(4)",
+      "url": "https://mtosmt.org/issues/mto.24.30.4/mto.24.30.4.stover.html",
+      "pages": "paragraphs [4.1], [5.1], [5.4]-[5.6], [5.9], [5.12]"
+     }
+    },
+    {
+     "id": "latin.device.speech-like-melody",
+     "kind": "device",
+     "function": "colour",
+     "name": "A narrow, speech-like melody",
+     "what": "A melody in a narrow range, set like speech (its rhythm and intonation from spoken language), cool and restrained, over complex harmonic progressions: the harmony no longer a mere support for the melody.",
+     "when": "A bossa nova melody.",
+     "turn": [
+      "the lyrical, undulating melody of the older romantic song (modinha) instead, its leaps kept for emphasis, over a predictable accompaniment"
+     ],
+     "styles": [
+      "latin/bossa-nova"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. T. de Ulhôa (1999), translated by C. Stover",
+      "year": 2024,
+      "title": "Translation of Martha Tupinambá de Ulhôa's \"Métrica derramada: Musical Prosody in Brazilian Popular Song\", Music Theory Online 30(4)",
+      "url": "https://mtosmt.org/issues/mto.24.30.4/mto.24.30.4.stover.html",
+      "pages": "paragraphs [2.4], [2.8]-[2.10]"
+     }
+    },
+    {
+     "id": "latin.rhythm.anacrustic-phrase",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Phrases that begin before the bar",
+     "what": "Phrases begin before the downbeat and end after it on an unstressed note, their weight toward the end of the phrase, as Brazilian Portuguese, rich in words stressed on the next-to-last syllable, falls.",
+     "when": "Samba and bossa nova melodies; an instrumental introduction lets the melody enter on its upbeat.",
+     "turn": [
+      "a phrase begun on the downbeat on purpose, to give its first word prominence"
+     ],
+     "styles": [
+      "latin/samba",
+      "latin/bossa-nova"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "M. T. de Ulhôa (1999), translated by C. Stover",
+      "year": 2024,
+      "title": "Translation of Martha Tupinambá de Ulhôa's \"Métrica derramada: Musical Prosody in Brazilian Popular Song\", Music Theory Online 30(4)",
+      "url": "https://mtosmt.org/issues/mto.24.30.4/mto.24.30.4.stover.html",
+      "pages": "paragraphs [3.1]-[3.4], [5.2], [5.3]"
+     }
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "clave patterns (son, rumba, bossa nova), the montuno and tumbao, the bossa nova guitar's comping and partido alto, salsa, cumbia, reggae, calypso and flamenco harmony as entries",
+     "where": "Open Music Theory, Music Theory Online (Burns 2010 names the montuno and tumbao in passing) and the HTML pages of the studies read for tango, samba and bossa nova",
+     "note": "no open study read here gives them; Toussaint's clave papers are PDFs, not read"
+    }
+   ]
+  },
+  "jpop": {
+   "entries": [
+    {
+     "id": "jpop.progression.mediant-modulation",
+     "kind": "progression",
+     "function": "lift",
+     "name": "Modulation by a minor third",
+     "what": "A chromatic modulation up or down a minor third. In Li's corpus 38 of the 72 modulations move by a minor third; across all intervals, 33 of the 72 come at the prechorus-to-chorus boundary.",
+     "when": "A TV-size opening whose chorus should arrive in a new light.",
+     "turn": [
+      "up a minor third into the chorus",
+      "down a minor third, the other of the corpus's commonest moves"
+     ],
+     "styles": [
+      "jpop/anime-opening"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Li",
+      "year": 2026,
+      "title": "Modulation and Chromatic Mediants in Japanese Anime Songs, Music Theory Online 32(1)",
+      "url": "https://mtosmt.org/issues/mto.26.32.1/mto.26.32.1.li.php",
+      "pages": "paragraphs [2.7] and [2.8]"
+     }
+    },
+    {
+     "id": "jpop.cadence.prechorus-half-cadence",
+     "kind": "cadence",
+     "function": "suspend",
+     "name": "The prechorus driving to a half cadence",
+     "what": "The prechorus ends on a half cadence; a modulating prechorus often drives toward the half cadence of bIII or VI, the chorus's key arriving after it.",
+     "when": "The last bars of the B-melo before a modulating chorus.",
+     "turn": [
+      "the half cadence of bIII before a chorus a minor third up",
+      "that of VI before one a minor third down"
+     ],
+     "styles": [
+      "jpop/anime-opening"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Li",
+      "year": 2026,
+      "title": "Modulation and Chromatic Mediants in Japanese Anime Songs, Music Theory Online 32(1)",
+      "url": "https://mtosmt.org/issues/mto.26.32.1/mto.26.32.1.li.php",
+      "pages": "paragraph [2.2]; note 32"
+     }
+    },
+    {
+     "id": "jpop.progression.pump-up",
+     "kind": "progression",
+     "function": "lift",
+     "name": "A pump-up into the final chorus",
+     "what": "A stepwise modulation upward (the pump-up): regular in full-length anime songs into a tonally contrasting final chorus, and 14 of the 72 modulations of the TV-size corpus.",
+     "when": "A full-length song's last chorus.",
+     "turn": [
+      "up a whole step for the last chorus",
+      "up a half step"
+     ],
+     "styles": [
+      "jpop/anime-opening"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Li",
+      "year": 2026,
+      "title": "Modulation and Chromatic Mediants in Japanese Anime Songs, Music Theory Online 32(1)",
+      "url": "https://mtosmt.org/issues/mto.26.32.1/mto.26.32.1.li.php",
+      "pages": "paragraph [2.7]; note 10"
+     }
+    },
+    {
+     "id": "jpop.progression.postchorus-return",
+     "kind": "progression",
+     "function": "release",
+     "name": "A postchorus returning to the verse's key",
+     "what": "A postchorus whose modulation returns to the verse's tonal centre, answering the prechorus's move, often driving to the half cadence reciprocal to the prechorus's.",
+     "when": "Where a song goes on to a second verse after a modulated chorus.",
+     "turn": [
+      "the reverse of the prechorus's interval"
+     ],
+     "styles": [
+      "jpop/anime-opening"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Li",
+      "year": 2026,
+      "title": "Modulation and Chromatic Mediants in Japanese Anime Songs, Music Theory Online 32(1)",
+      "url": "https://mtosmt.org/issues/mto.26.32.1/mto.26.32.1.li.php",
+      "pages": "section 5; note 32"
+     }
+    },
+    {
+     "id": "jpop.progression.royal-road",
+     "kind": "progression",
+     "function": "lift",
+     "name": "The Royal Road progression",
+     "what": "IV(7)-V(7)-iii(7)-vi (ōdō shinkō), its IV on the hypermetrically strong place as a partial tonic: IV holds scale degree 1, its seventh degree 3, the tonic's own degrees.",
+     "when": "A J-pop or anime song's chorus or verse; a chorus may open on IV7 as its partial tonic.",
+     "turn": [
+      "with a seventh on each chord (IV7-V7-iii7-vi)",
+      "the chorus opened on IV after a deceptive resolution, IV standing where the tonic would"
+     ],
+     "styles": [
+      "jpop/anime-opening",
+      "jpop/idol-pop",
+      "jpop/fast-electro"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Li",
+      "year": 2026,
+      "title": "Modulation and Chromatic Mediants in Japanese Anime Songs, Music Theory Online 32(1)",
+      "url": "https://mtosmt.org/issues/mto.26.32.1/mto.26.32.1.li.php",
+      "note": "its account of Ramage (2023), which is not read here",
+      "pages": "notes 5 and 27; paragraph [3.5]"
+     },
+     "example": "Fmaj7-G7-Em7-Am"
+    },
+    {
+     "id": "jpop.progression.major-three",
+     "kind": "progression",
+     "function": "darken",
+     "name": "III as the dominant of vi",
+     "what": "The major III, outside the key, acting as the dominant of vi and resolving two ways: to vi (an authentic resolution) or to IV (a deceptive one).",
+     "when": "A turn toward the relative minor, or onto IV at a phrase's end, inside a major key.",
+     "turn": [
+      "to vi, the relative minor confirmed",
+      "to IV, the deceptive resolution that opens a chorus on its partial tonic"
+     ],
+     "styles": [
+      "jpop/anime-opening",
+      "jpop/idol-pop",
+      "jpop/fast-electro"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Li",
+      "year": 2026,
+      "title": "Modulation and Chromatic Mediants in Japanese Anime Songs, Music Theory Online 32(1)",
+      "url": "https://mtosmt.org/issues/mto.26.32.1/mto.26.32.1.li.php",
+      "note": "its account of Ramage (2023), which is not read here",
+      "pages": "paragraph [4.2]"
+     },
+     "example": "E-Am, or E-F, in C major"
+    },
+    {
+     "id": "jpop.device.rotation-archetype",
+     "kind": "device",
+     "function": "lift",
+     "name": "The verse-prechorus-chorus rotation",
+     "what": "An instrumental tag, a sixteen-bar verse in two eight-bar phrases (the first ending open, the second closed), an eight-bar prechorus that ratchets up the intensity (faster drum hits and chord changes, dominant harmony, a rising melody), and a sixteen-bar chorus whose two eight-bar phrases begin alike.",
+     "when": "The form of a J-pop or anime-opening cue: the archetype the sections are written against.",
+     "turn": [
+      "lengths that vary: in Li's corpus the chorus a little longer than the verse and the prechorus the shortest",
+      "the opening format, about ninety seconds whatever the sections' lengths"
+     ],
+     "styles": [
+      "jpop/anime-opening",
+      "jpop/idol-pop",
+      "jpop/fast-electro"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "J. Li",
+      "year": 2026,
+      "title": "Modulation and Chromatic Mediants in Japanese Anime Songs, Music Theory Online 32(1)",
+      "url": "https://mtosmt.org/issues/mto.26.32.1/mto.26.32.1.li.php",
+      "note": "its account of Ramage (2023), which is not read here",
+      "pages": "note 4; paragraph [2.4]"
+     }
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "the band's rhythm guitar figures, idol-pop and city-pop harmony, the Japanese augmented sixth chord as entries",
+     "where": "Li (2026), read for its modulations, its form and the Royal Road progression it takes from Ramage (2023)",
+     "note": "Li names the augmented sixth chord without its notes; Ramage (2023) and Nazare (2023) are not read here"
+    }
+   ]
+  },
+  "horror": {
+   "entries": [
+    {
+     "id": "horror.device.repeated-escalation",
+     "kind": "device",
+     "function": "lift",
+     "name": "A short figure repeated and escalated",
+     "what": "A short melody repeated instead of developed, the tension raised by adding instruments, by more volume or regularity, or by moving it up in pitch with each repeat, so the development it leads one to expect never comes.",
+     "when": "A scene whose tension should rise without a tune.",
+     "turn": [
+      "add an instrument each repeat",
+      "raise it a step each repeat",
+      "make it louder and more regular"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "the paragraphs before \"The science of a scary score\""
+     }
+    },
+    {
+     "id": "horror.texture.tremolo",
+     "kind": "texture",
+     "function": "suspend",
+     "name": "Tremolo",
+     "what": "A pitch reiterated rapidly, or two pitches alternated, so the sound trembles.",
+     "when": "A held tension under a scene.",
+     "turn": [
+      "on one pitch",
+      "between two pitches"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "the paragraphs before \"The science of a scary score\""
+     }
+    },
+    {
+     "id": "horror.progression.unresolved-dissonance",
+     "kind": "progression",
+     "function": "darken",
+     "name": "Dissonance left unresolved",
+     "what": "Clashing harmonies that do not readily resolve, with no conventional melody over them, for an ambiguous atmosphere.",
+     "when": "A cue that should keep the listener uncertain.",
+     "turn": [
+      "hold the cluster and let parts drift inside it"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "the paragraphs before \"The science of a scary score\""
+     }
+    },
+    {
+     "id": "horror.texture.cluster-build",
+     "kind": "texture",
+     "function": "lift",
+     "name": "A dissonant chord built up string by string",
+     "what": "Repeated high-register string pitches with strings added one after another, widening the dissonant chord beneath.",
+     "when": "An attack or a shock building to its peak.",
+     "turn": [
+      "start with one high pitch",
+      "widen the chord downward as the strings enter"
+     ],
+     "styles": [
+      "horror/shrieking-strings"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "section \"The science of a scary score\""
+     }
+    },
+    {
+     "id": "horror.texture.drone-void",
+     "kind": "texture",
+     "function": "suspend",
+     "name": "A drone and a void above it",
+     "what": "Sustained low notes or repeated low figures, sometimes with low rumbling, leaving a void up to high melodic fragments: space and ambiguity.",
+     "when": "Dread before anything happens.",
+     "turn": [
+      "a low rumble under the drone",
+      "a fragment far above it, rarely"
+     ],
+     "styles": [
+      "horror/drone-dread"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "section \"Researching scary scores\""
+     }
+    },
+    {
+     "id": "horror.device.stinger",
+     "kind": "device",
+     "function": "contrast",
+     "name": "Stinger",
+     "what": "A sudden loud burst of sound or music, as a jump scare, against the ambiguous atmosphere; bursts with or just before a visual shock raise stress.",
+     "when": "A shock in the scene.",
+     "turn": [
+      "just before the shock",
+      "after a silence (horror.device.silence-before)"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "section \"Researching scary scores\""
+     }
+    },
+    {
+     "id": "horror.device.silence-before",
+     "kind": "device",
+     "function": "suspend",
+     "name": "Sudden silence before an entry",
+     "what": "The music stopping, so the next entry (a piercing string attack) strikes harder.",
+     "when": "The moment before a shock or a revelation.",
+     "turn": [
+      "cut every part at once",
+      "let one drone hang, then cut it"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "section \"Researching scary scores\""
+     }
+    },
+    {
+     "id": "horror.texture.innocence-subverted",
+     "kind": "texture",
+     "function": "contrast",
+     "name": "The innocent and familiar against dark content",
+     "what": "Instruments and forms of childhood and religion (organ, music box, hymn, lullaby), or lively familiar music, set against what is dark.",
+     "when": "A cue that should unsettle by what it should not be.",
+     "turn": [
+      "a music-box lullaby over a drone",
+      "a hymn-like organ phrase"
+     ],
+     "styles": [
+      "horror/corrupted-innocence"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "section \"Researching scary scores\""
+     }
+    },
+    {
+     "id": "horror.texture.scream-roughness",
+     "kind": "texture",
+     "function": "colour",
+     "name": "High strings like screams; bodily sounds",
+     "what": "High string lines whose harshness imitates the roughness of screams, with whispered or shouted voices and heartbeat-like sounds (after K. J. Donnelly).",
+     "when": "An attack or a scene of the body under threat.",
+     "turn": [
+      "a heartbeat-like low pulse",
+      "harsh high strings at the attack"
+     ],
+     "styles": [
+      "horror/shrieking-strings",
+      "horror/drone-dread"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Ireland",
+      "year": 2023,
+      "title": "What makes a film score frightening? Expert explains the techniques that build tension and make us jump, The Conversation, 26 October 2023",
+      "url": "https://theconversation.com/what-makes-a-film-score-frightening-expert-explains-the-techniques-that-build-tension-and-make-us-jump-216121",
+      "pages": "section \"Researching scary scores\""
+     }
+    },
+    {
+     "id": "horror.voicing.polychord",
+     "kind": "voicing",
+     "function": "darken",
+     "name": "Two triads a semitone or a tritone apart",
+     "what": "Two major or minor triads whose roots lie a minor second or a tritone apart, stacked as one chord in which neither resolves to the other (D minor under G-sharp minor), struck together in like timbres: one fused, dissonant sound. Closer spacing and minor ninths make it harsher; triads a whole tone apart, or spread apart, milder.",
+     "when": "The weird and the menacing: the moment a violent or unnatural threat is revealed.",
+     "turn": [
+      "fortissimo in muted trumpets and trombones over a low tritone held in several octaves",
+      "soft, the two triads in different timbres and rhythms (English horns, then clarinets): suspense rather than a present threat",
+      "two minor triads a major seventh apart (A-flat minor over G minor), marcato and fortissimo in trumpets and trombones, for an attack"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Moreira",
+      "year": 2025,
+      "title": "Weird, Menacing, and Colorful: Bernard Herrmann's Harmonic Polytonality, Music Theory Online 31(4)",
+      "url": "https://www.mtosmt.org/issues/mto.25.31.4/mto.25.31.4.moreira.html",
+      "pages": "paragraphs [3.1]-[3.4], [4.1], [5.1], [5.8]"
+     },
+     "example": "Dm (D3-F3-A3) under G#m (G#4-B4-D#5)"
+    },
+    {
+     "id": "horror.texture.tritone-pedal",
+     "kind": "texture",
+     "function": "suspend",
+     "name": "A low tritone held",
+     "what": "A tritone dyad (C and F-sharp) sustained in several octaves in the low register, under the scene, a sense of doom before anything is shown.",
+     "when": "The approach to a horror: a character running toward what the audience has not seen yet.",
+     "turn": [
+      "a polychord of triads a tritone apart entering over it at the reveal"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "D. Moreira",
+      "year": 2025,
+      "title": "Weird, Menacing, and Colorful: Bernard Herrmann's Harmonic Polytonality, Music Theory Online 31(4)",
+      "url": "https://www.mtosmt.org/issues/mto.25.31.4/mto.25.31.4.moreira.html",
+      "pages": "paragraph [3.2]"
+     }
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "the ostinato pulse's rhythms and harmony as entries",
+     "where": "Ireland (2023)",
+     "note": "it names the repeated figure only; the horror map's other sources not read for entries yet"
+    }
+   ]
+  },
+  "folk": {
+   "entries": [
+    {
+     "id": "folk.device.freygish",
+     "kind": "device",
+     "function": "colour",
+     "name": "The freygish mode",
+     "what": "Freygish (ahavah rabbah): on G, G-Ab-B-C-D-Eb-F, with the sixth degree below the tonic raised (E natural under the G, leading into cadences); melodies stay mostly in the five notes from G to D, dip to F and E natural at cadences and reach the octave or the ninth at most.",
+     "when": "A klezmer tune's mode, joyful dance tunes (the freylekhs) among them: in this repertoire minor and freygish are not sad by convention.",
+     "turn": [
+      "the raised-fourth mode (altered Dorian, mi sheberakh) instead, the doina's mode",
+      "major (adonai malakh: F natural above, F sharp below) or minor (magen avot, with a flat second or fifth at times)"
+     ],
+     "styles": [
+      "folk/klezmer"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Y. Malin and D. Shanahan",
+      "year": 2025,
+      "title": "Modes in Klezmer Music: A Corpus Study Based on Beregovski's Jewish Instrumental Folk Music, Music Theory Online 31(3)",
+      "url": "https://www.mtosmt.org/issues/mto.25.31.3/mto.25.31.3.malin.html",
+      "pages": "paragraphs [1.2]-[1.9]"
+     }
+    },
+    {
+     "id": "folk.progression.freygish-pathways",
+     "kind": "progression",
+     "function": "contrast",
+     "name": "Out of freygish and back",
+     "what": "A section of an eight-bar-sectioned tune moves from freygish to the major key on its fourth degree (G freygish to C major, the commonest), on its seventh (F major) or to the minor on its fourth (C minor), and the section's last bars return to freygish at its cadence.",
+     "when": "The B section of a klezmer tune whose A section is in freygish.",
+     "turn": [
+      "the sim shalom path: freygish, the major on IV, freygish on V, freygish again",
+      "a phrase repeated up a third or down a step in sequence on the way"
+     ],
+     "styles": [
+      "folk/klezmer"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Y. Malin and D. Shanahan",
+      "year": 2025,
+      "title": "Modes in Klezmer Music: A Corpus Study Based on Beregovski's Jewish Instrumental Folk Music, Music Theory Online 31(3)",
+      "url": "https://www.mtosmt.org/issues/mto.25.31.3/mto.25.31.3.malin.html",
+      "pages": "paragraphs [1.5], [3.2], [3.7], [3.11], [4.2]-[4.6]"
+     }
+    },
+    {
+     "id": "folk.progression.major-to-raised-fourth",
+     "kind": "progression",
+     "function": "darken",
+     "name": "Major to the raised fourth",
+     "what": "A section in major followed by one in the raised-fourth mode on the same tonic (G major to G raised fourth, its C sharp the sign), the commonest move from major; from minor, the commonest is the relative major (III).",
+     "when": "A klezmer tune's second section after a major or minor first.",
+     "turn": [
+      "a fanfare that highlights the C sharp to announce it",
+      "back to major in the section's last two bars, preparing the return to the start"
+     ],
+     "styles": [
+      "folk/klezmer"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Y. Malin and D. Shanahan",
+      "year": 2025,
+      "title": "Modes in Klezmer Music: A Corpus Study Based on Beregovski's Jewish Instrumental Folk Music, Music Theory Online 31(3)",
+      "url": "https://www.mtosmt.org/issues/mto.25.31.3/mto.25.31.3.malin.html",
+      "pages": "paragraphs [3.3], [3.6], [3.11], [4.2]-[4.4]"
+     }
+    },
+    {
+     "id": "folk.rhythm.fanfare",
+     "kind": "rhythm",
+     "function": "lift",
+     "name": "The fanfare before a section",
+     "what": "A four-bar figure before a new section: one pitch repeated, embellished, in the rhythm long, long, short-short, short-short (the fanfare, shout or signal).",
+     "when": "Leading into a klezmer tune's next section, often its last.",
+     "turn": [
+      "the repeated pitch the new section's mode is known by (C sharp before the raised fourth)"
+     ],
+     "styles": [
+      "folk/klezmer"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Y. Malin and D. Shanahan",
+      "year": 2025,
+      "title": "Modes in Klezmer Music: A Corpus Study Based on Beregovski's Jewish Instrumental Folk Music, Music Theory Online 31(3)",
+      "url": "https://www.mtosmt.org/issues/mto.25.31.3/mto.25.31.3.malin.html",
+      "pages": "paragraphs [1.2], [3.3]"
+     }
+    },
+    {
+     "id": "folk.rhythm.oom-pah",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Oom-pah",
+     "what": "The rhythm guitar's pattern: an accented chord root in the bass (oom) paired with an unaccented lower fifth (pah), the strong beat of the duple meter on every oom.",
+     "when": "The guitar under a country or bluegrass tune: the pattern that tells the band and the listener where the strong beats are.",
+     "turn": [
+      "a walking bass line to confirm the downbeat after a disruption"
+     ],
+     "styles": [
+      "folk/bluegrass",
+      "folk/country"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "N. Mitchell",
+      "year": 2024,
+      "title": "On Meter and the Social Dynamics of Cueing in Bill Monroe's \"Muleskinner Blues\", Music Theory Online 30(3)",
+      "url": "https://mtosmt.org/issues/mto.24.30.3/mto.24.30.3.mitchell.html",
+      "pages": "paragraph [1.6]"
+     }
+    },
+    {
+     "id": "folk.rhythm.crooked-tune",
+     "kind": "rhythm",
+     "function": "contrast",
+     "name": "A crooked tune",
+     "what": "A tune with extra or missing beats, that is not square: a chord change that comes before the oom-pah cycle ends puts a strong beat early, or the strong beat after a pah does not come.",
+     "when": "An old-time, country or bluegrass tune whose phrases follow the melody rather than the bar.",
+     "turn": [
+      "the guitar vamping until the melody reaches the change, then starting the vamp again on the new chord"
+     ],
+     "styles": [
+      "folk/bluegrass",
+      "folk/country"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "N. Mitchell",
+      "year": 2024,
+      "title": "On Meter and the Social Dynamics of Cueing in Bill Monroe's \"Muleskinner Blues\", Music Theory Online 30(3)",
+      "url": "https://mtosmt.org/issues/mto.24.30.3/mto.24.30.3.mitchell.html",
+      "pages": "paragraphs [0.3], [1.3], [1.6]"
+     }
+    },
+    {
+     "id": "folk.texture.give-and-take",
+     "kind": "texture",
+     "function": "colour",
+     "name": "Give-and-take with the line",
+     "what": "The fiddle answering the vocal or lead line between its phrases, over an active bass line that adds drive, with the banjo's syncopated rolls at the core of the rhythm.",
+     "when": "A bluegrass ensemble's texture: the interplay between instruments that marks the style.",
+     "turn": [
+      "a guitar opening that leaves the meter unclear until the band enters"
+     ],
+     "styles": [
+      "folk/bluegrass"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "N. Mitchell",
+      "year": 2024,
+      "title": "On Meter and the Social Dynamics of Cueing in Bill Monroe's \"Muleskinner Blues\", Music Theory Online 30(3)",
+      "url": "https://mtosmt.org/issues/mto.24.30.3/mto.24.30.3.mitchell.html",
+      "pages": "paragraph [1.2]"
+     }
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "tune types, modes and drones of Celtic music, the banjo's rolls written out, country harmony as entries",
+     "where": "Malin and Shanahan (2025) for klezmer, Mitchell (2024) for bluegrass and country; the folk map's other sources are Wikipedia articles and a beat-annotation dataset",
+     "note": "no open study of Celtic tunes read; Rockwell (2009, 2011) on bluegrass not read"
+    }
+   ]
+  },
+  "chinese": {
+   "entries": [
+    {
+     "id": "chinese.progression.inverse-key",
+     "kind": "progression",
+     "function": "contrast",
+     "name": "The tune in the inverse key",
+     "what": "A tune moved to other places inside the same pentatonic set: three steps up (the upper pentatonic fifth), so the home key (zhengxian) alternates with the inverse key (fanxian); every note moves by a fifth but one, which moves by a minor sixth, and the collection stays.",
+     "when": "A second section that should contrast without leaving the pentatonic set, as Chaozhou zheng music, Cantonese opera and beiguan do.",
+     "turn": [
+      "the tune imitated in canon at a pentatonic step inside one set, consonant on the strong beats (each step a major second or a minor third, so its dissonances are harder to foresee than a diatonic canon's)"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "N. L. Lam",
+      "year": 2024,
+      "title": "Pentatonic Xuangong 旋宮 Transformations in Chinese Music, Music Theory Online 30(1)",
+      "url": "https://mtosmt.org/issues/mto.24.30.1/mto.24.30.1.lam.html",
+      "pages": "paragraphs [2.6]-[2.9]"
+     },
+     "example": "C pent.: G-A-C-D-E played from its fourth step on"
+    },
+    {
+     "id": "chinese.progression.plum-blossom-key",
+     "kind": "progression",
+     "function": "lift",
+     "name": "The whole tune transposed",
+     "what": "A fixed tune played in its home key, then transposed whole by semitones (in the analysed example a whole step down, the \"plum blossom key\"), each note keeping its pentatonic position; a note that would leave the instrument's range shifts an octave, which reshapes the melody's contour.",
+     "when": "A tune repeated in shawm-and-percussion music for rites, or any repeat that should sound new but stay recognizable.",
+     "turn": [
+      "improvised ornaments and notes outside the set over the transposed repeat"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "N. L. Lam",
+      "year": 2024,
+      "title": "Pentatonic Xuangong 旋宮 Transformations in Chinese Music, Music Theory Online 30(1)",
+      "url": "https://mtosmt.org/issues/mto.24.30.1/mto.24.30.1.lam.html",
+      "pages": "paragraph [2.5]"
+     }
+    },
+    {
+     "id": "chinese.progression.qingjue-as-gong",
+     "kind": "progression",
+     "function": "colour",
+     "name": "Qingjue as gong",
+     "what": "One pentatonic note raised a semitone (jue to qingjue, E to F in C pentatonic) and taken as the new gong: the set moves a fifth flatward (C to F pentatonic), as a key signature takes a flat.",
+     "when": "A variant of a fixed tune (gefan: fan replacing gong in the gongche solfège, fa replacing mi): the B section of one version of a tune is largely this transformation of another's.",
+     "turn": [
+      "the same move with the tune in longer notes (a rhythmic augmentation)",
+      "back by biangong as jue, its inverse"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "N. L. Lam",
+      "year": 2024,
+      "title": "Pentatonic Xuangong 旋宮 Transformations in Chinese Music, Music Theory Online 30(1)",
+      "url": "https://mtosmt.org/issues/mto.24.30.1/mto.24.30.1.lam.html",
+      "pages": "paragraphs [3.2], [3.4]-[3.6]"
+     },
+     "example": "C-D-E-G-A to C-D-F-G-A"
+    },
+    {
+     "id": "chinese.progression.biangong-as-jue",
+     "kind": "progression",
+     "function": "lift",
+     "name": "Biangong as jue",
+     "what": "Gong lowered a semitone (C to B in C pentatonic) and taken as jue of a new set: the set moves a fifth sharpward (C to G pentatonic), as a key signature takes a sharp.",
+     "when": "A move to the set a fifth above, through one changed note, keeping four notes in common.",
+     "turn": [
+      "twice, the set two fifths away (two notes changed), as shawm players count their borrowed notes",
+      "back by qingjue as gong, its inverse"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "N. L. Lam",
+      "year": 2024,
+      "title": "Pentatonic Xuangong 旋宮 Transformations in Chinese Music, Music Theory Online 30(1)",
+      "url": "https://mtosmt.org/issues/mto.24.30.1/mto.24.30.1.lam.html",
+      "pages": "paragraphs [3.1]-[3.5], [3.7]"
+     },
+     "example": "C-D-E-G-A to B-D-E-G-A"
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "heterophony, the ornaments of the erhu and dizi, gufeng and shidaiqu harmony, sizhu textures as entries",
+     "where": "Lam (2024) for the pentatonic transformations; the Chinese map's other sources are Wikipedia articles",
+     "note": "Roeder (2020) on a piano work that imitates sizhu heterophony is not read yet; no study of gufeng read"
+    }
+   ]
+  },
+  "beats": {
+   "entries": [
+    {
+     "id": "beats.rhythm.mpc-swing",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "Sampler swing, kick and snare apart from the hats",
+     "what": "Kick and snare swung on the eighths (an MPC 3000 setting of 57 in the example), the sixteenth hi-hats on their own channel with a different swing (74), and the kick's velocities varied for feel.",
+     "when": "A boom bap or lo-fi beat that should nod rather than march.",
+     "turn": [
+      "less swing for a straighter nod",
+      "the hats swung harder than the drums"
+     ],
+     "styles": [
+      "beats/boom-bap",
+      "beats/lo-fi"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Attack Magazine",
+      "year": 2021,
+      "title": "90s Boom Bap Hip Hop (Beat Dissected)",
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/90s-boom-bap-hip-hop/",
+      "pages": "steps 1, 3, 5 and 7"
+     }
+    },
+    {
+     "id": "beats.rhythm.late-clap",
+     "kind": "rhythm",
+     "function": "drive",
+     "name": "A clap a few milliseconds late",
+     "what": "A clap layered with the snare and nudged a few milliseconds after it, for swing and a longer tail; placed a few milliseconds before, it adds attack.",
+     "when": "A snare that should lean back, or one that needs more snap.",
+     "turn": [
+      "after the snare to lean back",
+      "before it for more snap"
+     ],
+     "styles": [
+      "beats/boom-bap",
+      "beats/lo-fi"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Attack Magazine",
+      "year": 2021,
+      "title": "90s Boom Bap Hip Hop (Beat Dissected)",
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/90s-boom-bap-hip-hop/",
+      "pages": "step 2; with Computer Music (2016), trick 10"
+     }
+    },
+    {
+     "id": "beats.device.drop-first-beat",
+     "kind": "device",
+     "function": "contrast",
+     "name": "Every part muted for one beat",
+     "what": "Simple edits instead of stutter effects: every part muted for the first beat of a new 16-bar section, or the drums looped for a beat or two at a phrase end to bring in a new element.",
+     "when": "The start of a new section, or the bar before a new part enters.",
+     "turn": [
+      "mute the first beat of the section",
+      "repeat the last beat or two of the drums"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Computer Music",
+      "year": 2016,
+      "title": "12 classic hip-hop production tricks that never get tired, MusicRadar, December 2016",
+      "url": "https://www.musicradar.com/tuition/tech/12-classic-hip-hop-production-tricks-that-never-get-tired-645495",
+      "pages": "trick 2"
+     }
+    },
+    {
+     "id": "beats.texture.layered-kick",
+     "kind": "texture",
+     "function": "colour",
+     "name": "A short kick over a long 808",
+     "what": "A punchy kick with a short sustain layered over an 808 kick with a slow attack and a long tail, for low weight without a bassline.",
+     "when": "A beat whose low end the kick carries.",
+     "turn": [
+      "in the gaps a bass part leaves"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Computer Music",
+      "year": 2016,
+      "title": "12 classic hip-hop production tricks that never get tired, MusicRadar, December 2016",
+      "url": "https://www.musicradar.com/tuition/tech/12-classic-hip-hop-production-tricks-that-never-get-tired-645495",
+      "pages": "trick 5"
+     }
+    },
+    {
+     "id": "beats.device.reversed-clap",
+     "kind": "device",
+     "function": "lift",
+     "name": "A reversed clap into the snare",
+     "what": "A clap played backwards, swelling into the last snare every two or four bars.",
+     "when": "The end of a two- or four-bar phrase.",
+     "turn": [
+      "every four bars",
+      "before the first snare of a new section"
+     ],
+     "styles": [
+      "*"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Computer Music",
+      "year": 2016,
+      "title": "12 classic hip-hop production tricks that never get tired, MusicRadar, December 2016",
+      "url": "https://www.musicradar.com/tuition/tech/12-classic-hip-hop-production-tricks-that-never-get-tired-645495",
+      "pages": "trick 10"
+     }
+    },
+    {
+     "id": "beats.texture.sample-ducked",
+     "kind": "texture",
+     "function": "colour",
+     "name": "The sample ducked by the kick, a sine bass under it",
+     "what": "The sampled loop with its low end rolled off and compressed by a sidechain from the kick, a simple sine bass playing beneath.",
+     "when": "A sample-based beat whose kick should punch through the loop.",
+     "turn": [
+      "push the sidechain for an audible pump",
+      "double the sample's line for the bass instead"
+     ],
+     "styles": [
+      "beats/boom-bap",
+      "beats/lo-fi"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Attack Magazine",
+      "year": 2021,
+      "title": "90s Boom Bap Hip Hop (Beat Dissected)",
+      "url": "https://www.attackmagazine.com/technique/beat-dissected/90s-boom-bap-hip-hop/",
+      "pages": "steps 8 and 9"
+     }
+    },
+    {
+     "id": "beats.device.g-funk-glide",
+     "kind": "device",
+     "function": "colour",
+     "name": "A gliding saw lead",
+     "what": "A monophonic sawtooth lead with portamento, each note sliding up into the next.",
+     "when": "A G-funk lead line.",
+     "turn": [
+      "a longer glide for a slower line"
+     ],
+     "styles": [
+      "beats/g-funk"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Computer Music",
+      "year": 2016,
+      "title": "12 classic hip-hop production tricks that never get tired, MusicRadar, December 2016",
+      "url": "https://www.musicradar.com/tuition/tech/12-classic-hip-hop-production-tricks-that-never-get-tired-645495",
+      "pages": "trick 7"
+     }
+    },
+    {
+     "id": "beats.texture.vinyl-noise",
+     "kind": "texture",
+     "function": "colour",
+     "name": "Vinyl crackle or tape noise",
+     "what": "Subtle crackle or tape noise laid over clean drum hits, so they sound sampled from a record or a cassette.",
+     "when": "A lo-fi or boom bap beat built from clean samples.",
+     "turn": [
+      "on the drums only",
+      "on the whole mix, quieter"
+     ],
+     "styles": [
+      "beats/boom-bap",
+      "beats/lo-fi"
+     ],
+     "status": "documented",
+     "source": {
+      "author": "Computer Music",
+      "year": 2016,
+      "title": "12 classic hip-hop production tricks that never get tired, MusicRadar, December 2016",
+      "url": "https://www.musicradar.com/tuition/tech/12-classic-hip-hop-production-tricks-that-never-get-tired-645495",
+      "pages": "trick 12"
+     }
+    }
+   ],
+   "gaps": [
+    {
+     "looked_for": "the chopped break, trap's hi-hat rolls and 808 slides, drill and phonk patterns",
+     "where": "Computer Music (2016) and Attack Magazine (2021)",
+     "note": "neither covers them; beats.md's other sources (Frane 2017, Schloss 2004) not read again"
+    }
+   ]
+  }
+ }
+}
