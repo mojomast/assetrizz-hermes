@@ -26,26 +26,21 @@ ASSETRIZZ_SYSTEM_PROMPT_SECTION = (
 )
 
 
-def register(ctx) -> None:
-    """Register skills/<name>/SKILL.md and the assetrizz_* tools.
+from hermes_sdk import Plugin
 
-    Keep this fast. Pillow, SQLite restores, and compositing happen inside
-    tool calls, not during load.
-    """
-    skills_dir = Path(__file__).resolve().parent / "skills"
-    if skills_dir.is_dir() and hasattr(ctx, "register_skill"):
-        for child in sorted(p for p in skills_dir.iterdir() if p.is_dir()):
-            skill_md = child / "SKILL.md"
-            if skill_md.is_file():
-                ctx.register_skill(child.name, skill_md)
-    from assetrizz_plugin.tools import register_tools
+from assetrizz_plugin import hermes_adapter as _sdk
+from assetrizz_plugin.tools import register_tools
 
-    register_tools(ctx)
-    if hasattr(ctx, "register_system_prompt_section"):
-        try:
-            ctx.register_system_prompt_section(
-                "assetrizz-composer",
-                ASSETRIZZ_SYSTEM_PROMPT_SECTION,
-            )
-        except Exception:
-            pass
+plugin = Plugin()
+_sdk.activate(plugin)
+_sdk.register_skills(plugin, _ROOT)
+
+
+class _Declarations:
+    def register_tool(self, *, name, toolset, schema, handler, description=""):
+        _sdk.add_tool(plugin, name=name, toolset=toolset, schema=schema,
+                      handler=handler, description=description)
+
+
+register_tools(_Declarations())
+plugin.system_prompt_section("assetrizz-composer", ASSETRIZZ_SYSTEM_PROMPT_SECTION)

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hermes-assetrizz"
-version = "0.3.0"
+version = "0.4.0"
 description = "Assetrizz Hermes plugin: search a 2D game-asset catalog, compose scenes, and make game audio."
 readme = "README.md"
 requires-python = ">=3.10"
