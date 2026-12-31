@@ -1,5 +1,5 @@
 name: assetrizz
-version: "0.3.0"
+version: "0.4.0"
 description: >-
   Skill ids assetrizz:assetrizz-composer, assetrizz:sound-effects and
   assetrizz:music-production. Search the assetrizz 2D game-asset catalog
@@ -51,11 +51,11 @@ tags:
   - music
 manifest_version: 2
 api_version: 1
-requires_hermes: ">=0.23.0"
+requires_hermes: ">=1.1.0"
 provides_tools:
-  - assetrizz_search
-  - assetrizz_scene
   - assetrizz_audio
+  - assetrizz_scene
+  - assetrizz_search
 provides_hooks: []
 requires_env: []
 # Kept in step with pyproject.toml beside this file. That file is what

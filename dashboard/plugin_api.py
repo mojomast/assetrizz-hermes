@@ -110,4 +110,10 @@ if APIRouter is not None:
 else:  # pragma: no cover
     router = None
 
-__all__ = ["router"]
+from assetrizz_plugin import hermes_adapter as _sdk
+
+_routes = router
+dashboard_backend = _sdk.dashboard_backend(_routes) if _routes is not None else None
+del router
+
+__all__ = ["dashboard_backend"]

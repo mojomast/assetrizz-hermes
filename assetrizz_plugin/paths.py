@@ -53,33 +53,14 @@ def _data_home_fallback() -> Path:
 
 
 def _hermes_plugin_data_dir() -> Path | None:
-    """Ask the host for a profile-aware plugin data dir when the API exists.
+    # Ask the SDK for the active profile's plugin data directory.
+    from assetrizz_plugin import hermes_adapter
 
-    Prefers the documented ``plugins.plugin_storage.plugin_data_dir`` and
-    ``hermes_constants.get_hermes_home()``. Does not import hermes_cli internals.
-    """
     try:
-        from plugins.plugin_storage import plugin_data_dir as storage_dir  # type: ignore
-    except Exception:
-        storage_dir = None
-    if callable(storage_dir):
-        try:
-            path = storage_dir(PLUGIN_ID)
-        except Exception:
-            path = None
-        if path:
-            return Path(path)
-    try:
-        from hermes_constants import get_hermes_home  # type: ignore
+        services = hermes_adapter.services()
+        return Path(services.data_dir) if services is not None else None
     except Exception:
         return None
-    try:
-        home = get_hermes_home()
-    except Exception:
-        return None
-    if home:
-        return Path(home) / "plugin-data" / PLUGIN_ID
-    return None
 
 
 def data_home() -> Path:
@@ -130,13 +111,11 @@ def relative_posix(path: Path, root: Path) -> str:
 
 
 def write_denied(path: Path) -> str | None:
-    """Hermes write-denylist verdict, or None when the host API is absent."""
+    # Hermes write-denylist verdict, or None when the host API is absent.
+    from assetrizz_plugin import hermes_adapter
+
     try:
-        from agent.file_safety import get_write_denied_error  # type: ignore
-    except Exception:
-        return None
-    try:
-        return get_write_denied_error(str(path))
+        return hermes_adapter.services().policy.check_write(str(path))
     except Exception:
         return None
 

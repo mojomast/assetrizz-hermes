@@ -217,39 +217,30 @@ def _http_get(url: str) -> bytes:
 
 
 def _http_get_once(url: str) -> tuple[int, bytes, str | None]:
+    from assetrizz_plugin import hermes_adapter
+
     try:
-        from tools.url_safety import create_ssrf_safe_client, is_safe_url  # type: ignore
-    except Exception:
-        create_ssrf_safe_client = None
-        is_safe_url = None
-    if create_ssrf_safe_client is not None:
-        if callable(is_safe_url) and not is_safe_url(url):
-            raise FetchError("Hermes SSRF guard rejected the asset URL.", code="fetch_failed")
-        try:
-            with create_ssrf_safe_client(
-                timeout=FETCH_TIMEOUT_S, follow_redirects=False, trust_env=False
-            ) as client:
-                with client.stream("GET", url) as resp:
-                    status = int(resp.status_code)
-                    location = resp.headers.get("location")
-                    if status in {301, 302, 303, 307, 308}:
-                        return status, b"", location
-                    if status != 200:
-                        return status, b"", None
-                    buf = bytearray()
-                    for chunk in resp.iter_bytes():
-                        buf.extend(chunk)
-                        if len(buf) > MAX_ASSET_BYTES:
-                            raise FetchError(
-                                f"Asset exceeded the {MAX_ASSET_BYTES} byte cap.",
-                                code="payload_too_large",
-                            )
-                    return status, bytes(buf), None
-        except FetchError:
-            raise
-        except Exception as exc:
-            raise FetchError(f"Asset download failed: {type(exc).__name__}.", code="fetch_failed") from exc
-    return _stdlib_get_once(url)
+        services = hermes_adapter.services()
+    except ImportError:
+        return _stdlib_get_once(url)
+    try:
+        resp = services.http.request("GET", url, timeout=FETCH_TIMEOUT_S)
+        status = int(resp.status)
+        headers = {str(k).lower(): v for k, v in resp.headers.items()}
+        if status in {301, 302, 303, 307, 308}:
+            return status, b"", headers.get("location")
+        if status != 200:
+            return status, b"", None
+        if len(resp.body) > MAX_ASSET_BYTES:
+            raise FetchError(
+                f"Asset exceeded the {MAX_ASSET_BYTES} byte cap.",
+                code="payload_too_large",
+            )
+        return status, bytes(resp.body), None
+    except FetchError:
+        raise
+    except Exception as exc:
+        raise FetchError(f"Asset download failed: {type(exc).__name__}.", code="fetch_failed") from exc
 
 
 def _is_blocked_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:

@@ -34,24 +34,11 @@ class ConfigError(ValueError):
 
 
 def _hermes_setting(key: str) -> str | None:
-    """Read plugins.entries.assetrizz.settings.<key> when the host API exists.
+    # Read this plugin's settings for the active profile.
+    from assetrizz_plugin import hermes_adapter
 
-    Uses documented ``load_config_readonly()`` and walks the public config
-    tree. Does not import private helpers.
-    """
     try:
-        from hermes_cli.config import load_config_readonly  # type: ignore
-    except Exception:
-        return None
-    try:
-        cfg = load_config_readonly() or {}
-        if not isinstance(cfg, dict):
-            return None
-        plugins = cfg.get("plugins") if isinstance(cfg.get("plugins"), dict) else {}
-        entries = plugins.get("entries") if isinstance(plugins.get("entries"), dict) else {}
-        entry = entries.get(PLUGIN_ID) if isinstance(entries.get(PLUGIN_ID), dict) else {}
-        settings = entry.get("settings") if isinstance(entry.get("settings"), dict) else {}
-        value = settings.get(key)
+        value = hermes_adapter.services().settings.get(key, None)
         if isinstance(value, str) and value.strip():
             return value.strip()
         if isinstance(value, (int, float, bool)):

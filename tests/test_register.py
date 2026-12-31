@@ -12,7 +12,7 @@ import yaml
 
 from assetrizz_plugin import PLUGIN_ID, SKILL_ID, __version__
 from assetrizz_plugin.tools import TOOL_NAMES, tool_specs
-from tests.fakes import FakeCtx
+from hermes_sdk.testing import TestHost
 
 
 def load_plugin():
@@ -25,14 +25,26 @@ def load_plugin():
 
 def test_manifest_matches_registered_tools_and_skill():
     manifest = yaml.safe_load((PLUGIN / "plugin.yaml").read_text())
-    ctx = FakeCtx()
-    load_plugin().register(ctx)
+    from types import SimpleNamespace
+
+    module = load_plugin()
+    assert not hasattr(module, "register")
+    with TestHost(module.plugin) as host:
+        import json as _json
+        result = _json.loads(host.call_tool("assetrizz_search", {"op": "not-a-real-op"}))
+        assert result["ok"] is False
+    ctx = SimpleNamespace(
+        tools={item.name: item for item in module.plugin.tools},
+        skills={item.name: PLUGIN / item.path for item in module.plugin.extensions if hasattr(item, "path")},
+        prompt_sections={item.id: {"content": item.content} for item in module.plugin.surfaces},
+    )
     assert manifest["name"] == PLUGIN_ID == "assetrizz"
-    assert manifest["version"] == __version__ == "0.3.0"
-    assert manifest["requires_hermes"] == ">=0.23.0"
+    assert manifest["version"] == __version__ == "0.4.0"
+    assert manifest["requires_hermes"] == ">=1.1.0"
     assert manifest["requires_env"] == []
     assert manifest["provides_hooks"] == []
-    assert list(ctx.tools) == list(manifest["provides_tools"]) == list(TOOL_NAMES)
+    assert list(ctx.tools) == list(TOOL_NAMES)
+    assert sorted(manifest["provides_tools"]) == sorted(TOOL_NAMES)
     assert "assetrizz-composer" in ctx.skills
     skill = ctx.skills["assetrizz-composer"].read_text()
     assert SKILL_ID in skill and skill.startswith("---")
@@ -52,7 +64,7 @@ def test_manifest_matches_registered_tools_and_skill():
 def test_dashboard_manifest_points_at_plugin_api():
     data = json.loads((PLUGIN / "dashboard" / "manifest.json").read_text())
     assert data["name"] == "assetrizz"
-    assert data["version"] == "0.3.0"
+    assert data["version"] == "0.4.0"
     api = PLUGIN / "dashboard" / data["api"]
     assert api.is_file()
 
